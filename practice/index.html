@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마지막 장 · 실전 연습장 · 반딧불이 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="축제 조명 관제실, 심장 박동 연구소, 드론 쇼 지휘소 — 반딧불이 동기화 수학을 가상 사업장에서 직접 운영해 보는 연습장">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="실전 연습장 · 반딧불이 수학 연구실">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록">
+  <a href="../index.html">처음</a><a href="../ch01.html">1 위상</a><a href="../ch02.html">2 빛 곡선</a><a href="../ch03.html">3 결합</a><a href="../ch04.html">4 오일러 방법</a><a href="../ch05.html">5 질서 지표</a><a href="../ch06.html">6 쿠라모토 문턱</a><a href="../ch07.html">7 지수 감쇠</a><a href="./" class="on">마지막 장 연습장</a><a href="../playground.html">놀이터</a>
+</nav>
+<div class="kicker">반딧불이 수학 연구실 · 마지막 장</div>
+<h1>실전 연습장 — 반딧불이 수학으로 사업장 운영해 보기</h1>
+<p class="lead">배운 계산을 가상 사업장 세 곳에서 직접 써 봅니다. 초록 상자는 바꿀 수 없는 <b>환경 조건</b>, 파랑 상자는 내가 정하는 <b>결정</b>입니다. 미션은 직접 값을 움직인 뒤에만 판정합니다.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#festival" data-tab="festival">① 축제 조명 관제실</a>
+  <a href="#heart" data-tab="heart">② 심장 박동 연구소</a>
+  <a href="#drone" data-tab="drone">③ 드론 쇼 지휘소</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>세 장면이 함께 묻는 것</h2>
+  <p>세 곳 모두 "세게 당길수록 좋다"가 반만 맞다는 것을 확인했습니다. 축제 조명은 문턱 2γ를 겨우 넘겨서는 r이 낮아 보기 흉했고, 넉넉히 넘기려면 전력 예산이 필요했습니다. 심장 박동 연구소에서는 겨우 맞춘(Δω ≈ K) 박동이 90도 가까이 늦어 위험했고, 드론 쇼에서는 끌어당김을 키우면 빨리 맞지만 통신 간격 dt와 곱이 2를 넘는 순간 출렁이며 영영 못 맞췄습니다. 문턱(6장), 남는 차이 asin(Δω ÷ K)(3장), 걸음 크기 조건 dt × K &lt; 2(4장), 걸리는 시간 ln 100 ÷ K(7장)를 함께 봐야 결정할 수 있습니다.</p>
+  <p class="relax">이 연습장의 숫자는 교육용 예시입니다. 실제 조명 설비, 의료 기기, 드론 운용의 권고가 아닙니다. 모형은 각 장에서 밝힌 대로 단순하게 만들었습니다(로렌츠 모양 박자 분포의 평균장, 두 진동자의 위상 고정, 거의 맞았을 때의 직선 근사). 실제 심장 박동 조율은 훨씬 복잡하며 의료진의 판단이 필요합니다.</p>
+</div>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 기록은 이 탭에만 남고 저장하지 않습니다.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['박사', '../img/cast/doctor.png', 'doctor'], bot: ['주판봇', '../img/cast/jupanbot.png', 'bot'], fly: ['초파리', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['하루', '../img/cast/haru.png', ''], sia: ['시아', '../img/cast/sia.png', ''], moa: ['모아', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const TAU = Math.PI * 2, deg = x => x * 180 / Math.PI;
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} 그래프"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 축제 조명 관제실 (6장 문턱·5장 r) ──────────────────────
+const TARGET_R = 0.9;
+const rOf = (K, g) => K > 2 * g ? Math.sqrt(1 - 2 * g / K) : 0;
+const FEST = {
+  id: 'festival', title: '① 축제 조명 관제실', learn: [['../ch06.html', '6장 쿠라모토 문턱'], ['../ch05.html', '5장 질서 지표']],
+  situation: `강변 축제에 반딧불이 모양 무선 등 400개를 띄웁니다. 등마다 박자가 조금씩 다르게 만들어져서(퍼짐 γ), 서로 신호를 주고받아(세기 K) 맞춥니다. 관객이 '한꺼번에 켜진다'고 느끼려면 질서 지표 r이 ${TARGET_R} 이상이어야 합니다. 신호 세기 1당 전력 80 W가 들고, 예산은 정해져 있습니다. 지금 설정(K = 0.2)으로는 등이 제각각입니다.`,
+  env: [{ k: 'g', label: '박자 퍼짐 γ (라디안/초)', min: 0.05, max: 0.3, step: 0.01, v: 0.12, d: 2 },
+        { k: 'budget', label: '전력 예산 (W)', min: 80, max: 320, step: 10, v: 160, d: 0 }],
+  dec: [{ k: 'K', label: '신호 세기 K', min: 0, max: 4, step: 0.02, v: 0.2, d: 2 }],
+  compute(v) {
+    const r = rOf(v.K, v.g), P = 80 * v.K, ok = r >= TARGET_R && P <= v.budget, Kneed = 2 * v.g / (1 - TARGET_R ** 2);
+    const xs = [], ys = [], ps = []; for (let K = 0; K <= 4.0001; K += 0.02) { xs.push(K); ys.push(rOf(K, v.g)); ps.push(80 * K); }
+    return {
+      res: { r, P, ok, Kneed },
+      cards: [
+        { l: `질서 지표 r (${TARGET_R} 이상)`, v: f(r, 3), good: r >= TARGET_R },
+        { l: '문턱 2γ', v: f(2 * v.g, 2), good: v.K > 2 * v.g },
+        { l: `전력 (예산 ${v.budget} W)`, v: f(P, 0) + ' W', good: P <= v.budget },
+        { l: `r ${TARGET_R}에 필요한 K = 2γ ÷ (1 − r²)`, v: f(Kneed, 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ys }], xmin: 0, xmax: 4, ymin: 0, ymax: 1, bands: [[Kneed, Math.min(4, v.budget / 80), '#2e9d6a']],
+        vlines: [{ x: 2 * v.g, c: '#e2577f', t: '문턱 2γ' }], marks: [{ x: v.K, y: r, c: '#1b2430', t: '내 선택 r ' + f(r, 2) }], xlabel: '신호 세기 K', ylabel: 'r = √(1 − 2γ ÷ K) · 초록 = 목표와 예산 모두 만족' }),
+      g1c: `구조: 문턱 ${f(2 * v.g, 2)}까지 r = 0, 넘으면 가파르게 오르다 천천히 1에 다가갑니다. r ${TARGET_R}에는 문턱의 ${f(1 / (1 - TARGET_R ** 2), 1)}배가 필요합니다.`,
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ps }], xmin: 0, xmax: 4, ymin: 0, ymax: 330, vlines: [{ x: v.budget / 80, c: '#2e9d6a', t: '예산 한계' }], marks: [{ x: v.K, y: P, c: '#e2577f', t: f(P, 0) + ' W' }], xlabel: '신호 세기 K', ylabel: '전력 (W)' }),
+      g2c: `비용: 전력 = 80 W × K. 예산 ${v.budget} W로 낼 수 있는 K는 ${f(v.budget / 80, 2)}까지입니다.`,
+      talk: [
+        ['doctor', ok ? `r = ${f(r, 3)}, 전력 ${f(P, 0)} W로 둘 다 맞췄어요.` : r < TARGET_R ? (v.K <= 2 * v.g ? `K ${f(v.K, 2)}는 문턱 ${f(2 * v.g, 2)} 아래예요. 아무리 기다려도 등은 제각각입니다.` : `문턱은 넘었지만 r ${f(r, 2)}로는 관객 눈에 '얼추'예요. K ${f(Kneed, 2)}까지 올려야 합니다.`) : `r은 넘쳤는데 전력이 예산을 ${f(P - v.budget, 0)} W 넘어요. K를 ${f(Kneed, 2)} 근처로 낮춰 보세요.`],
+        ['moa', `보고합니다. √(1 − ${f(2 * v.g, 2)} ÷ ${f(v.K, 2)}) = ${f(r, 3)}이고, 전력은 80 × ${f(v.K, 2)} = ${f(P, 0)} W입니다.`],
+        ['fly', ok ? '좋아. 그런데 오늘 밤이 더워서 등 박자가 더 퍼지면(γ↑)? γ를 1.5배로 올려 봐.' : '문턱만 넘으면 되는 거 아냐? K를 2γ보다 살짝만 크게 해 봐.'],
+        ['bot', '세기를 최대로 하면 무조건 r = 1입니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '관객이 한 박자로 느끼게', s: `r ${TARGET_R} 이상, 전력 예산 안`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '함정 관찰: 문턱을 겨우 넘기면', s: 'K를 문턱 2γ보다 크게, 하지만 문턱의 1.2배 이하로 두어 r이 0.45 아래인 것 보기', check: (v, r) => v.K > 2 * v.g && v.K <= 2.4 * v.g && r.r < 0.45 },
+    { t: '조건이 바뀌어도: 더운 밤', s: '박자 퍼짐 γ를 첫 성공 때의 1.5배 이상으로 올리고, 예산은 그대로 둔 채 다시 첫 미션 맞추기', check: (v, r, st) => !!st.m1 && v.g >= st.m1.g * 1.5 - 1e-9 && v.budget === st.m1.budget && r.ok },
+  ],
+};
+
+// ── 장면 ② 심장 박동 연구소 (3장 결합·1장 위상) ──────────────────────
+const HEART = {
+  id: 'heart', title: '② 심장 박동 연구소', learn: [['../ch03.html', '3장 결합'], ['../ch01.html', '1장 위상']],
+  situation: '배양 접시의 심장 근육 세포 묶음은 스스로 약 0.86초마다 뜁니다. 연구 팀은 전기 자극 장치(0.80초 박자)로 이 세포를 같은 박자에 맞추려 합니다. 자극이 세면(K) 잘 맞지만 세포가 상할 수 있어 한도가 있고, 맞춘 뒤에도 남는 늦음(φ*)이 20도를 넘으면 측정이 흐트러집니다. 지금 자극 세기(0.3)로는 박자가 맞지 않습니다.',
+  env: [{ k: 'Th', label: '세포의 자기 박자 (초)', min: 0.7, max: 1.0, step: 0.005, v: 0.86, d: 3 },
+        { k: 'Tp', label: '자극 장치 박자 (초)', min: 0.7, max: 1.0, step: 0.005, v: 0.80, d: 3 },
+        { k: 'Kmax', label: '안전 한도 (자극 세기)', min: 1, max: 5, step: 0.1, v: 3, d: 1 }],
+  dec: [{ k: 'K', label: '자극 세기 K', min: 0, max: 5, step: 0.02, v: 0.3, d: 2 }],
+  compute(v) {
+    const dw = TAU * Math.abs(1 / v.Tp - 1 / v.Th), lock = dw <= v.K, lag = lock ? Math.asin(dw / v.K) : NaN;
+    const ok = lock && deg(lag) <= 20 && v.K <= v.Kmax, beat = dw > 0 ? TAU / dw : Infinity, Kneed = dw / Math.sin(20 * Math.PI / 180);
+    const xs = [], ys = []; for (let p = -Math.PI; p <= Math.PI + 1e-9; p += Math.PI / 60) { xs.push(p); ys.push(dw - v.K * Math.sin(p)); }
+    const kx = [], ky = []; for (let K = 0.02; K <= 5.0001; K += 0.02) { kx.push(K); ky.push(K >= dw ? deg(Math.asin(dw / K)) : 95); }
+    return {
+      res: { dw, lock, lag, ok, Kneed },
+      cards: [
+        { l: '타고난 차이 Δω = 2π|1/T자극 − 1/T세포|', v: f(dw, 3), good: true },
+        { l: '맞춰짐? (Δω ≤ K)', v: lock ? '예' : '아니오', good: lock },
+        { l: '남는 늦음 φ* (20도 이하)', v: lock ? f(deg(lag), 1) + '도' : '—', good: lock && deg(lag) <= 20 },
+        { l: `자극 세기 (한도 ${f(v.Kmax, 1)})`, v: f(v.K, 2), good: v.K <= v.Kmax },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: -Math.PI, xmax: Math.PI, ymin: -5, ymax: 5, zero: true, marks: lock ? [{ x: lag, y: 0, c: '#2e9d6a', t: 'φ* ' + f(deg(lag), 1) + '도' }] : [], xlabel: '차이 φ (라디안)', ylabel: '차이의 빠르기 Δω − K sin φ' }),
+      g1c: lock ? `구조: 곡선이 0과 만나는 곳에서 차이가 멈춥니다. 지금은 φ* = asin(${f(dw, 3)} ÷ ${f(v.K, 2)}) = ${f(lag, 3)} 라디안.` : `구조: 곡선이 늘 0보다 위라 차이가 계속 커집니다. 맞추지 않으면 ${f(beat, 1)}초마다 한 번 박자가 겹칠 뿐입니다(1장).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }], xmin: 0, xmax: 5, ymin: 0, ymax: 95, vlines: [{ x: v.Kmax, c: '#e2577f', t: '안전 한도' }, { x: dw, c: '#8a6fd1', t: 'Δω' }], marks: [{ x: v.K, y: lock ? deg(lag) : 95, c: '#1b2430', t: '내 선택' }], xlabel: '자극 세기 K', ylabel: '남는 늦음 φ* (도)' }),
+      g2c: `성과: 20도 이하로 맞추려면 K ≥ Δω ÷ sin 20도 = ${f(Kneed, 2)}. Δω 바로 위에서는 늦음이 90도에 가깝습니다.`,
+      talk: [
+        ['doctor', ok ? `늦음 ${f(deg(lag), 1)}도로 안전 한도 안에서 맞췄어요.` : !lock ? `Δω ${f(dw, 3)}보다 K ${f(v.K, 2)}가 작아서 맞춰지지 않아요.` : v.K > v.Kmax ? `맞긴 했지만 자극 ${f(v.K, 2)}는 안전 한도 ${f(v.Kmax, 1)}를 넘어요.` : `맞췄지만 늦음이 ${f(deg(lag), 1)}도예요. K를 ${f(Kneed, 2)} 이상으로 올려 보세요.`],
+        ['haru', `보고합니다. 2π × |1/${f(v.Tp, 3)} − 1/${f(v.Th, 3)}| = ${f(dw, 3)}이고, ${lock ? `asin(${f(dw / v.K, 3)}) = ${f(deg(lag), 1)}도 늦게 따라옵니다` : '아직 박자가 미끄러집니다'}.`],
+        ['fly', ok ? '세포가 하루 지나 박자가 느려지면(0.9초)? 세포 박자를 바꿔 봐.' : '맞추기만 하면 되잖아. K를 Δω보다 살짝만 크게 해 봐.'],
+        ['bot', lock ? '맞춰졌으니 늦음은 0도입니다!' : '조금만 기다리면 저절로 맞습니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '안전하게 박자 맞추기', s: '맞춰지고, 남는 늦음 20도 이하, 자극은 안전 한도 안', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '함정 관찰: 아슬아슬한 맞춤', s: 'K를 Δω보다 크게, 하지만 Δω의 1.1배 이하로 두어 늦음이 65도를 넘는 것 보기', check: (v, r) => r.lock && v.K <= 1.1 * r.dw && deg(r.lag) > 65 },
+    { t: '조건이 바뀌어도: 세포 박자가 변하면', s: '세포의 자기 박자를 첫 성공 때보다 0.02초 이상 바꾸고, 안전 한도는 그대로 둔 채 다시 첫 미션 맞추기', check: (v, r, st) => !!st.m1 && Math.abs(v.Th - st.m1.Th) >= 0.02 - 1e-9 && v.Kmax === st.m1.Kmax && r.ok },
+  ],
+};
+
+// ── 장면 ③ 드론 쇼 지휘소 (4장 오일러·7장 지수 감쇠) ──────────────────────
+const DRONE = {
+  id: 'drone', title: '③ 드론 쇼 지휘소', learn: [['../ch04.html', '4장 오일러 방법'], ['../ch07.html', '7장 지수 감쇠']],
+  situation: '드론 500대가 조명을 함께 깜빡이려면, 이륙 뒤 박자 차이(처음 1 라디안)를 마감 시간 안에 0.01 라디안까지 줄여야 합니다. 드론은 통신 간격 dt마다 한 번 무리 박자를 받아 K만큼 고칩니다(4장의 오일러 한 걸음). 통신을 자주 할수록 배터리가 듭니다. 지금 설정(K = 0.5)으로는 마감을 한참 넘깁니다.',
+  env: [{ k: 'deadline', label: '마감 시간 (초)', min: 1, max: 10, step: 0.5, v: 4, d: 1 },
+        { k: 'rate', label: '통신 한도 (1초에 몇 번)', min: 2, max: 30, step: 1, v: 10, d: 0 }],
+  dec: [{ k: 'K', label: '고치는 세기 K', min: 0.1, max: 12, step: 0.05, v: 0.5, d: 2 },
+        { k: 'dt', label: '통신 간격 dt (초)', min: 0.02, max: 1, step: 0.01, v: 0.2, d: 2 }],
+  compute(v) {
+    const q = 1 - v.K * v.dt, a = Math.abs(q), stable = a < 1, smooth = q >= 0;
+    const steps = stable ? Math.ceil(Math.log(0.01) / Math.log(a)) : Infinity, T = steps * v.dt, ideal = Math.log(100) / v.K;
+    const ok = stable && smooth && T <= v.deadline && 1 / v.dt <= v.rate + 1e-9;
+    const xs = [], ys = []; let d = 1; for (let i = 0; i <= 60; i++) { const t = i * v.dt; if (t > 10) break; xs.push(t); ys.push(Math.log10(Math.max(1e-3, Math.min(10, Math.abs(d))))); d *= q; }
+    const kx = [], ky = [], ki = []; for (let K = 0.1; K <= 12.0001; K += 0.05) { const aa = Math.abs(1 - K * v.dt); kx.push(K); ky.push(aa < 1 ? Math.min(12, Math.ceil(Math.log(0.01) / Math.log(aa)) * v.dt) : 12); ki.push(Math.min(12, Math.log(100) / K)); }
+    return {
+      res: { stable, smooth, T, ok },
+      cards: [
+        { l: `1/100까지 걸리는 시간 (마감 ${f(v.deadline, 1)}초)`, v: stable ? f(T, 2) + '초' : '못 맞춤', good: stable && T <= v.deadline },
+        { l: '한 걸음마다 남는 비율 1 − K × dt', v: f(q, 2), good: smooth && stable },
+        { l: `통신 횟수 (1초에 ${v.rate}번 이하)`, v: f(1 / v.dt, 1) + '번', good: 1 / v.dt <= v.rate + 1e-9 },
+        { l: '이상적(dt → 0) 시간 ln 100 ÷ K', v: f(ideal, 2) + '초', good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: stable ? '#2f7fb8' : '#e2577f', y: ys }], xmin: 0, xmax: Math.max(xs[xs.length - 1], 0.5), ymin: -3, ymax: 1, vlines: [{ x: Math.min(v.deadline, Math.max(xs[xs.length - 1], 0.5)), c: '#2e9d6a', t: '마감' }], xlabel: '시간 (초)', ylabel: 'log₁₀(박자 차이): −2 = 0.01 라디안' }),
+      g1c: stable ? (smooth ? `구조: 걸음마다 ${f(q, 2)}배씩 줄어 로그 눈금에서 곧은 계단입니다(7장).` : `구조: 남는 비율이 음수(${f(q, 2)})라 걸음마다 부호가 바뀌며 출렁입니다. 줄어들긴 하지만 드론 불빛이 깜빡깜빡 엇갈립니다.`) : `구조: |1 − K × dt| = ${f(a, 2)} ≥ 1 이라 걸음마다 차이가 커집니다(4장의 출렁임).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }, { c: '#8a96a3', y: ki }], xmin: 0.1, xmax: 12, ymin: 0, ymax: 12, vlines: [{ x: 2 / v.dt, c: '#e2577f', t: 'K × dt = 2' }], marks: [{ x: v.K, y: Math.min(12, stable ? T : 12), c: '#1b2430', t: '내 선택' }], xlabel: '고치는 세기 K', ylabel: '1/100까지 시간 (초) · 회색 = ln 100 ÷ K' }),
+      g2c: `성과: K를 키우면 빨라지다가, K × dt가 1을 넘으면 출렁이고 2를 넘으면(K > ${f(2 / v.dt, 1)}) 영영 못 맞춥니다.`,
+      talk: [
+        ['doctor', ok ? `${f(T, 2)}초 만에 맞췄고 출렁임도 없어요.` : !stable ? `K × dt = ${f(v.K * v.dt, 2)}로 2를 넘었어요. 고칠 때마다 반대쪽으로 더 크게 넘어갑니다.` : !smooth ? `맞기는 하지만 걸음마다 부호가 바뀌어 불빛이 출렁여요(K × dt > 1).` : 1 / v.dt > v.rate ? `통신을 1초에 ${f(1 / v.dt, 1)}번 해야 해서 한도 ${v.rate}번을 넘어요.` : `${f(T, 2)}초가 걸려 마감 ${f(v.deadline, 1)}초를 넘어요. K를 올려 보세요.`],
+        ['sia', `보고합니다. 걸음마다 ${f(q, 3)}배가 되고, 0.01까지 ${stable ? steps + '걸음 × ' + f(v.dt, 2) + '초 = ' + f(T, 2) + '초' : '닿지 못합니다'}.`],
+        ['fly', ok ? '마감이 반으로 줄면? 마감을 절반으로 바꿔 봐.' : 'K를 끝까지 올리면 제일 빠르겠지? 올려 봐.'],
+        ['bot', '통신 간격은 길수록 배터리가 아껴집니다! dt를 1초로 하세요!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '마감 안에 출렁임 없이', s: '1/100까지 마감 안, 1 − K × dt ≥ 0, 통신 한도 안', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '함정 관찰: 너무 세게 고치면', s: '통신 간격은 그대로 두고 K를 올려 K × dt가 2를 넘어 영영 못 맞추는 것 보기', check: (v, r) => !r.stable },
+    { t: '조건이 바뀌어도: 마감이 절반', s: '마감을 첫 성공 때의 절반 이하로 줄이고, 통신 한도는 그대로 둔 채 다시 첫 미션 맞추기', check: (v, r, st) => !!st.m1 && v.deadline <= st.m1.deadline / 2 + 1e-9 && v.rate === st.m1.rate && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { festival: FEST, heart: HEART, drone: DRONE };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || FEST;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>환경 조건 (초록)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>내 결정 (파랑)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">미션</h2><ul class="missions" id="ms"></ul>
+  <p class="back">배운 곳 다시 보기: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>값을 직접 움직이면 판정이 시작됩니다.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'festival'); const S = SCENES[id] || FEST, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>
