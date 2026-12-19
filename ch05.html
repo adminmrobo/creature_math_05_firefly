@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 무리가 얼마나 맞았나 — 질서 지표 r · 반딧불이 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="반딧불이마다 위상을 원 위의 화살표로 바꿔 평균 냅니다. 평균 화살표의 길이 r이 0이면 제각각, 1이면 한 박자입니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5장 무리가 얼마나 맞았나 — 질서 지표 r">
+<meta property="og:description" content="반딧불이마다 위상을 원 위의 화살표로 바꿔 평균 냅니다. 평균 화살표의 길이 r이 0이면 제각각, 1이면 한 박자입니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "무리가 얼마나 맞았나 — 질서 지표 r", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["질서 지표", "원형 평균", "평균 박자"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch05.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 위상</a><a href="ch02.html">2 빛 곡선</a><a href="ch03.html">3 결합</a><a href="ch04.html">4 오일러 방법</a><a href="ch05.html" class=on>5 질서 지표</a><a href="ch06.html">6 쿠라모토 문턱</a><a href="ch07.html">7 지수 감쇠</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">반딧불이 수학 연구실 · 5장</div>
+<h1>무리가 얼마나 맞았나 — 질서 지표 r</h1>
+<figure class="hero"><img src="img/preview_clock.webp" alt="놀이터 오른쪽 위의 위상 시계. 반딧불이마다 원 위의 점 하나, 가운데 주황 화살표 길이가 질서 지표 r이다." width="1200" height="675"><figcaption>놀이터 오른쪽 위의 위상 시계. 반딧불이마다 원 위의 점 하나, 가운데 주황 화살표 길이가 질서 지표 r이다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 반딧불이마다 위상을 원 위의 화살표로 바꿔 평균 냅니다. 평균 화살표의 길이 r이 0이면 제각각, 1이면 한 박자입니다.</li><li><b>왜 중요한가:</b> 각도를 그냥 평균 내면 350도와 10도의 평균이 180도가 되는 엉터리가 나옵니다. 화살표로 평균 내면 0도가 제대로 나옵니다.</li><li><b>현장에서는:</b> 뇌파의 동기화 측정, 전력망 안정도, 관객 박수의 박자, 바람 방향의 평균, 하루 중 활동 시간의 평균이 같은 방법을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 위상</span><i>→</i><span class="">2 빛 곡선</span><i>→</i><span class="">3 결합</span><i>→</i><span class="">4 오일러 방법</span><i>→</i><span class="on">5 질서 지표</span><i>→</i><span class="">6 쿠라모토 문턱</span><i>→</i><span class="">7 지수 감쇠</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 밤 11시 50분에 잔 사람과 0시 10분에 잔 사람, 평균 몇 시에 잤을까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>0시죠. 그런데 23.83과 0.17을 그냥 평균 내면 12시, 대낮이 나와요!</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시계처럼 도는 값은 그냥 평균 내면 안 됩니다. 오늘은 화살표로 평균 내는 법을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 60마리가 얼마나 맞았는지 숫자 하나로 알고 싶습니다. 그래야 K를 바꿨을 때 &#x27;더 잘 맞았다&#x27;를 잴 수 있습니다.</p>
+      <p><b>앞 방법의 한계</b> — 위상 각도를 그냥 평균 내면 0 근처(350도와 10도)가 180도로 나옵니다. 또 평균 각도만으로는 &#x27;모였는지 흩어졌는지&#x27;를 알 수 없습니다.</p>
+      <p><b>해법</b> — 각자 θ를 길이 1인 화살표 (cos θ, sin θ)로 바꾸고, 화살표를 모두 이어 붙여 N으로 나눕니다. 그 화살표의 길이가 r, 방향이 무리의 평균 박자 ψ.</p>
+      <div class="easy"><b>쉽게 말하면</b> 줄다리기에서 모두 같은 쪽으로 당기면 힘이 다 더해지고(r = 1), 사방으로 당기면 서로 상쇄되어 줄이 안 움직입니다(r = 0).</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> cos과 sin을 둘 다 써요. 하나만 쓰면 안 돼요?</div></div>
+      <p class="school">학교 수학으로 보면: 벡터(화살표)의 덧셈, 평균, 피타고라스 정리</p>
+      <div class="formula">X = (cos θ₁ + … + cos θ_N) ÷ N,  Y = (sin θ₁ + … + sin θ_N) ÷ N<br>질서 지표 r = √(X² + Y²),  평균 박자 ψ = atan2(Y, X)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>(cos θ, sin θ)</b></td><td>원 위의 점 = 길이 1인 화살표. 각도를 &#x27;방향&#x27;으로 바꿈</td></tr><tr><td><b>X, Y</b></td><td>화살표 가로·세로를 각각 평균</td></tr><tr><td><b>r</b></td><td>평균 화살표의 길이. 0 ~ 1</td></tr><tr><td><b>ψ (프사이)</b></td><td>평균 화살표의 방향 = 무리의 박자</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>모두 0 → 화살표가 다 같은 방향 → r = <b>1</b></li><li>0, 90, 180, 270도 → 서로 상쇄 → r = <b>0</b></li><li>0, +0.5, −0.5 라디안 → X = (1 + 2 × 0.8776) ÷ 3 = 0.9184, Y = 0 → r = <b>0.9184</b></li><li>350도와 10도 → 화살표 평균 방향 <b>0도</b> (그냥 평균 내면 180도: 틀림)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> cos만 쓰면 위쪽과 아래쪽 화살표를 구별 못 하니까, 가로와 세로를 다 써야 방향이 제대로 나오는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="세 원: 왼쪽은 점들이 흩어져 평균 화살표가 짧고(r = 0.1), 가운데는 반쯤 모여 중간 길이, 오른쪽은 한곳에 모여 화살표가 원 가장자리에 닿는다(r = 0.95)">
+<rect width="860" height="290" fill="#fff"/>
+<circle cx="150" cy="140" r="90" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="2"/><circle cx="176.6" cy="54.0" r="7" fill="#8fbf2f"/><circle cx="238.7" cy="124.7" r="7" fill="#8fbf2f"/><circle cx="222.8" cy="193.0" r="7" fill="#8fbf2f"/><circle cx="153.7" cy="229.9" r="7" fill="#8fbf2f"/><circle cx="88.1" cy="205.3" r="7" fill="#8fbf2f"/><circle cx="60.6" cy="150.1" r="7" fill="#8fbf2f"/><circle cx="75.1" cy="90.1" r="7" fill="#8fbf2f"/><circle cx="124.9" cy="53.6" r="7" fill="#8fbf2f"/><line x1="150" y1="140" x2="150" y2="131.0" stroke="#e0952f" stroke-width="5"/><text x="150" y="262" font-size="15" fill="#1b2430" text-anchor="middle">제각각: r = 0.1</text><circle cx="430" cy="140" r="90" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="2"/><circle cx="341.3" cy="124.7" r="7" fill="#8fbf2f"/><circle cx="359.5" cy="84.1" r="7" fill="#8fbf2f"/><circle cx="386.9" cy="61.0" r="7" fill="#8fbf2f"/><circle cx="412.1" cy="51.8" r="7" fill="#8fbf2f"/><circle cx="439.0" cy="50.4" r="7" fill="#8fbf2f"/><circle cx="465.0" cy="57.1" r="7" fill="#8fbf2f"/><circle cx="494.6" cy="77.3" r="7" fill="#8fbf2f"/><circle cx="516.7" cy="115.9" r="7" fill="#8fbf2f"/><line x1="430" y1="140" x2="430" y2="77.0" stroke="#e0952f" stroke-width="5"/><text x="430" y="262" font-size="15" fill="#1b2430" text-anchor="middle">반쯤 모임: r = 0.7</text><circle cx="710" cy="140" r="90" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="2"/><circle cx="679.1" cy="55.5" r="7" fill="#8fbf2f"/><circle cx="692.1" cy="51.8" r="7" fill="#8fbf2f"/><circle cx="701.0" cy="50.4" r="7" fill="#8fbf2f"/><circle cx="710.0" cy="50.0" r="7" fill="#8fbf2f"/><circle cx="714.5" cy="50.1" r="7" fill="#8fbf2f"/><circle cx="723.4" cy="51.0" r="7" fill="#8fbf2f"/><circle cx="732.3" cy="52.8" r="7" fill="#8fbf2f"/><circle cx="740.9" cy="55.5" r="7" fill="#8fbf2f"/><line x1="710" y1="140" x2="710" y2="54.5" stroke="#e0952f" stroke-width="5"/><text x="710" y="262" font-size="15" fill="#1b2430" text-anchor="middle">한 박자: r = 0.95</text>
+<text x="300" y="286" font-size="14" fill="#5b6878">주황 화살표 = 초록 점(화살표)들의 평균</text>
+</svg><figcaption>원 위의 점을 화살표로 보고 평균 내면, 모일수록 평균 화살표가 길어집니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>점을 끌어 모았다 흩었다 해 보세요. 주황 화살표 길이가 어떻게 변하나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>각도를 다 더해 개수로 나누면 됩니다! 평균은 원래 그렇게 구합니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그래? &#x27;각도 그냥 평균&#x27; 켜고 점 두 개를 꼭대기 양옆(350도, 10도)에 놔 봐.</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>보라색 &#x27;그냥 평균&#x27;은 맨 아래 180도를 가리켜요. 점들은 다 꼭대기에 있는데! 화살표 평균은 정확히 꼭대기예요.</div></div></div>
+  <div id="anim" data-hint="초록 점을 끌어 보세요. &#x27;흩뜨리기&#x27;·&#x27;모으기&#x27; 버튼도 있습니다." data-alt="무리가 얼마나 맞았나 — 질서 지표 r 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=60">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>바람 방향 평균, &#x27;평균적으로 몇 시에 일어나나&#x27;, 계절별 평균 날짜처럼 한 바퀴 도는 값의 평균은 모두 화살표로 구해야 합니다.</p></div><div><h3>현장에서는</h3><p>뇌과학에서는 뇌파 여러 채널의 위상을 화살표로 평균 내 &#x27;얼마나 함께 뛰나(위상 동기화)&#x27;를 재고, 전력망 운영자는 발전기 위상들의 r로 망이 안정한지 봅니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>r은 &#x27;얼마나 모였나&#x27;만 말하고, 무리가 두 패로 갈려 반 바퀴씩 엇박으로 깜빡이면 r = 0이라 &#x27;제각각&#x27;과 구별하지 못합니다. 그럴 때는 각도를 두 배 해서(2θ) 다시 r을 재는 방법을 함께 씁니다. 또 마릿수가 적으면 제각각이어도 r이 우연히 1 ÷ √N 정도로 나옵니다.</p><p class="kicker" style="margin:6px 0 0">질서 지표의 원래 정의: Kuramoto, Y. (1984) Chemical Oscillations, Waves, and Turbulence, Springer</p></div>
+  <div class="refs"><h3>함께 읽으면 좋은 글 — 연구실의 다른 해설</h3><ul><li><a href="https://adminmrobo.github.io/vector_analysis_lab/01_everyday.html">벡터 분석 랩 1부 — 같은 1도, 다른 길이</a> <span>화살표(벡터)의 길이와 방향</span></li><li><a href="https://adminmrobo.github.io/euclidean_space_lab/00_orientation.html">자와 각도기의 방 0편 — 가방 점검</a> <span>각도를 (cos, sin)으로 바꾸기</span></li></ul><p class="kicker" style="margin:4px 0 0">전체 목록: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 목록</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch05_order.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.mean(np.cos(th)), np.mean(np.sin(th))</code></td><td>화살표 가로·세로를 각각 평균</td></tr><tr><td><code>np.hypot(c, s)</code></td><td>평균 화살표의 길이 r = √(X² + Y²)</td></tr><tr><td><code>np.arctan2(s, c)</code></td><td>평균 화살표의 방향 ψ — 네 방향을 모두 구별하는 atan2</td></tr></table>
+    <pre class="code"><code># 5장 질서 지표 — 각자의 박자를 원 위의 화살표 (cos θ, sin θ)로 바꿔 평균 낸다. 평균 화살표 길이 r.
+# r = 1 이면 모두 한 박자, r = 0 이면 제각각(고르게 퍼짐)
+# 실행: python ch05_order.py  →  ch05_order.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def order(th):
+    c, s = np.mean(np.cos(th)), np.mean(np.sin(th))
+    return np.hypot(c, s), np.arctan2(s, c)
+cases = {&quot;모두 같은 박자 (0, 0, 0)&quot;: [0, 0, 0],
+         &quot;0, 90, 180, 270도&quot;: np.radians([0, 90, 180, 270]),
+         &quot;0, +0.5, −0.5 라디안&quot;: [0, 0.5, -0.5],
+         &quot;마주 보는 둘 (0, π)&quot;: [0, np.pi]}
+for name, th in cases.items():
+    r, psi = order(np.array(th, float))
+    print(f&quot;{name}: r = {r:.4f}&quot;)
+th = np.radians([350, 10])
+print(f&quot;350도와 10도: 화살표 평균 방향 = {round(np.degrees(order(th)[1])) % 360}도,  각도 그냥 평균 = {np.mean([350, 10]):.0f}도 (틀림)&quot;)
+rng = np.random.default_rng(3)
+rand = rng.uniform(0, 2 * np.pi, 1000)
+print(f&quot;무작위 1000마리: r = {order(rand)[0]:.3f}  (1 ÷ √N = {1 / np.sqrt(1000):.3f} 정도)&quot;)
+
+fig, axs = plt.subplots(1, 3, figsize=(11, 3.8), dpi=110)
+for ax, (title, th) in zip(axs, ((&quot;scattered&quot;, rng.uniform(0, 2 * np.pi, 40)), (&quot;half gathered&quot;, rng.normal(0, 1.0, 40)), (&quot;in step&quot;, rng.normal(0, 0.25, 40)))):
+    r, psi = order(th)
+    ax.plot(np.cos(np.linspace(0, 6.3, 200)), np.sin(np.linspace(0, 6.3, 200)), color=&quot;#c9d3dd&quot;)
+    ax.plot(np.sin(th), np.cos(th), &quot;o&quot;, color=&quot;#8fbf2f&quot;, alpha=.8)
+    ax.annotate(&quot;&quot;, xy=(r * np.sin(psi), r * np.cos(psi)), xytext=(0, 0), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;, color=&quot;#e0952f&quot;, lw=3))
+    ax.set_aspect(&quot;equal&quot;); ax.axis(&quot;off&quot;); ax.set_title(f&quot;{title}: r = {r:.2f}&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_order.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">모두 같은 박자 (0, 0, 0): r = 1.0000
+0, 90, 180, 270도: r = 0.0000
+0, +0.5, −0.5 라디안: r = 0.9184
+마주 보는 둘 (0, π): r = 0.0000
+350도와 10도: 화살표 평균 방향 = 0도,  각도 그냥 평균 = 180도 (틀림)
+무작위 1000마리: r = 0.016  (1 ÷ √N = 0.032 정도)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch05_order.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch05_order.webp" alt="무리가 얼마나 맞았나 — 질서 지표 r 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_order.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 무리의 &#x27;질서 지표 r&#x27;을 계산하는 코드를 써 줘.
+- 위상 목록 θ를 받아 X = cos θ의 평균, Y = sin θ의 평균, r = √(X² + Y²), ψ = atan2(Y, X)를 돌려주는 함수를 만든다.
+- [0, 0, 0], [0, 90, 180, 270도], [0, 0.5, −0.5 라디안], [0, π]의 r을 소수 넷째 자리까지 출력한다.
+- 350도와 10도의 화살표 평균 방향(도, 0~359)과 각도를 그냥 평균 낸 값을 함께 출력한다.
+- 씨앗 3으로 무작위 위상 1000개의 r과 1 ÷ √1000을 출력한다.
+- 그림: 흩어진·반쯤 모인·모인 40마리를 원 위 점으로 그리고 평균 화살표를 그린다. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>각도를 그냥 평균 내는지 — 350도와 10도의 평균이 0도가 아니라 180도로 나오면 이 실수입니다.</li><li>atan2(Y, X) 대신 atan(Y ÷ X)를 쓰는지 — 왼쪽 절반(X &lt; 0)을 오른쪽으로 착각하고, X = 0이면 0으로 나누기 오류가 납니다.</li><li>평균 대신 합을 써서 r이 1을 넘는지 — 세 마리가 모두 0이면 r이 3이 아니라 1이어야 합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 네 화살표가 동서남북으로 서로 상쇄되어 평균 화살표 길이가 0입니다." data-wrong="화살표 네 개를 이어 붙이면 제자리로 돌아와요. 평균 화살표의 길이는?"><b>질문 1. 네 마리의 위상이 0, 90, 180, 270도일 때 r은?</b><div class="opts"><button class="opt" data-ok="0">1</button><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 + 0.878 + 0.878) ÷ 3 = 0.918, 위아래 sin은 서로 상쇄됩니다." data-wrong="X = cos들의 평균, Y = sin들의 평균이에요. Y는 0이 됩니다."><b>질문 2. 세 마리의 위상이 0, +0.5, −0.5 라디안일 때 r은? (cos 0.5 ≈ 0.878)</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0.918</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 두 패의 화살표가 정반대라 상쇄되어 0입니다. 그래서 r만으로는 &#x27;두 패&#x27;와 &#x27;제각각&#x27;을 구별하지 못해요." data-wrong="정반대 방향 화살표 두 묶음을 평균 내면?"><b>질문 3. 무리가 두 패로 갈려 반 바퀴 엇박으로 깜빡이면 r은?</b><div class="opts"><button class="opt" data-ok="0">1</button><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>무리가 얼마나 맞았는지 r로 잴 수 있게 됐습니다. 그런데 이상한 일이 있습니다. K를 조금씩 올리면 r이 조금씩 오르지 않고, 어느 문턱까지는 0에 머물다가 갑자기 오릅니다. 다음 장에서 그 문턱을 계산합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 앞 장</small>4장 오일러 방법</a><a class="next" href="ch06.html"><small>다음 장 →</small>6장 쿠라모토 문턱</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>질서 지표</dt><dd>위상들을 원 위의 화살표로 평균 낸 길이 r. 0 = 제각각, 1 = 한 박자</dd><dt>원형 평균</dt><dd>각도처럼 한 바퀴 도는 값을 (cos, sin) 화살표로 평균 내는 방법</dd><dt>평균 박자</dt><dd>평균 화살표의 방향 ψ. 무리 전체가 지금 박자의 어디쯤인지</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

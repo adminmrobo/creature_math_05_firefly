@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4장 빠르기로 한 걸음씩 — 오일러 방법 · 반딧불이 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="&#x27;지금 빠르기 × 짧은 시간&#x27;을 더하는 일을 되풀이해, 식으로 풀기 어려운 움직임을 따라갑니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4장 빠르기로 한 걸음씩 — 오일러 방법">
+<meta property="og:description" content="&#x27;지금 빠르기 × 짧은 시간&#x27;을 더하는 일을 되풀이해, 식으로 풀기 어려운 움직임을 따라갑니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "빠르기로 한 걸음씩 — 오일러 방법", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["오일러 방법", "미분방정식", "한 걸음 시간 dt"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch04.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 위상</a><a href="ch02.html">2 빛 곡선</a><a href="ch03.html">3 결합</a><a href="ch04.html" class=on>4 오일러 방법</a><a href="ch05.html">5 질서 지표</a><a href="ch06.html">6 쿠라모토 문턱</a><a href="ch07.html">7 지수 감쇠</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">반딧불이 수학 연구실 · 4장</div>
+<h1>빠르기로 한 걸음씩 — 오일러 방법</h1>
+<figure class="hero"><img src="img/preview_meadow.webp" alt="밤 풀밭 위를 날며 제각각 깜빡이는 반딧불이 60마리." width="1200" height="675"><figcaption>밤 풀밭 위를 날며 제각각 깜빡이는 반딧불이 60마리.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> &#x27;지금 빠르기 × 짧은 시간&#x27;을 더하는 일을 되풀이해, 식으로 풀기 어려운 움직임을 따라갑니다.</li><li><b>왜 중요한가:</b> 반딧불이 수십 마리가 서로 당기는 식은 손으로 풀 수 없습니다. 한 걸음씩 걸으면 컴퓨터가 몇 마리든 계산합니다.</li><li><b>현장에서는:</b> 날씨 예보, 게임 속 물리, 우주선 궤도, 약이 몸속에 퍼지는 계산, 인공지능 학습이 모두 &#x27;한 걸음씩&#x27; 계산합니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 위상</span><i>→</i><span class="">2 빛 곡선</span><i>→</i><span class="">3 결합</span><i>→</i><span class="on">4 오일러 방법</span><i>→</i><span class="">5 질서 지표</span><i>→</i><span class="">6 쿠라모토 문턱</span><i>→</i><span class="">7 지수 감쇠</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 시속 60 km로 달리는 차가 30분 뒤 어디 있을까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>30 km 앞이요! 그런데 빠르기가 계속 바뀌면… 1분마다 그때 빠르기로 다시 계산해야겠네요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그게 오늘의 방법입니다. 18세기 수학자 오일러의 이름이 붙어 있어요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 3장의 식은 &#x27;지금 빠르기&#x27;만 알려 줍니다. 빠르기는 각도에 따라 바뀌고, 각도는 빠르기에 따라 바뀝니다.</p>
+      <p><b>앞 방법의 한계</b> — 두 마리일 때는 손으로 정답 식을 구할 수 있지만, 세 마리만 넘어도 정답 식이 없습니다. 무리 전체는 더 말할 것도 없습니다.</p>
+      <p><b>해법</b> — 아주 짧은 시간 dt 동안은 빠르기가 그대로라고 보고, 각도 ← 각도 + dt × 빠르기. 새 각도로 빠르기를 다시 재고 또 한 걸음. 놀이터는 1/30초마다 한 걸음.</p>
+      <div class="easy"><b>쉽게 말하면</b> 어두운 길을 손전등으로 한 걸음 앞만 비추며 걷는 것과 같습니다. 걸음이 작을수록 길에서 덜 벗어납니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> dt라는 글자가 나와요. d는 뭐고, 왜 작을수록 좋아요?</div></div>
+      <p class="school">학교 수학으로 보면: 속력 × 시간 = 거리, 그래프의 기울기(접선)</p>
+      <div class="formula">새 값 = 지금 값 + dt × (지금 빠르기)<br>예) φ ← φ + dt × (−K × sin φ)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>dt</b></td><td>한 걸음의 시간. d는 &#x27;아주 작은 차이(difference)&#x27;라는 뜻</td></tr><tr><td><b>지금 빠르기</b></td><td>3장 식으로 지금 각도에서 잰 변화 속도</td></tr><tr><td><b>오차</b></td><td>걸음 사이에 빠르기가 바뀌는 것을 무시해서 생기는 차이. dt를 줄이면 거의 같은 비율로 줄어듦</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>K = 1, 처음 차이 φ = 1에서 1초 뒤 정답(손으로 푼 식) = <b>0.3967</b></li><li>dt = 0.5, 첫 걸음: 1 − 0.5 × sin 1 = 1 − 0.4207 = <b>0.5793</b>, 두 걸음 뒤 0.3056 (오차 0.0911)</li><li>dt = 0.1 → 10걸음 → 0.3811 (오차 0.0156),  dt = 1/30 → 30걸음 → <b>0.3916</b> (오차 0.0051)</li><li>dt = 2.5 (너무 큼) → 1 → −1.104 → 1.128 → −1.131 … <b>넘어갔다 돌아왔다 출렁임</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 걸음을 다섯 배 줄이면 오차도 거의 다섯 배 줄고, 너무 크면 골짜기를 건너뛰어 버리네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="검은 정답 곡선 위로 dt = 0.5인 큰 걸음 두 개는 곡선 아래로 벗어나고, 작은 걸음들은 곡선을 거의 따라가는 그림">
+<rect width="860" height="280" fill="#fff"/>
+<line x1="90" y1="240" x2="820" y2="240" stroke="#c9d3dd"/><line x1="90" y1="30" x2="90" y2="240" stroke="#c9d3dd"/>
+<text x="796" y="262" font-size="13" fill="#5b6878">시간</text><text x="20" y="40" font-size="13" fill="#5b6878">차이 φ</text>
+<path d="M90 50 L90.0 50.0 L93.6 51.6 L97.2 53.2 L100.8 54.8 L104.4 56.3 L108.0 57.9 L111.6 59.4 L115.2 61.0 L118.8 62.5 L122.4 64.0 L126.0 65.5 L129.6 67.1 L133.2 68.5 L136.8 70.0 L140.4 71.5 L144.0 73.0 L147.6 74.4 L151.2 75.9 L154.8 77.3 L158.4 78.8 L162.0 80.2 L165.6 81.6 L169.2 83.0 L172.8 84.4 L176.4 85.8 L180.0 87.1 L183.6 88.5 L187.2 89.9 L190.8 91.2 L194.4 92.5 L198.0 93.9 L201.6 95.2 L205.2 96.5 L208.8 97.8 L212.4 99.1 L216.0 100.4 L219.6 101.6 L223.2 102.9 L226.8 104.1 L230.4 105.4 L234.0 106.6 L237.6 107.8 L241.2 109.0 L244.8 110.2 L248.4 111.4 L252.0 112.6 L255.6 113.8 L259.2 115.0 L262.8 116.1 L266.4 117.3 L270.0 118.4 L273.6 119.5 L277.2 120.7 L280.8 121.8 L284.4 122.9 L288.0 124.0 L291.6 125.1 L295.2 126.1 L298.8 127.2 L302.4 128.3 L306.0 129.3 L309.6 130.4 L313.2 131.4 L316.8 132.4 L320.4 133.4 L324.0 134.4 L327.6 135.4 L331.2 136.4 L334.8 137.4 L338.4 138.4 L342.0 139.3 L345.6 140.3 L349.2 141.2 L352.8 142.2 L356.4 143.1 L360.0 144.0 L363.6 144.9 L367.2 145.9 L370.8 146.8 L374.4 147.6 L378.0 148.5 L381.6 149.4 L385.2 150.3 L388.8 151.1 L392.4 152.0 L396.0 152.8 L399.6 153.7 L403.2 154.5 L406.8 155.3 L410.4 156.1 L414.0 156.9 L417.6 157.7 L421.2 158.5 L424.8 159.3 L428.4 160.1 L432.0 160.9 L435.6 161.6 L439.2 162.4 L442.8 163.2 L446.4 163.9 L450.0 164.6 L453.6 165.4 L457.2 166.1 L460.8 166.8 L464.4 167.5 L468.0 168.2 L471.6 168.9 L475.2 169.6 L478.8 170.3 L482.4 171.0 L486.0 171.6 L489.6 172.3 L493.2 173.0 L496.8 173.6 L500.4 174.3 L504.0 174.9 L507.6 175.5 L511.2 176.2 L514.8 176.8 L518.4 177.4 L522.0 178.0 L525.6 178.6 L529.2 179.2 L532.8 179.8 L536.4 180.4 L540.0 181.0 L543.6 181.6 L547.2 182.2 L550.8 182.7 L554.4 183.3 L558.0 183.8 L561.6 184.4 L565.2 184.9 L568.8 185.5 L572.4 186.0 L576.0 186.5 L579.6 187.1 L583.2 187.6 L586.8 188.1 L590.4 188.6 L594.0 189.1 L597.6 189.6 L601.2 190.1 L604.8 190.6 L608.4 191.1 L612.0 191.6 L615.6 192.0 L619.2 192.5 L622.8 193.0 L626.4 193.4 L630.0 193.9 L633.6 194.4 L637.2 194.8 L640.8 195.3 L644.4 195.7 L648.0 196.1 L651.6 196.6 L655.2 197.0 L658.8 197.4 L662.4 197.8 L666.0 198.3 L669.6 198.7 L673.2 199.1 L676.8 199.5 L680.4 199.9 L684.0 200.3 L687.6 200.7 L691.2 201.1 L694.8 201.4 L698.4 201.8 L702.0 202.2 L705.6 202.6 L709.2 202.9 L712.8 203.3 L716.4 203.7 L720.0 204.0 L723.6 204.4 L727.2 204.7 L730.8 205.1 L734.4 205.4 L738.0 205.8 L741.6 206.1 L745.2 206.5 L748.8 206.8 L752.4 207.1 L756.0 207.4 L759.6 207.8 L763.2 208.1 L766.8 208.4 L770.4 208.7 L774.0 209.0 L777.6 209.3 L781.2 209.6 L784.8 209.9 L788.4 210.2 L792.0 210.5 L795.6 210.8 L799.2 211.1 L802.8 211.4 L806.4 211.7 L810.0 212.0" fill="none" stroke="#1b2430" stroke-width="3"/>
+<polyline points="90,50 270,129.9 450,181.9" fill="none" stroke="#e2577f" stroke-width="3"/>
+<circle cx="90" cy="50" r="6" fill="#e2577f"/><circle cx="270" cy="129.9" r="6" fill="#e2577f"/><circle cx="450" cy="181.9" r="6" fill="#e2577f"/>
+<line x1="450" y1="164.6" x2="450" y2="181.9" stroke="#e0952f" stroke-width="3"/>
+<text x="462" y="186" font-size="14" fill="#e0952f">오차 0.091</text>
+<text x="292" y="122" font-size="14" fill="#e2577f">dt = 0.5: 0.5793</text>
+<text x="470" y="140" font-size="14" fill="#1b2430">정답 1초 뒤 0.3967</text>
+<text x="120" y="272" font-size="14" fill="#5b6878">걸음마다 '지금 기울기'로 직선을 그어 다음 점을 정한다</text>
+</svg><figcaption>걸음이 크면 곡선이 휘는 것을 놓쳐 바깥으로 벗어납니다. 걸음을 줄이면 곡선에 붙습니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>한 걸음 시간 dt를 0.03에서 1.5까지 바꿔 보세요. 점들이 정답 곡선을 잘 따라가나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>걸음을 크게 하면 계산이 빨라집니다! 1.5초 걸음이면 50배 빠릅니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? dt를 2 넘게 올리고 점이 어디로 가는지 봐.</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>0으로 가야 하는데 위아래로 넘나들며 출렁여요! 빨라도 답이 틀리면 소용없네요.</div></div></div>
+  <div id="anim" data-hint="검은 선이 정답, 점이 오일러 걸음입니다. dt를 키우면 점이 곡선을 벗어납니다." data-alt="빠르기로 한 걸음씩 — 오일러 방법 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?dt=0.2">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="4장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>내비게이션이 터널 안에서 GPS 신호를 잃으면, 마지막 빠르기와 방향으로 &#x27;이만큼 갔겠지&#x27; 하고 위치를 한 걸음씩 짐작합니다. 터널이 길수록 오차가 쌓입니다.</p></div><div><h3>현장에서는</h3><p>날씨 예보는 대기를 작은 칸으로 나누고 몇 분 단위로 한 걸음씩 계산합니다. 게임 물리 엔진은 1/60초씩, 인공지능 학습(경사 하강법)도 &#x27;기울기 × 보폭&#x27;만큼 한 걸음씩 갑니다. 보폭이 크면 출렁이는 것도 같습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>오일러 방법은 가장 단순한 한 걸음 계산이라 오차가 dt에 비례해 쌓입니다. 정밀한 계산에서는 한 걸음 안에서 빠르기를 여러 번 재는 룽게-쿠타 방법을 씁니다. 놀이터는 1/30초 걸음으로 눈에 보이는 차이가 없을 만큼만 정확합니다.</p><p class="kicker" style="margin:6px 0 0">수치 해법 입문: Press, W. H. 외 (2007) Numerical Recipes, 3rd ed., 17장 — 상미분방정식 적분</p></div>
+  <div class="refs"><h3>함께 읽으면 좋은 글 — 연구실의 다른 해설</h3><ul><li><a href="https://adminmrobo.github.io/neural_net_from_scratch_lab/ep02_learning_rate.html">신경망을 처음부터 2편 — 보폭(학습률)</a> <span>보폭이 너무 크면 출렁이는 것 — dt와 같은 이야기</span></li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/11_calculus.html">수리 도감 11장 미적분 기초</a> <span>미분(빠르기)과 적분(쌓인 양)</span></li></ul><p class="kicker" style="margin:4px 0 0">전체 목록: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 목록</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch04_euler.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>phi = phi + dt * (-K * np.sin(phi))</code></td><td>오일러 한 걸음: 지금 빠르기 × dt를 더함</td></tr><tr><td><code>2 * np.arctan(np.tan(phi0 / 2) * np.exp(-K * t))</code></td><td>두 마리일 때만 손으로 풀리는 정답 식 (비교용)</td></tr><tr><td><code>abs(ps[-1] - exact(1.0))</code></td><td>오일러 값과 정답의 차이 = 오차</td></tr></table>
+    <pre class="code"><code># 4장 오일러 방법 — 식이 &#x27;빠르기&#x27;만 알려 줄 때, dt씩 걸어가며 값을 구한다: φ ← φ + dt × (−K sin φ)
+# 정답(손으로 푼 식): tan(φ/2) = tan(φ0/2) × e^(−K t)
+# 실행: python ch04_euler.py  →  ch04_euler.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+K, phi0 = 1.0, 1.0
+def exact(t): return 2 * np.arctan(np.tan(phi0 / 2) * np.exp(-K * t))
+def euler(dt, T=1.0):
+    phi, ts, ps = phi0, [0.0], [phi0]
+    for i in range(int(round(T / dt))):
+        phi = phi + dt * (-K * np.sin(phi)); ts.append((i + 1) * dt); ps.append(phi)
+    return np.array(ts), np.array(ps)
+print(f&quot;정답 φ(1초) = {exact(1.0):.4f}&quot;)
+for dt in (0.5, 0.1, 1 / 30):
+    ts, ps = euler(dt)
+    print(f&quot;dt = {dt:.4f}: {len(ts) - 1}걸음 → φ(1초) = {ps[-1]:.4f}, 오차 {abs(ps[-1] - exact(1.0)):.4f}&quot;)
+ts, ps = euler(0.5)
+print(f&quot;dt = 0.5 첫 걸음: 1 − 0.5 × sin(1) = {ps[1]:.4f}&quot;)
+ts, ps = euler(2.5, 10)
+print(&quot;dt = 2.5 (너무 큼):&quot;, &quot; → &quot;.join(f&quot;{p:.3f}&quot; for p in ps[:5]), &quot;… 부호가 바뀌며 출렁임&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+tt = np.linspace(0, 3, 300); a1.plot(tt, exact(tt), color=&quot;#1b2430&quot;, lw=2, label=&quot;exact&quot;)
+for dt, col in ((0.5, &quot;#e2577f&quot;), (0.1, &quot;#e0952f&quot;), (1 / 30, &quot;#2f7fb8&quot;)):
+    ts, ps = euler(dt, 3); a1.plot(ts, ps, &quot;o-&quot; if dt &gt; 0.05 else &quot;-&quot;, ms=4, color=col, label=f&quot;Euler dt = {dt:.3f}&quot;)
+a1.set_xlabel(&quot;time (s)&quot;); a1.set_ylabel(&quot;gap φ (rad)&quot;); a1.legend(fontsize=8); a1.set_title(&quot;Smaller steps follow the exact curve&quot;)
+ts, ps = euler(2.5, 15); a2.plot(ts, ps, &quot;o-&quot;, color=&quot;#8a6fd1&quot;, label=&quot;dt = 2.5&quot;)
+ts, ps = euler(1.0, 15); a2.plot(ts, ps, &quot;o-&quot;, color=&quot;#2e9d6a&quot;, label=&quot;dt = 1.0&quot;)
+a2.axhline(0, color=&quot;#c9d3dd&quot;); a2.set_xlabel(&quot;time (s)&quot;); a2.legend(fontsize=8); a2.set_title(&quot;Too-big steps overshoot and wobble&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch04_euler.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">정답 φ(1초) = 0.3967
+dt = 0.5000: 2걸음 → φ(1초) = 0.3056, 오차 0.0911
+dt = 0.1000: 10걸음 → φ(1초) = 0.3811, 오차 0.0156
+dt = 0.0333: 30걸음 → φ(1초) = 0.3916, 오차 0.0051
+dt = 0.5 첫 걸음: 1 − 0.5 × sin(1) = 0.5793
+dt = 2.5 (너무 큼): 1.000 → -1.104 → 1.128 → -1.131 → 1.131 … 부호가 바뀌며 출렁임</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch04_euler.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch04_euler.webp" alt="빠르기로 한 걸음씩 — 오일러 방법 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch04_euler.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;오일러 방법&#x27;을 확인하는 코드를 써 줘.
+- 차이 φ의 빠르기는 −K × sin φ 이다. K = 1, 처음 φ = 1.
+- 정답 식 φ(t) = 2 × atan(tan(φ0 ÷ 2) × e^(−K t))로 1초 뒤 값을 소수 넷째 자리까지 출력한다.
+- dt = 0.5, 0.1, 1/30으로 φ ← φ + dt × (−K sin φ)를 1초가 될 때까지 되풀이해, 걸음 수, 1초 뒤 값, 정답과의 오차를 출력한다.
+- dt = 0.5 첫 걸음 값을 출력한다.
+- dt = 2.5로 다섯 걸음의 값을 출력해 출렁이는지 보여 준다.
+- 그림: 왼쪽에 정답 곡선과 dt별 오일러 점, 오른쪽에 dt = 2.5와 1.0의 출렁임. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>새 값을 계산할 때 &#x27;방금 바꾼 값&#x27;이 아니라 처음 값으로 빠르기를 계속 재는지 — 그러면 직선으로만 가서 1초 뒤 값이 0.1585처럼 엉뚱하게 나옵니다.</li><li>걸음 수를 T ÷ dt로 구하면서 소수 오차로 한 걸음을 빼먹는지(예: 1 ÷ (1/30) = 29.999…) — round로 반올림해야 30걸음이 됩니다.</li><li>dt를 줄이면 오차가 0이 된다고 쓰는지 — 줄어들 뿐 0은 아닙니다. dt = 1/30에서도 0.0051 남습니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 1 + 0.5 × (−0.841) = 1 − 0.4207 = 0.5793입니다." data-wrong="새 값 = 지금 값 + dt × 빠르기예요. 빠르기는 −sin 1 ≈ −0.841입니다."><b>질문 1. φ = 1, K = 1, dt = 0.5일 때 오일러 첫 걸음 뒤 값은? (sin 1 ≈ 0.841)</b><div class="opts"><button class="opt" data-ok="1">0.5793</button><button class="opt" data-ok="0">0.1585</button><button class="opt" data-ok="0">0.4207</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.0156 → 0.0051, 걸음을 3배 줄이니 오차도 약 3분의 1입니다." data-wrong="오일러 방법의 오차는 dt에 거의 비례해요."><b>질문 2. dt를 0.1에서 1/30로 줄이면 오차는 대략?</b><div class="opts"><button class="opt" data-ok="0">그대로</button><button class="opt" data-ok="1">약 3분의 1로</button><button class="opt" data-ok="0">0이 된다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. dt = 2.5에서 1 → −1.104 → 1.128처럼 0을 건너뛰며 출렁입니다." data-wrong="한 걸음이 골짜기 폭보다 크면 어디에 떨어질까요?"><b>질문 3. dt가 너무 크면 어떤 일이 생기나요?</b><div class="opts"><button class="opt" data-ok="0">더 정확해진다</button><button class="opt" data-ok="1">값이 넘어갔다 돌아왔다 출렁인다</button><button class="opt" data-ok="0">계산이 멈춘다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>이제 몇 마리든 한 걸음씩 계산할 수 있습니다. 그런데 60마리가 얼마나 &#x27;맞았는지&#x27;는 어떻게 숫자 하나로 말할까요? 다음 장에서 무리 전체의 질서를 재는 화살표를 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← 앞 장</small>3장 결합</a><a class="next" href="ch05.html"><small>다음 장 →</small>5장 질서 지표</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>오일러 방법</dt><dd>지금 빠르기 × dt를 더해 한 걸음씩 나아가는 가장 단순한 수치 계산법</dd><dt>미분방정식</dt><dd>지금 상태가 변화 속도를 정하는 식</dd><dt>한 걸음 시간 dt</dt><dd>오일러 방법에서 한 번에 건너뛰는 시간. 작을수록 정확, 크면 출렁임</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

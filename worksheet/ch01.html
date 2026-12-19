@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 1장 · 반딧불이 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch01.html">1장 해설로</a></div>
+<div class="meta">반딧불이 수학 연구실 · 활동지</div>
+<h1>1장 박자를 각도로 세기 — 위상</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 반딧불이가 &#x27;지금 박자의 어디쯤인지&#x27;를 시곗바늘 같은 각도 θ 하나로 셉니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">각속도 ω = 2π ÷ T<br>위상 θ(t) = θ₀ + ω × t   (2π를 넘으면 깜빡, 다시 0부터)</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>두 주기를 1.0초와 1.1초로</td><td></td><td></td></tr><tr><td>두 주기를 1.0초와 1.2초로</td><td></td><td></td></tr><tr><td>두 주기를 같게</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>주기가 2초인 반딧불이의 각속도 ω는?</p><ol type="a"><li>2π ≈ 6.283</li><li>π ≈ 3.142</li><li>4π ≈ 12.566</li></ol><p class="blank">내 답과 이유: </p></li><li><p>주기 1초인 반딧불이가 0.5초 뒤 있는 위상은?</p><ol type="a"><li>0.5 라디안</li><li>π ≈ 3.142 라디안 (반 바퀴)</li><li>2π (한 바퀴)</li></ol><p class="blank">내 답과 이유: </p></li><li><p>주기 1.0초와 1.2초인 두 마리가 함께 깜빡인 뒤, 다시 함께 깜빡이기까지는?</p><ol type="a"><li>0.2초</li><li>6초</li><li>12초</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>π ≈ 3.142 — 맞아요. ω = 2π ÷ 2 = π, 1초에 반 바퀴씩 돕니다.</li><li>π ≈ 3.142 라디안 (반 바퀴) — 맞아요. 6.283 × 0.5 = 3.142, 반 바퀴입니다. 이때 가장 어둡습니다.</li><li>6초 — 맞아요. 1.0 × 1.2 ÷ 0.2 = 6초입니다. 차이가 두 배가 되니 11초의 거의 절반이 됐어요.</li></ol><p class="meta">숫자는 저장소의 python/ch01_phase.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2장 각도를 빛으로 바꾸기 — 빛 곡선 · 반딧불이 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="위상 θ를 밝기로 바꾸는 곡선 ((1 + cos θ) ÷ 2)^k를 만듭니다. k가 클수록 짧고 또렷하게 반짝입니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2장 각도를 빛으로 바꾸기 — 빛 곡선">
+<meta property="og:description" content="위상 θ를 밝기로 바꾸는 곡선 ((1 + cos θ) ÷ 2)^k를 만듭니다. k가 클수록 짧고 또렷하게 반짝입니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "각도를 빛으로 바꾸기 — 빛 곡선", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["빛 곡선", "코사인", "거듭제곱으로 뾰족하게"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch02.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 위상</a><a href="ch02.html" class=on>2 빛 곡선</a><a href="ch03.html">3 결합</a><a href="ch04.html">4 오일러 방법</a><a href="ch05.html">5 질서 지표</a><a href="ch06.html">6 쿠라모토 문턱</a><a href="ch07.html">7 지수 감쇠</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">반딧불이 수학 연구실 · 2장</div>
+<h1>각도를 빛으로 바꾸기 — 빛 곡선</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 반딧불이 한 마리를 가까이 본 모습. 꽁무니 등은 숫자, 몸통은 자음, 날개는 모음 글자로 되어 있다." width="1200" height="675"><figcaption>3D 놀이터 속 반딧불이 한 마리를 가까이 본 모습. 꽁무니 등은 숫자, 몸통은 자음, 날개는 모음 글자로 되어 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 위상 θ를 밝기로 바꾸는 곡선 ((1 + cos θ) ÷ 2)^k를 만듭니다. k가 클수록 짧고 또렷하게 반짝입니다.</li><li><b>왜 중요한가:</b> 밝기는 음수가 될 수 없고, 반딧불이는 한 바퀴 중 잠깐만 켜집니다. 곡선 모양 하나로 둘을 모두 맞춥니다.</li><li><b>현장에서는:</b> 화면 밝기 조절, 조명 디밍, 심장 박동 그래프, 음악 신시사이저의 소리 모양(엔벨로프)이 같은 생각으로 &#x27;모양&#x27;을 만듭니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 위상</span><i>→</i><span class="on">2 빛 곡선</span><i>→</i><span class="">3 결합</span><i>→</i><span class="">4 오일러 방법</span><i>→</i><span class="">5 질서 지표</span><i>→</i><span class="">6 쿠라모토 문턱</span><i>→</i><span class="">7 지수 감쇠</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 바늘 각도가 있으니 밝기를 정해 봅시다. 어떤 곡선이 좋을까요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>오르락내리락하니까 사인 곡선이요! 그런데 사인은 반은 음수잖아요. 빛이 음수일 수는 없는데…</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>좋은 질문이에요. 오늘은 사인을 0과 1 사이로 옮기고, 꼭대기만 뾰족하게 남기는 법을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 반딧불이는 한 바퀴 중 아주 잠깐만 켜지고 나머지는 꺼져 있습니다. 밝기는 0보다 작을 수 없습니다.</p>
+      <p><b>앞 방법의 한계</b> — cos θ를 그대로 쓰면 반은 음수(마이너스 밝기)가 되고, 켜져 있는 시간이 한 바퀴의 절반이나 되어 &#x27;반짝&#x27;이 아니라 &#x27;은은한 숨쉬기&#x27;가 됩니다.</p>
+      <p><b>해법</b> — (1 + cos θ) ÷ 2로 0~1 사이로 옮긴 뒤 k제곱합니다. 1보다 작은 수는 여러 번 곱하면 빨리 0에 가까워지니, 꼭대기(1) 근처만 밝게 남습니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 0.9를 여러 번 곱하면 0.81, 0.73, … 줄어들지만 1은 몇 번 곱해도 1입니다. 그래서 꼭대기만 살아남습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 괄호 바깥에 작은 k가 있어요. 거듭제곱을 하면 왜 반짝이 짧아져요?</div></div>
+      <p class="school">학교 수학으로 보면: 코사인 그래프, 그래프 평행이동·늘이기, 거듭제곱</p>
+      <div class="formula">밝기 b(θ) = ((1 + cos θ) ÷ 2)^k<br>θ = 0에서 1(가장 밝음),  θ = π에서 0(꺼짐)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>cos θ</b></td><td>−1과 1 사이를 오가는 곡선. θ = 0(깜빡 순간)에서 1</td></tr><tr><td><b>(1 + cos θ) ÷ 2</b></td><td>1을 더해 0~2로 올리고 반으로 줄여 0~1로 맞춤</td></tr><tr><td><b>k</b></td><td>뾰족함. k번 곱하면 1 근처만 남음</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>θ = 0 → ((1 + 1) ÷ 2)⁸ = 1⁸ = <b>1</b> → 가장 밝음</li><li>θ = π/4(45도) → k = 1이면 0.8536, k = 8이면 0.8536⁸ = <b>0.2817</b></li><li>θ = π/2(90도) → k = 1이면 0.5, k = 8이면 0.5⁸ = <b>0.0039</b> → 거의 꺼짐</li><li>밝기가 0.5를 넘는 시간: k = 1이면 한 주기의 50%, k = 8이면 <b>18.6%</b>(1초 중 0.186초)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 1은 몇 번 곱해도 1이고 0.5는 여덟 번 곱하면 0.004가 되니까, k를 키우면 꼭대기만 남는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="θ에 따른 밝기 곡선. k = 1은 넓고 둥근 언덕, k = 8은 좁고 뾰족한 봉우리, 점선 sin θ는 아래로 음수까지 내려간다">
+<rect width="860" height="280" fill="#fff"/>
+<line x1="80" y1="200" x2="800" y2="200" stroke="#c9d3dd"/><line x1="440" y1="30" x2="440" y2="250" stroke="#e3e8ee"/>
+<line x1="80" y1="115" x2="800" y2="115" stroke="#e3e8ee" stroke-dasharray="4 5"/><text x="40" y="119" font-size="13" fill="#5b6878">0.5</text>
+<text x="52" y="204" font-size="13" fill="#5b6878">0</text><text x="52" y="34" font-size="13" fill="#5b6878">1</text>
+<text x="74" y="222" font-size="13" fill="#5b6878">−π</text><text x="434" y="222" font-size="13" fill="#5b6878">0</text><text x="792" y="222" font-size="13" fill="#5b6878">π</text>
+<path d="M80 200 L80.0 200.0 L83.6 200.0 L87.2 199.8 L90.8 199.6 L94.4 199.3 L98.0 199.0 L101.6 198.5 L105.2 198.0 L108.8 197.3 L112.4 196.6 L116.0 195.8 L119.6 195.0 L123.2 194.0 L126.8 193.0 L130.4 191.9 L134.0 190.7 L137.6 189.5 L141.2 188.2 L144.8 186.8 L148.4 185.3 L152.0 183.8 L155.6 182.2 L159.2 180.5 L162.8 178.8 L166.4 177.0 L170.0 175.1 L173.6 173.2 L177.2 171.2 L180.8 169.2 L184.4 167.1 L188.0 165.0 L191.6 162.8 L195.2 160.5 L198.8 158.3 L202.4 155.9 L206.0 153.6 L209.6 151.2 L213.2 148.8 L216.8 146.3 L220.4 143.8 L224.0 141.3 L227.6 138.7 L231.2 136.1 L234.8 133.5 L238.4 130.9 L242.0 128.3 L245.6 125.7 L249.2 123.0 L252.8 120.3 L256.4 117.7 L260.0 115.0 L263.6 112.3 L267.2 109.7 L270.8 107.0 L274.4 104.3 L278.0 101.7 L281.6 99.1 L285.2 96.5 L288.8 93.9 L292.4 91.3 L296.0 88.7 L299.6 86.2 L303.2 83.7 L306.8 81.2 L310.4 78.8 L314.0 76.4 L317.6 74.1 L321.2 71.7 L324.8 69.5 L328.4 67.2 L332.0 65.0 L335.6 62.9 L339.2 60.8 L342.8 58.8 L346.4 56.8 L350.0 54.9 L353.6 53.0 L357.2 51.2 L360.8 49.5 L364.4 47.8 L368.0 46.2 L371.6 44.7 L375.2 43.2 L378.8 41.8 L382.4 40.5 L386.0 39.3 L389.6 38.1 L393.2 37.0 L396.8 36.0 L400.4 35.0 L404.0 34.2 L407.6 33.4 L411.2 32.7 L414.8 32.0 L418.4 31.5 L422.0 31.0 L425.6 30.7 L429.2 30.4 L432.8 30.2 L436.4 30.0 L440.0 30.0 L443.6 30.0 L447.2 30.2 L450.8 30.4 L454.4 30.7 L458.0 31.0 L461.6 31.5 L465.2 32.0 L468.8 32.7 L472.4 33.4 L476.0 34.2 L479.6 35.0 L483.2 36.0 L486.8 37.0 L490.4 38.1 L494.0 39.3 L497.6 40.5 L501.2 41.8 L504.8 43.2 L508.4 44.7 L512.0 46.2 L515.6 47.8 L519.2 49.5 L522.8 51.2 L526.4 53.0 L530.0 54.9 L533.6 56.8 L537.2 58.8 L540.8 60.8 L544.4 62.9 L548.0 65.0 L551.6 67.2 L555.2 69.5 L558.8 71.7 L562.4 74.1 L566.0 76.4 L569.6 78.8 L573.2 81.2 L576.8 83.7 L580.4 86.2 L584.0 88.7 L587.6 91.3 L591.2 93.9 L594.8 96.5 L598.4 99.1 L602.0 101.7 L605.6 104.3 L609.2 107.0 L612.8 109.7 L616.4 112.3 L620.0 115.0 L623.6 117.7 L627.2 120.3 L630.8 123.0 L634.4 125.7 L638.0 128.3 L641.6 130.9 L645.2 133.5 L648.8 136.1 L652.4 138.7 L656.0 141.3 L659.6 143.8 L663.2 146.3 L666.8 148.8 L670.4 151.2 L674.0 153.6 L677.6 155.9 L681.2 158.3 L684.8 160.5 L688.4 162.8 L692.0 165.0 L695.6 167.1 L699.2 169.2 L702.8 171.2 L706.4 173.2 L710.0 175.1 L713.6 177.0 L717.2 178.8 L720.8 180.5 L724.4 182.2 L728.0 183.8 L731.6 185.3 L735.2 186.8 L738.8 188.2 L742.4 189.5 L746.0 190.7 L749.6 191.9 L753.2 193.0 L756.8 194.0 L760.4 195.0 L764.0 195.8 L767.6 196.6 L771.2 197.3 L774.8 198.0 L778.4 198.5 L782.0 199.0 L785.6 199.3 L789.2 199.6 L792.8 199.8 L796.4 200.0 L800.0 200.0" fill="none" stroke="#5b6878" stroke-width="2.5"/>
+<path d="M80 200 L80.0 200.0 L83.6 200.0 L87.2 200.0 L90.8 200.0 L94.4 200.0 L98.0 200.0 L101.6 200.0 L105.2 200.0 L108.8 200.0 L112.4 200.0 L116.0 200.0 L119.6 200.0 L123.2 200.0 L126.8 200.0 L130.4 200.0 L134.0 200.0 L137.6 200.0 L141.2 200.0 L144.8 200.0 L148.4 200.0 L152.0 200.0 L155.6 200.0 L159.2 200.0 L162.8 200.0 L166.4 200.0 L170.0 200.0 L173.6 200.0 L177.2 200.0 L180.8 200.0 L184.4 200.0 L188.0 200.0 L191.6 200.0 L195.2 200.0 L198.8 200.0 L202.4 200.0 L206.0 200.0 L209.6 200.0 L213.2 200.0 L216.8 200.0 L220.4 200.0 L224.0 200.0 L227.6 200.0 L231.2 199.9 L234.8 199.9 L238.4 199.9 L242.0 199.8 L245.6 199.8 L249.2 199.7 L252.8 199.6 L256.4 199.5 L260.0 199.3 L263.6 199.1 L267.2 198.9 L270.8 198.6 L274.4 198.3 L278.0 197.9 L281.6 197.4 L285.2 196.8 L288.8 196.1 L292.4 195.2 L296.0 194.3 L299.6 193.1 L303.2 191.8 L306.8 190.4 L310.4 188.7 L314.0 186.7 L317.6 184.6 L321.2 182.1 L324.8 179.4 L328.4 176.5 L332.0 173.2 L335.6 169.6 L339.2 165.7 L342.8 161.5 L346.4 156.9 L350.0 152.1 L353.6 147.0 L357.2 141.6 L360.8 135.9 L364.4 130.0 L368.0 123.8 L371.6 117.5 L375.2 111.1 L378.8 104.6 L382.4 98.0 L386.0 91.4 L389.6 84.9 L393.2 78.5 L396.8 72.3 L400.4 66.3 L404.0 60.6 L407.6 55.2 L411.2 50.2 L414.8 45.7 L418.4 41.7 L422.0 38.2 L425.6 35.3 L429.2 33.0 L432.8 31.3 L436.4 30.3 L440.0 30.0 L443.6 30.3 L447.2 31.3 L450.8 33.0 L454.4 35.3 L458.0 38.2 L461.6 41.7 L465.2 45.7 L468.8 50.2 L472.4 55.2 L476.0 60.6 L479.6 66.3 L483.2 72.3 L486.8 78.5 L490.4 84.9 L494.0 91.4 L497.6 98.0 L501.2 104.6 L504.8 111.1 L508.4 117.5 L512.0 123.8 L515.6 130.0 L519.2 135.9 L522.8 141.6 L526.4 147.0 L530.0 152.1 L533.6 156.9 L537.2 161.5 L540.8 165.7 L544.4 169.6 L548.0 173.2 L551.6 176.5 L555.2 179.4 L558.8 182.1 L562.4 184.6 L566.0 186.7 L569.6 188.7 L573.2 190.4 L576.8 191.8 L580.4 193.1 L584.0 194.3 L587.6 195.2 L591.2 196.1 L594.8 196.8 L598.4 197.4 L602.0 197.9 L605.6 198.3 L609.2 198.6 L612.8 198.9 L616.4 199.1 L620.0 199.3 L623.6 199.5 L627.2 199.6 L630.8 199.7 L634.4 199.8 L638.0 199.8 L641.6 199.9 L645.2 199.9 L648.8 199.9 L652.4 200.0 L656.0 200.0 L659.6 200.0 L663.2 200.0 L666.8 200.0 L670.4 200.0 L674.0 200.0 L677.6 200.0 L681.2 200.0 L684.8 200.0 L688.4 200.0 L692.0 200.0 L695.6 200.0 L699.2 200.0 L702.8 200.0 L706.4 200.0 L710.0 200.0 L713.6 200.0 L717.2 200.0 L720.8 200.0 L724.4 200.0 L728.0 200.0 L731.6 200.0 L735.2 200.0 L738.8 200.0 L742.4 200.0 L746.0 200.0 L749.6 200.0 L753.2 200.0 L756.8 200.0 L760.4 200.0 L764.0 200.0 L767.6 200.0 L771.2 200.0 L774.8 200.0 L778.4 200.0 L782.0 200.0 L785.6 200.0 L789.2 200.0 L792.8 200.0 L796.4 200.0 L800.0 200.0" fill="#f4f9e3" stroke="#8fbf2f" stroke-width="3.5"/>
+<path d="M80 200 L80.0 200.0 L83.6 202.7 L87.2 205.3 L90.8 208.0 L94.4 210.7 L98.0 213.3 L101.6 215.9 L105.2 218.5 L108.8 221.1 L112.4 223.7 L116.0 226.3 L119.6 228.8 L123.2 231.3 L126.8 233.8 L130.4 236.2 L134.0 238.6 L137.6 240.9 L141.2 243.3 L144.8 245.5 L148.4 247.8 L152.0 250.0 L155.6 252.1 L159.2 254.2 L162.8 256.2 L166.4 258.2 L170.0 260.1 L173.6 262.0 L177.2 263.8 L180.8 265.5 L184.4 267.2 L188.0 268.8 L191.6 270.3 L195.2 271.8 L198.8 273.2 L202.4 274.5 L206.0 275.7 L209.6 276.9 L213.2 278.0 L216.8 279.0 L220.4 280.0 L224.0 280.8 L227.6 281.6 L231.2 282.3 L234.8 283.0 L238.4 283.5 L242.0 284.0 L245.6 284.3 L249.2 284.6 L252.8 284.8 L256.4 285.0 L260.0 285.0 L263.6 285.0 L267.2 284.8 L270.8 284.6 L274.4 284.3 L278.0 284.0 L281.6 283.5 L285.2 283.0 L288.8 282.3 L292.4 281.6 L296.0 280.8 L299.6 280.0 L303.2 279.0 L306.8 278.0 L310.4 276.9 L314.0 275.7 L317.6 274.5 L321.2 273.2 L324.8 271.8 L328.4 270.3 L332.0 268.8 L335.6 267.2 L339.2 265.5 L342.8 263.8 L346.4 262.0 L350.0 260.1 L353.6 258.2 L357.2 256.2 L360.8 254.2 L364.4 252.1 L368.0 250.0 L371.6 247.8 L375.2 245.5 L378.8 243.3 L382.4 240.9 L386.0 238.6 L389.6 236.2 L393.2 233.8 L396.8 231.3 L400.4 228.8 L404.0 226.3 L407.6 223.7 L411.2 221.1 L414.8 218.5 L418.4 215.9 L422.0 213.3 L425.6 210.7 L429.2 208.0 L432.8 205.3 L436.4 202.7 L440.0 200.0 L443.6 197.3 L447.2 194.7 L450.8 192.0 L454.4 189.3 L458.0 186.7 L461.6 184.1 L465.2 181.5 L468.8 178.9 L472.4 176.3 L476.0 173.7 L479.6 171.2 L483.2 168.7 L486.8 166.2 L490.4 163.8 L494.0 161.4 L497.6 159.1 L501.2 156.7 L504.8 154.5 L508.4 152.2 L512.0 150.0 L515.6 147.9 L519.2 145.8 L522.8 143.8 L526.4 141.8 L530.0 139.9 L533.6 138.0 L537.2 136.2 L540.8 134.5 L544.4 132.8 L548.0 131.2 L551.6 129.7 L555.2 128.2 L558.8 126.8 L562.4 125.5 L566.0 124.3 L569.6 123.1 L573.2 122.0 L576.8 121.0 L580.4 120.0 L584.0 119.2 L587.6 118.4 L591.2 117.7 L594.8 117.0 L598.4 116.5 L602.0 116.0 L605.6 115.7 L609.2 115.4 L612.8 115.2 L616.4 115.0 L620.0 115.0 L623.6 115.0 L627.2 115.2 L630.8 115.4 L634.4 115.7 L638.0 116.0 L641.6 116.5 L645.2 117.0 L648.8 117.7 L652.4 118.4 L656.0 119.2 L659.6 120.0 L663.2 121.0 L666.8 122.0 L670.4 123.1 L674.0 124.3 L677.6 125.5 L681.2 126.8 L684.8 128.2 L688.4 129.7 L692.0 131.2 L695.6 132.8 L699.2 134.5 L702.8 136.2 L706.4 138.0 L710.0 139.9 L713.6 141.8 L717.2 143.8 L720.8 145.8 L724.4 147.9 L728.0 150.0 L731.6 152.2 L735.2 154.5 L738.8 156.7 L742.4 159.1 L746.0 161.4 L749.6 163.8 L753.2 166.2 L756.8 168.7 L760.4 171.2 L764.0 173.7 L767.6 176.3 L771.2 178.9 L774.8 181.5 L778.4 184.1 L782.0 186.7 L785.6 189.3 L789.2 192.0 L792.8 194.7 L796.4 197.3 L800.0 200.0" fill="none" stroke="#2f7fb8" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="560" y="70" font-size="14" fill="#5b6878">k = 1: 반이나 켜져 있음</text>
+<text x="462" y="52" font-size="14" fill="#5e8a12">k = 8: 18.6%만 반짝</text>
+<text x="150" y="268" font-size="14" fill="#2f7fb8">점선 sin θ: 밝기가 음수로 내려감 (틀린 곡선)</text>
+</svg><figcaption>0~1로 옮기고 k번 곱하면 꼭대기 근처만 남아 &#x27;반짝&#x27;이 됩니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>뾰족함 k를 1부터 올려 보세요. 반딧불이 빛이 어떻게 달라지나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>사인 곡선을 그대로 쓰면 됩니다! 가장 유명한 오르내림 곡선이니까요.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그래? &#x27;사인 그대로 쓰기&#x27;를 켜고 그래프 아래쪽을 봐.</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>밝기가 0 아래로 내려가요! 화면에서는 그냥 꺼진 걸로 보이지만 계산은 틀렸고, 켜진 시간도 절반이나 돼요.</div></div></div>
+  <div id="anim" data-hint="k를 1, 8, 30으로 바꿔 보세요. 아래 띠가 한 주기 중 켜져 있는 시간입니다." data-alt="각도를 빛으로 바꾸기 — 빛 곡선 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?sharp=1">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="2장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>스마트폰 화면을 끌 때 밝기가 직선으로 줄지 않고 처음엔 천천히, 끝에서 빨리 꺼지게 만드는 것도 곡선 모양을 고르는 일입니다.</p></div><div><h3>현장에서는</h3><p>조명 회사는 전구 밝기를 사람 눈에 자연스럽게 보이도록 거듭제곱 곡선(감마 곡선)으로 조절합니다. 신시사이저도 소리가 커졌다 작아지는 모양을 곡선으로 정합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>진짜 반딧불이의 빛은 몸속 화학 반응(루시페린과 산소)으로 켜져서, 켜질 때는 빠르고 꺼질 때는 조금 느린 비대칭 모양입니다. 여기서는 좌우가 같은 곡선으로 단순하게 봤습니다.</p><p class="kicker" style="margin:6px 0 0">빛 곡선을 위상의 함수로 보는 생각: Winfree, A. T. (1980) The Geometry of Biological Time, Springer</p></div>
+  <div class="refs"><h3>함께 읽으면 좋은 글 — 연구실의 다른 해설</h3><ul><li><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/02_light.html">구조 먼저 보는 캐릭터 그리기 연구실 2부 — 빛과 그림자</a> <span>밝기 = max(0, cos θ): 코사인으로 빛을 정하는 다른 예</span></li><li><a href="https://adminmrobo.github.io/ai-nlp-data-analysis/08-3_transformer.html">트랜스포머 (자연어 분석 강의)</a> <span>사인·코사인의 주기를 인공지능이 &#x27;자리&#x27;로 쓰는 법</span></li></ul><p class="kicker" style="margin:4px 0 0">전체 목록: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 목록</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch02_glow.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>((1 + np.cos(th)) / 2) ** k</code></td><td>0~1로 옮긴 코사인을 k번 곱하기</td></tr><tr><td><code>2 * 0.5 ** (1 / k) - 1</code></td><td>밝기 0.5가 되는 cos θ 값 — 거꾸로 풀기</td></tr><tr><td><code>2 * np.arccos(c) / (2 * np.pi)</code></td><td>켜져 있는 각도 ÷ 한 바퀴 = 켜져 있는 시간의 비율</td></tr></table>
+    <pre class="code"><code># 2장 빛 곡선 — 밝기 = ((1 + cos θ) ÷ 2)^k. k가 클수록 한 바퀴 중 아주 잠깐만 반짝.
+# 실행: python ch02_glow.py  →  ch02_glow.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def glow(th, k): return ((1 + np.cos(th)) / 2) ** k
+for th, name in ((0, &quot;0&quot;), (np.pi / 4, &quot;π/4&quot;), (np.pi / 2, &quot;π/2&quot;), (np.pi, &quot;π&quot;)):
+    print(f&quot;θ = {name}: k=1 → {glow(th, 1):.4f},  k=8 → {glow(th, 8):.4f}&quot;)
+def width(k):                                  # 밝기 0.5 이상인 시간 ÷ 한 주기
+    c = 2 * 0.5 ** (1 / k) - 1
+    return 2 * np.arccos(c) / (2 * np.pi)
+for k in (1, 8, 30):
+    print(f&quot;k = {k}: 밝기가 0.5를 넘는 시간 = 한 주기의 {width(k) * 100:.1f}%  (주기 1초면 {width(k):.3f}초)&quot;)
+print(f&quot;sin θ를 그대로 쓰면 θ = 3π/2에서 밝기 {np.sin(3 * np.pi / 2):.1f} → 빛이 음수가 됨&quot;)
+
+th = np.linspace(-np.pi, np.pi, 600)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for k, col in ((1, &quot;#5b6878&quot;), (2, &quot;#2e9d6a&quot;), (8, &quot;#e0952f&quot;), (30, &quot;#e2577f&quot;)):
+    a1.plot(th, glow(th, k), color=col, label=f&quot;k = {k}&quot;)
+a1.plot(th, np.sin(th), color=&quot;#2f7fb8&quot;, ls=&quot;:&quot;, label=&quot;sin θ (wrong: goes negative)&quot;)
+a1.axhline(0.5, color=&quot;#c9d3dd&quot;, lw=1); a1.set_xlabel(&quot;phase θ (0 = flash)&quot;); a1.set_ylabel(&quot;brightness&quot;); a1.legend(fontsize=8); a1.set_ylim(-1.05, 1.05)
+a1.set_title(&quot;((1 + cos θ)/2)^k: bigger k, shorter flash&quot;)
+t = np.linspace(0, 4, 1200)
+a2.plot(t, glow(2 * np.pi * t, 8), color=&quot;#e0952f&quot;); a2.set_xlabel(&quot;time (s), T = 1 s, k = 8&quot;); a2.set_title(f&quot;Blink train: bright {width(8) * 100:.1f}% of the time&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch02_glow.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">θ = 0: k=1 → 1.0000,  k=8 → 1.0000
+θ = π/4: k=1 → 0.8536,  k=8 → 0.2817
+θ = π/2: k=1 → 0.5000,  k=8 → 0.0039
+θ = π: k=1 → 0.0000,  k=8 → 0.0000
+k = 1: 밝기가 0.5를 넘는 시간 = 한 주기의 50.0%  (주기 1초면 0.500초)
+k = 8: 밝기가 0.5를 넘는 시간 = 한 주기의 18.6%  (주기 1초면 0.186초)
+k = 30: 밝기가 0.5를 넘는 시간 = 한 주기의 9.7%  (주기 1초면 0.097초)
+sin θ를 그대로 쓰면 θ = 3π/2에서 밝기 -1.0 → 빛이 음수가 됨</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch02_glow.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch02_glow.webp" alt="각도를 빛으로 바꾸기 — 빛 곡선 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch02_glow.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 반딧불이 &#x27;빛 곡선&#x27;을 계산하는 코드를 써 줘.
+- 밝기 b(θ) = ((1 + cos θ) ÷ 2)^k 이다.
+- θ = 0, π/4, π/2, π에서 k = 1과 k = 8일 때 밝기를 소수 넷째 자리까지 출력한다.
+- k = 1, 8, 30일 때 밝기가 0.5를 넘는 시간이 한 주기의 몇 %인지 출력한다(cos θ = 2 × 0.5^(1/k) − 1을 거꾸로 풀어서).
+- sin θ를 그대로 쓰면 θ = 3π/2에서 밝기가 얼마인지 출력한다.
+- 그림: 왼쪽에 k = 1, 2, 8, 30 곡선과 점선 sin θ, 오른쪽에 주기 1초·k = 8로 4초 동안 깜빡이는 모습. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>(1 + cos θ) ÷ 2 대신 cos θ나 sin θ를 바로 k제곱하는지 — k가 짝수면 θ = π에서도 다시 밝아져 한 바퀴에 두 번 깜빡입니다.</li><li>깜빡 순간을 θ = π/2로 잡고 sin을 쓰는지 — 계산은 되지만 1장의 &#x27;한 바퀴를 넘는 순간 = 깜빡&#x27;과 어긋납니다. θ = 0에서 1이 나와야 합니다.</li><li>0.5를 넘는 시간을 k = 8일 때 50% ÷ 8 = 6.25%로 어림하는지 — 정답은 18.6%입니다. 거듭제곱은 나눗셈처럼 줄지 않습니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. (1 + 0) ÷ 2 = 0.5를 여덟 번 곱하면 0.0039, 거의 꺼진 상태입니다." data-wrong="θ = π/2에서 cos θ = 0이라 괄호 안은 0.5예요. 0.5를 여덟 번 곱해 보세요."><b>질문 1. k = 8일 때 θ = π/2(90도)의 밝기는 대략?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="0">0.0625</button><button class="opt" data-ok="1">0.0039</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 + cos θ) ÷ 2 &gt; 0.5는 cos θ &gt; 0, 한 바퀴의 절반입니다. 반딧불이라기엔 너무 오래 켜져 있지요." data-wrong="(1 + cos θ) ÷ 2 &gt; 0.5가 되려면 cos θ가 0보다 커야 해요."><b>질문 2. k = 1일 때 밝기가 0.5를 넘는 시간은 한 주기의 몇 %인가요?</b><div class="opts"><button class="opt" data-ok="0">18.6%</button><button class="opt" data-ok="1">50%</button><button class="opt" data-ok="0">100%</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. cos θ는 −1까지 내려가지만 빛은 음수가 될 수 없습니다." data-wrong="cos θ의 가장 작은 값은 얼마인가요? 빛이 그만큼 될 수 있을까요?"><b>질문 3. 왜 cos θ를 그대로 쓰지 않고 (1 + cos θ) ÷ 2로 바꿀까요?</b><div class="opts"><button class="opt" data-ok="0">계산이 빨라서</button><button class="opt" data-ok="1">밝기를 0~1 사이로 맞추려고(음수 밝기 없애기)</button><button class="opt" data-ok="0">깜빡임을 두 번으로 늘리려고</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>박자를 빛으로 바꿨습니다. 그런데 반딧불이들이 각자 자기 박자로만 깜빡이면 풀밭은 영원히 제각각입니다. 다음 장에서 두 마리가 서로의 빛을 보고 박자를 맞추는 규칙을 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← 앞 장</small>1장 위상</a><a class="next" href="ch03.html"><small>다음 장 →</small>3장 결합</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>빛 곡선</dt><dd>위상 θ를 밝기로 바꾸는 함수. 여기서는 ((1 + cos θ) ÷ 2)^k</dd><dt>코사인</dt><dd>각도에 따라 −1과 1 사이를 오가는 함수. θ = 0에서 1</dd><dt>거듭제곱으로 뾰족하게</dt><dd>0~1 사이 값을 여러 번 곱하면 1 근처만 남는 성질</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

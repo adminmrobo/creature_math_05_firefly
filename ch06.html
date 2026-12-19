@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="무리 전체의 평균 화살표를 보고 당기면, 끌어당김 K가 문턱 2γ를 넘는 순간부터 무리가 모이기 시작합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱">
+<meta property="og:description" content="무리 전체의 평균 화살표를 보고 당기면, 끌어당김 K가 문턱 2γ를 넘는 순간부터 무리가 모이기 시작합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["쿠라모토 모형", "평균장", "임계 결합"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch06.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 위상</a><a href="ch02.html">2 빛 곡선</a><a href="ch03.html">3 결합</a><a href="ch04.html">4 오일러 방법</a><a href="ch05.html">5 질서 지표</a><a href="ch06.html" class=on>6 쿠라모토 문턱</a><a href="ch07.html">7 지수 감쇠</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">반딧불이 수학 연구실 · 6장</div>
+<h1>어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱</h1>
+<figure class="hero"><img src="img/preview_sync.webp" alt="한 박자로 모여 한꺼번에 켜진 반딧불이 무리." width="1200" height="675"><figcaption>한 박자로 모여 한꺼번에 켜진 반딧불이 무리.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 무리 전체의 평균 화살표를 보고 당기면, 끌어당김 K가 문턱 2γ를 넘는 순간부터 무리가 모이기 시작합니다.</li><li><b>왜 중요한가:</b> 타고난 박자가 퍼진 정도 γ만 알면, 얼마나 세게 당겨야 맞춰지는지와 얼마나 맞춰지는지(r = √(1 − 2γ ÷ K))를 미리 계산할 수 있습니다.</li><li><b>현장에서는:</b> 물이 0도에서 갑자기 어는 것처럼 &#x27;문턱을 넘으면 갑자기 바뀌는&#x27; 일은 전력망 정전, 심장 세포의 박동, 박수 맞추기, 유행의 확산에서도 나타납니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 위상</span><i>→</i><span class="">2 빛 곡선</span><i>→</i><span class="">3 결합</span><i>→</i><span class="">4 오일러 방법</span><i>→</i><span class="">5 질서 지표</span><i>→</i><span class="on">6 쿠라모토 문턱</span><i>→</i><span class="">7 지수 감쇠</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 반딧불이 300마리 풀밭에서 K를 0.5로 두었더니 r이 거의 0입니다. 0.7로 조금만 올리면 어떻게 될까요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>조금 올렸으니 r도 조금, 0.1쯤 오르지 않을까요?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>직접 보시죠. 오늘은 &#x27;조금 올렸는데 확 바뀌는&#x27; 문턱을 계산합니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 300마리가 서로를 다 보고 당기면, 한 마리마다 299마리와의 sin을 더해야 합니다. 그리고 K를 얼마로 해야 무리가 모일지 알고 싶습니다.</p>
+      <p><b>앞 방법의 한계</b> — 모든 짝을 일일이 더하면 300 × 299 ≈ 9만 번의 계산이 매 걸음 필요하고, 결과도 &#x27;해 봐야 아는&#x27; 값입니다.</p>
+      <p><b>해법</b> — Σ sin(θⱼ − θᵢ) ÷ N은 5장의 평균 화살표로 r × sin(ψ − θᵢ)와 똑같습니다. 각자 무리 평균만 보면 되니 계산이 300번으로 줄고, 문턱 K_c = 2γ와 r = √(1 − 2γ ÷ K)를 식으로 구할 수 있습니다(쿠라모토, 1975).</p>
+      <div class="easy"><b>쉽게 말하면</b> 300명이 서로 한 명씩 박자를 묻는 대신, 지휘자(평균 박자) 하나만 보고 따라가는 것과 같습니다. 다만 그 지휘자는 따로 있지 않고, 모두가 함께 만든 평균입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> γ(감마)는 뭐고, 왜 하필 2γ에서 갑자기 바뀌어요?</div></div>
+      <p class="school">학교 수학으로 보면: 평균, 제곱근, 그리고 &#x27;되먹임&#x27;(결과가 다시 원인이 됨)</p>
+      <div class="formula">빠르기ᵢ = ωᵢ + K × r × sin(ψ − θᵢ)<br>문턱 K_c = 2γ<br>K &gt; 2γ 이면 r = √(1 − 2γ ÷ K),  K &lt; 2γ 이면 r ≈ 0</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>ωᵢ</b></td><td>반딧불이마다 다른 타고난 각속도</td></tr><tr><td><b>γ (감마)</b></td><td>타고난 박자가 퍼진 정도. 가운데 2π에서 ±γ 안에 절반이 들어 있음(로렌츠 모양)</td></tr><tr><td><b>K × r</b></td><td>실제로 당기는 힘. 무리가 모일수록(r이 클수록) 더 세짐 → 되먹임</td></tr><tr><td><b>K_c</b></td><td>무리가 모이기 시작하는 문턱</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>γ = 0.3 → 문턱 K_c = 2 × 0.3 = <b>0.6</b></li><li>K = 1.2 → r = √(1 − 0.6 ÷ 1.2) = √0.5 = <b>0.707</b>  (2000마리 시뮬레이션 0.704)</li><li>K = 2.4 → r = √(1 − 0.25) = <b>0.866</b>  (시뮬레이션 0.864)</li><li>K = 0.5 → 문턱 아래 → r ≈ 0 (시뮬레이션 0.025: 우연히 생기는 작은 값)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 모일수록 당기는 힘 K × r이 커지고, 그 힘이 다시 더 모으니까, 문턱만 넘으면 저절로 확 모이는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="가로 K, 세로 r 그래프. K = 0.6까지는 r = 0으로 바닥에 붙어 있다가 문턱을 넘자 곡선이 가파르게 올라 K = 1.2에서 0.707, K = 2.4에서 0.866">
+<rect width="860" height="290" fill="#fff"/>
+<line x1="90" y1="240" x2="820" y2="240" stroke="#1b2430"/><line x1="90" y1="30" x2="90" y2="240" stroke="#1b2430"/>
+<text x="800" y="264" font-size="14" fill="#5b6878">K</text><text x="40" y="40" font-size="14" fill="#5b6878">r</text>
+<text x="66" y="54" font-size="13" fill="#5b6878">1</text><text x="66" y="244" font-size="13" fill="#5b6878">0</text>
+<line x1="90" y1="50" x2="820" y2="50" stroke="#e3e8ee" stroke-dasharray="4 5"/>
+<path d="M90 240 L92.3 240.0 94.6 240.0 96.8 240.0 99.1 240.0 101.4 240.0 103.7 240.0 106.0 240.0 108.2 240.0 110.5 240.0 112.8 240.0 115.1 240.0 117.4 240.0 119.6 240.0 121.9 240.0 124.2 240.0 126.5 240.0 128.8 240.0 131.0 240.0 133.3 240.0 135.6 240.0 137.9 240.0 140.2 240.0 142.4 240.0 144.7 240.0 147.0 240.0 149.3 240.0 151.6 240.0 153.8 240.0 156.1 240.0 158.4 240.0 160.7 240.0 163.0 240.0 165.2 240.0 167.5 240.0 169.8 240.0 172.1 240.0 174.4 240.0 176.6 240.0 178.9 240.0 181.2 240.0 183.5 240.0 185.8 240.0 188.0 240.0 190.3 240.0 192.6 240.0 194.9 240.0 197.2 240.0 199.4 240.0 201.7 240.0 204.0 240.0 206.3 240.0 208.6 240.0 210.8 240.0 213.1 240.0 215.4 240.0 217.7 240.0 220.0 240.0 222.2 240.0 224.5 240.0 226.8 240.0 229.1 215.7 231.4 205.9 233.6 198.5 235.9 192.5 238.2 187.3 240.5 182.7 242.8 178.6 245.0 174.8 247.3 171.4 249.6 168.2 251.9 165.2 254.2 162.4 256.4 159.8 258.7 157.4 261.0 155.0 263.3 152.8 265.6 150.7 267.8 148.7 270.1 146.8 272.4 145.0 274.7 143.3 277.0 141.6 279.2 140.0 281.5 138.4 283.8 137.0 286.1 135.5 288.4 134.2 290.6 132.8 292.9 131.5 295.2 130.3 297.5 129.1 299.8 127.9 302.0 126.8 304.3 125.7 306.6 124.7 308.9 123.6 311.2 122.7 313.4 121.7 315.7 120.7 318.0 119.8 320.3 118.9 322.6 118.1 324.8 117.2 327.1 116.4 329.4 115.6 331.7 114.8 334.0 114.1 336.2 113.3 338.5 112.6 340.8 111.9 343.1 111.2 345.4 110.5 347.6 109.9 349.9 109.2 352.2 108.6 354.5 108.0 356.8 107.4 359.0 106.8 361.3 106.2 363.6 105.6 365.9 105.1 368.2 104.6 370.4 104.0 372.7 103.5 375.0 103.0 377.3 102.5 379.6 102.0 381.8 101.5 384.1 101.0 386.4 100.6 388.7 100.1 391.0 99.7 393.2 99.2 395.5 98.8 397.8 98.4 400.1 98.0 402.4 97.6 404.6 97.2 406.9 96.8 409.2 96.4 411.5 96.0 413.8 95.6 416.0 95.2 418.3 94.9 420.6 94.5 422.9 94.2 425.2 93.8 427.4 93.5 429.7 93.2 432.0 92.8 434.3 92.5 436.6 92.2 438.8 91.9 441.1 91.6 443.4 91.3 445.7 91.0 448.0 90.7 450.2 90.4 452.5 90.1 454.8 89.8 457.1 89.5 459.4 89.2 461.6 89.0 463.9 88.7 466.2 88.4 468.5 88.2 470.8 87.9 473.0 87.7 475.3 87.4 477.6 87.2 479.9 86.9 482.2 86.7 484.4 86.4 486.7 86.2 489.0 86.0 491.3 85.7 493.6 85.5 495.8 85.3 498.1 85.1 500.4 84.9 502.7 84.7 505.0 84.4 507.2 84.2 509.5 84.0 511.8 83.8 514.1 83.6 516.4 83.4 518.6 83.2 520.9 83.0 523.2 82.8 525.5 82.6 527.8 82.5 530.0 82.3 532.3 82.1 534.6 81.9 536.9 81.7 539.2 81.6 541.4 81.4 543.7 81.2 546.0 81.0 548.3 80.9 550.6 80.7 552.8 80.5 555.1 80.4 557.4 80.2 559.7 80.0 562.0 79.9 564.2 79.7 566.5 79.6 568.8 79.4 571.1 79.3 573.4 79.1 575.6 79.0 577.9 78.8 580.2 78.7 582.5 78.5 584.8 78.4 587.0 78.2 589.3 78.1 591.6 78.0 593.9 77.8 596.2 77.7 598.4 77.6 600.7 77.4 603.0 77.3 605.3 77.2 607.6 77.0 609.8 76.9 612.1 76.8 614.4 76.7 616.7 76.5 619.0 76.4 621.2 76.3 623.5 76.2 625.8 76.0 628.1 75.9 630.4 75.8 632.6 75.7 634.9 75.6 637.2 75.5 639.5 75.3 641.8 75.2 644.0 75.1 646.3 75.0 648.6 74.9 650.9 74.8 653.2 74.7 655.4 74.6 657.7 74.5 660.0 74.4 662.3 74.3 664.6 74.2 666.8 74.1 669.1 74.0 671.4 73.8 673.7 73.8 676.0 73.7 678.2 73.6 680.5 73.5 682.8 73.4 685.1 73.3 687.4 73.2 689.6 73.1 691.9 73.0 694.2 72.9 696.5 72.8 698.8 72.7 701.0 72.6 703.3 72.5 705.6 72.4 707.9 72.3 710.2 72.3 712.4 72.2 714.7 72.1 717.0 72.0 719.3 71.9 721.6 71.8 723.8 71.7 726.1 71.7 728.4 71.6 730.7 71.5 733.0 71.4 735.2 71.3 737.5 71.3 739.8 71.2 742.1 71.1 744.4 71.0 746.6 70.9 748.9 70.9 751.2 70.8 753.5 70.7 755.8 70.6 758.0 70.6 760.3 70.5 762.6 70.4 764.9 70.3 767.2 70.3 769.4 70.2 771.7 70.1 774.0 70.1 776.3 70.0 778.6 69.9 780.8 69.8 783.1 69.8 785.4 69.7 787.7 69.6 790.0 69.6 792.2 69.5 794.5 69.4 796.8 69.4 799.1 69.3 801.4 69.2 803.6 69.2 805.9 69.1 808.2 69.1 810.5 69.0 812.8 68.9 815.0 68.9 817.3 68.8 819.6 68.7" fill="none" stroke="#e0952f" stroke-width="4"/>
+<line x1="226.8" y1="30" x2="226.8" y2="240" stroke="#e2577f" stroke-dasharray="5 5"/><text x="234" y="232" font-size="14" fill="#e2577f">문턱 2γ = 0.6</text>
+<circle cx="363.6" cy="105.7" r="7" fill="#2f7fb8"/><text x="376" y="110" font-size="14" fill="#2f7fb8">K = 1.2 → 0.707</text>
+<circle cx="637.2" cy="75.5" r="7" fill="#2f7fb8"/><text x="600" y="100" font-size="14" fill="#2f7fb8">K = 2.4 → 0.866</text>
+<text x="100" y="275" font-size="14" fill="#5b6878">γ = 0.3일 때. 문턱 아래는 아무리 기다려도 제각각</text>
+</svg><figcaption>문턱 2γ 아래에서는 r이 0에 붙어 있다가, 넘는 순간 가파르게 오릅니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>K를 0.3에서 2까지 천천히 올려 보세요. r이 언제부터 오르나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>K에 비례해서 오릅니다! K를 두 배로 하면 r도 두 배가 됩니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? K = 0.5와 0.7을 비교해 봐. 그리고 1.2와 2.4도.</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>0.5에서는 0 근처인데 0.7부터 확 올라요. 그런데 1.2에서 2.4로 두 배 올려도 0.71이 0.87이 될 뿐이에요.</div></div></div>
+  <div id="anim" data-hint="K 슬라이더를 문턱(빨간 선) 양쪽으로 움직여 보세요. 오른쪽 그래프의 흰 점이 지금 무리입니다." data-alt="어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=300&K=0.5">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="6장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>박수가 끝날 무렵, 처음엔 제각각이던 박수가 몇 사람이 박자를 맞추기 시작하면 순식간에 공연장 전체가 &#x27;짝, 짝&#x27; 한 박자가 됩니다. 모인 사람이 많을수록 남은 사람이 따라가기 쉬워지는 되먹임입니다.</p></div><div><h3>현장에서는</h3><p>심장의 박동 조율 세포(동방결절) 수천 개는 각자 조금씩 다른 박자를 가졌지만 서로 결합해 한 박자로 뜁니다. 전력망에서는 발전기 사이 연결이 문턱보다 약해지면 갑자기 박자가 무너져 정전이 퍼집니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>r = √(1 − 2γ ÷ K)는 반딧불이가 &#x27;아주 많고&#x27;, 모두가 모두를 보고, 타고난 박자가 로렌츠 모양으로 퍼졌을 때의 식입니다. 진짜 반딧불이는 가까운 이웃만 보고, 박자 분포도 다릅니다. 마릿수가 적으면 문턱 근처에서 r이 출렁입니다(문턱 바로 위 K = 0.7에서 이론 0.378, 시뮬레이션 0.285).</p><p class="kicker" style="margin:6px 0 0">원 논문: Kuramoto, Y. (1975) Self-entrainment of a population of coupled non-linear oscillators, Lecture Notes in Physics 39 · 해설: Strogatz, S. H. (2000) From Kuramoto to Crawford, Physica D 143</p></div>
+  <div class="refs"><h3>함께 읽으면 좋은 글 — 연구실의 다른 해설</h3><ul><li><a href="https://adminmrobo.github.io/fof-money-meridian-/03_fof_between_stations.html">금융기관끼리 — 정거장 사이의 연결</a> <span>연결이 어느 지점을 넘으면 갑자기 바뀌는 상전이</span></li><li><a href="https://adminmrobo.github.io/creature_math_03_amoeba/ch05.html">아메바 수학 연구실 5장 분열 문턱</a> <span>생물 수학 시리즈의 다른 문턱</span></li></ul><p class="kicker" style="margin:4px 0 0">전체 목록: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 목록</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch06_threshold.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>z = np.mean(np.exp(1j * th))</code></td><td>평균 화살표를 복소수 하나로: 길이 r, 방향 ψ</td></tr><tr><td><code>K * np.abs(z) * np.sin(np.angle(z) - th)</code></td><td>각자 무리 평균만 보고 당기기 — K r sin(ψ − θᵢ)</td></tr><tr><td><code>np.sqrt(np.maximum(0, 1 - 2 * gamma / K))</code></td><td>이론값 r = √(1 − 2γ ÷ K), 문턱 아래는 0</td></tr></table>
+    <pre class="code"><code># 6장 문턱 — N마리, dθi/dt = ωi + K r sin(ψ − θi). 자연 박자 ωi가 로렌츠 모양으로 γ만큼 퍼져 있으면
+#   K &lt; 2γ: r ≈ 0 (제각각),  K &gt; 2γ: r = √(1 − 2γ ÷ K)
+# 실행: python ch06_threshold.py  →  ch06_threshold.png   (몇 초 걸림)
+import numpy as np
+import matplotlib.pyplot as plt
+
+N, gamma, dt = 2000, 0.3, 0.05
+i = np.arange(N)
+dw = np.clip(np.tan(np.pi * ((i + 0.5) / N - 0.5)), -12, 12)     # 엔진과 같은 고른 간격, 먼 꼬리는 ±12에서 자름
+omega = 2 * np.pi + gamma * dw
+def simulate(K, T=60, seed=1):
+    th = np.random.default_rng(seed).uniform(0, 2 * np.pi, N); rs = []
+    for _ in range(int(T / dt)):
+        z = np.mean(np.exp(1j * th)); th = th + dt * (omega + K * np.abs(z) * np.sin(np.angle(z) - th)); rs.append(abs(z))
+    return np.array(rs)
+theory = lambda K: np.sqrt(np.maximum(0, 1 - 2 * gamma / K))
+print(f&quot;γ = {gamma} → 문턱 K_c = 2γ = {2 * gamma:.1f}&quot;)
+for K in (1.2, 2.4):
+    print(f&quot;K = {K}: 이론 r = √(1 − {2 * gamma:.1f}/{K}) = {theory(K):.3f}&quot;)
+Ks = [0.3, 0.5, 0.7, 0.9, 1.2, 1.8, 2.4, 3.0]
+sim = []
+for K in Ks:
+    rs = simulate(K); sim.append(rs[-400:].mean())
+    print(f&quot;K = {K}: 시뮬레이션 r = {sim[-1]:.3f}, 이론 {theory(K):.3f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+kk = np.linspace(0.05, 3.2, 300); a1.plot(kk, theory(kk), color=&quot;#e0952f&quot;, label=&quot;theory √(1 − 2γ/K)&quot;)
+a1.plot(Ks, sim, &quot;o&quot;, color=&quot;#2f7fb8&quot;, label=f&quot;simulation, N = {N}&quot;); a1.axvline(2 * gamma, color=&quot;#e2577f&quot;, ls=&quot;:&quot;)
+a1.set_xlabel(&quot;coupling K&quot;); a1.set_ylabel(&quot;order r&quot;); a1.legend(fontsize=8); a1.set_title(f&quot;Threshold K_c = 2γ = {2 * gamma:.1f}&quot;)
+tt = np.arange(1, int(60 / dt) + 1) * dt
+for K, col in ((0.4, &quot;#e2577f&quot;), (1.2, &quot;#2f7fb8&quot;), (2.4, &quot;#2e9d6a&quot;)):
+    a2.plot(tt, simulate(K), color=col, label=f&quot;K = {K}&quot;)
+a2.set_xlabel(&quot;time (s)&quot;); a2.set_ylabel(&quot;r&quot;); a2.legend(fontsize=8); a2.set_title(&quot;r over time from random start&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_threshold.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">γ = 0.3 → 문턱 K_c = 2γ = 0.6
+K = 1.2: 이론 r = √(1 − 0.6/1.2) = 0.707
+K = 2.4: 이론 r = √(1 − 0.6/2.4) = 0.866
+K = 0.3: 시뮬레이션 r = 0.017, 이론 0.000
+K = 0.5: 시뮬레이션 r = 0.025, 이론 0.000
+K = 0.7: 시뮬레이션 r = 0.285, 이론 0.378
+K = 0.9: 시뮬레이션 r = 0.573, 이론 0.577
+K = 1.2: 시뮬레이션 r = 0.704, 이론 0.707
+K = 1.8: 시뮬레이션 r = 0.814, 이론 0.816
+K = 2.4: 시뮬레이션 r = 0.864, 이론 0.866
+K = 3.0: 시뮬레이션 r = 0.893, 이론 0.894</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch06_threshold.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch06_threshold.webp" alt="어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch06_threshold.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;쿠라모토 모형&#x27;의 문턱을 확인하는 코드를 써 줘.
+- N = 2000마리, 타고난 각속도 ωᵢ = 2π + γ × tan(π × ((i + 0.5) ÷ N − 0.5)), γ = 0.3. tan 값은 −12 ~ 12로 자른다.
+- 빠르기ᵢ = ωᵢ + K × r × sin(ψ − θᵢ). r과 ψ는 매 걸음 위상들의 평균 화살표(복소수 평균)로 구한다. dt = 0.05, 60초, 처음 위상은 씨앗 1의 균등 난수.
+- 문턱 2γ와, K = 1.2, 2.4일 때 이론 r = √(1 − 2γ ÷ K)를 소수 셋째 자리까지 출력한다.
+- K = 0.3, 0.5, 0.7, 0.9, 1.2, 1.8, 2.4, 3.0마다 마지막 20초의 r 평균(시뮬레이션)과 이론값을 출력한다.
+- 그림: 왼쪽에 K에 따른 이론 곡선과 시뮬레이션 점, 오른쪽에 K = 0.4, 1.2, 2.4의 r(t). 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>평균 화살표 대신 모든 짝의 sin을 이중 반복문으로 더하는지 — 답은 같지만 2000마리면 매 걸음 400만 번 계산이라 몇 분이 걸립니다.</li><li>K × r × sin 대신 K × sin(ψ − θ)로 r을 빼먹는지 — 되먹임이 사라져 문턱이 2γ = 0.6이 아니라 더 낮게 나오고, K = 1.2에서 r이 0.707보다 크게 나옵니다.</li><li>처음부터 모든 위상을 0으로 두는지 — 이미 맞춰진 채 시작해서 문턱 아래(K = 0.3)에서도 한동안 r이 1 가까이 나옵니다. 무작위로 흩어 놓고 시작해야 합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 문턱 K_c = 2γ = 1.0입니다. 박자가 많이 퍼질수록 더 세게 당겨야 합니다." data-wrong="문턱은 K_c = 2γ예요. γ에 2를 곱해 보세요."><b>질문 1. 타고난 박자의 퍼짐 γ = 0.5일 때 무리가 모이기 시작하는 K는?</b><div class="opts"><button class="opt" data-ok="0">0.25</button><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">1.0</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. √(1 − 0.6 ÷ 1.2) = √0.5 = 0.707입니다." data-wrong="r = √(1 − 2γ ÷ K)에 넣어 보세요."><b>질문 2. γ = 0.3, K = 1.2일 때 이론상 r은?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0.707</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 문턱 아래에서는 아무리 기다려도 무리가 모이지 않습니다. 시간 문제가 아니라 세기 문제예요." data-wrong="6장 그래프에서 문턱 왼쪽의 r 값을 보세요."><b>질문 3. K를 문턱 아래(예: 0.5)로 두고 오래 기다리면?</b><div class="opts"><button class="opt" data-ok="0">천천히 모여 결국 r = 1</button><button class="opt" data-ok="1">r이 0 근처에 머문다</button><button class="opt" data-ok="0">r이 음수가 된다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>얼마나 세게 당겨야 모이는지 알았습니다. 마지막 질문이 남았습니다. 모이기 시작한 무리가 거의 완벽한 한 박자가 되기까지 몇 초 걸릴까요? 다음 장에서 계산합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← 앞 장</small>5장 질서 지표</a><a class="next" href="ch07.html"><small>다음 장 →</small>7장 지수 감쇠</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>쿠라모토 모형</dt><dd>각자 타고난 박자를 가진 진동자들이 무리 평균 박자 쪽으로 sin만큼 당기는 모형</dd><dt>평균장</dt><dd>각자가 모든 상대 대신 무리 전체의 평균 하나를 보고 움직이는 근사</dd><dt>임계 결합</dt><dd>무리가 모이기 시작하는 끌어당김의 문턱 K_c = 2γ</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

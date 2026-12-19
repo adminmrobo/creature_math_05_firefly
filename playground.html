@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>반딧불이 놀이터 · creature_math_05_firefly</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; --lime:#8fbf2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .clock { position:absolute; right:12px; top:12px; width:132px; height:132px; pointer-events:none; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a, .group a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:92px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>반딧불이 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 반딧불이</span></h1>
+  <p>끌면 돌아가고, 휠이나 두 손가락으로 가까이 가면 꽁무니 등은 숫자, 몸통은 자음, 날개는 모음으로 되어 있는 것이 보입니다. 처음엔 제각각 깜빡이던 무리가 서로의 빛을 보고 점점 한 박자로 모입니다. 값을 바꾸며(넓은 화면은 오른쪽, 폰은 아래) 확인해 보세요.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"><canvas class="clock" id="clock" width="264" height="264" aria-label="위상 시계: 반딧불이마다 원 위의 점 하나, 가운데 화살표 길이가 질서 지표 r"></canvas></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/firefly-core.js</code>) 속 이름입니다. 오른쪽 위 시계는 반딧불이마다 점 하나, 가운데 화살표 길이가 질서 지표 r입니다.</p>
+
+    <div class="group">
+      <h3>무리 크기 · <a href="ch05.html">5장 질서 지표 r</a></h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1">1마리</button><button data-n="2">2마리</button><button data-n="60" class="on">60마리</button><button data-n="300">300마리 풀밭</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">파랑 = 지금 r, 주황 점선 = 이론값 √(1 − 2γ÷K) · <a href="ch06.html">6장</a></small>
+    </div>
+
+    <div class="group">
+      <h3>박자 · 1장 위상 / 2장 빛 곡선</h3>
+      <div class="row"><label>혼자일 때 주기 T(초)<code>period</code><span class="v" id="v-period"></span></label><input type="range" id="period" min="0.4" max="3" step="0.05"><small class="hint">ω = 2π ÷ T. 1초면 1초에 6.283라디안씩 돎 · <a href="ch01.html">1장</a></small></div>
+      <div class="row"><label>반짝임 뾰족함 k<code>sharp</code><span class="v" id="v-sharp"></span></label><input type="range" id="sharp" min="1" max="40" step="1"><small class="hint">1이면 은은하게 밝아졌다 어두워지고, 8 이상이면 '반짝' · <a href="ch02.html">2장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>서로 맞추기 · 3장 결합 / 6장 문턱</h3>
+      <div class="row"><label>끌어당기는 세기<code>K</code><span class="v" id="v-K"></span></label><input type="range" id="K" min="0" max="4" step="0.05"><small class="hint">0이면 제각각. 2γ를 넘으면 모이기 시작 · <a href="ch03.html">3장</a> · <a href="ch06.html">6장</a></small></div>
+      <div class="row"><label>자연 박자가 퍼진 정도<code>spread</code><span class="v" id="v-spread"></span></label><input type="range" id="spread" min="0" max="1.5" step="0.01"><small class="hint">γ. 0이면 모두 같은 박자로 태어남</small></div>
+      <div class="row"><label>이웃 반경 (0 = 무리 전체)<code>radius</code><span class="v" id="v-radius"></span></label><input type="range" id="radius" min="0" max="8" step="0.1"><small class="hint">작게 하면 가까운 이웃만 보고 맞춤. 무리 곳곳에 박자가 다른 동네가 생김 · <a href="ch07.html">7장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>계산 · 4장 오일러 방법</h3>
+      <div class="row"><label>한 걸음 시간 dt(초)<code>dt</code><span class="v" id="v-dt"></span></label><input type="range" id="dt" min="0.005" max="0.5" step="0.005"><small class="hint">한 번 그릴 때 이 시간만큼 앞으로. 크게 하면 계산이 거칠어짐 · <a href="ch04.html">4장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>보기</h3>
+      <div class="row"><label>빛 번짐<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"></div>
+      <div class="row"><label>날아다니는 빠르기<code>fly</code><span class="v" id="v-fly"></span></label><input type="range" id="fly" min="0" max="1.5" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">일시정지</button>
+        <button id="shuffle">박자 흩뜨리기</button>
+        <button id="zoom">한 마리 가까이</button>
+        <button id="reset">처음 값으로</button>
+      </div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. K를 0.5 아래로 내리면(γ = 0.3일 때 문턱 0.6) 무리가 다시 흩어집니다. 6장에서 이유를 볼 수 있어요.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_05_firefly · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/firefly-core.js">firefly-core.js</a> · 그리기 Three.js (MIT) · <a href="index.html">처음으로</a>
+</footer>
+
+<script type="module">
+import { Meadow, DEFAULTS, theoryR, criticalK, TAU, wrap } from './js/firefly-core.js';
+import { createView } from './js/firefly-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['period', 'sharp', 'K', 'spread', 'radius', 'dt', 'glow', 'fly'];
+const fmt = { period: 2, sharp: 0, K: 2, spread: 2, radius: 1, dt: 3, glow: 2, fly: 2 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?K=0.4&spread=0.5
+for (const k of keys) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const meadow = new Meadow(preset, { count: +(Q.get('n') || 60) });
+const view = createView(document.getElementById('stage'), meadow, { capture, pixelRatio: capture ? 1 : undefined, autoRotate: !capture });
+addEventListener('resize', view.resize);
+
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = meadow.p[k]; document.getElementById('v-' + k).textContent = (+meadow.p[k]).toFixed(fmt[k]); }
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  meadow.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+meadow.p[k]).toFixed(fmt[k]);
+});
+syncUI();
+function frameFor(n) { view.follow(-1); view.controls.target.set(0, 1.4, 0); view.zoomTo(n > 60 ? 22 : n > 2 ? 15 : 5, [0, 1.4, 0]); }
+function setCount(n) {
+  meadow.rebuild(n); view.attach();
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  frameFor(n);
+}
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === meadow.flies.length));
+frameFor(meadow.flies.length);
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('shuffle').onclick = () => { for (const f of meadow.flies) f.theta = Math.random() * TAU; meadow.hist.length = 0; meadow.time = 0; };
+document.getElementById('zoom').onclick = () => { view.follow(0); const f = meadow.flies[0]; view.zoomTo(1.1, f.pos); };
+document.getElementById('reset').onclick = () => { Object.assign(meadow.p, DEFAULTS); setCount(60); syncUI(); };
+
+// r 그래프 (5·6장)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 8, bot = h - 18, H = meadow.hist, T = Math.max(30, meadow.time), t0 = H.length ? H[0][0] : 0;
+  const Y = r => bot - r * (bot - top), X = t => pad + (t - t0) / Math.max(1e-6, T - t0) * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.moveTo(pad, top); g.lineTo(w - pad, top); g.stroke();
+  if (meadow.p.radius <= 0 && meadow.flies.length > 20) {
+    const rt = theoryR(meadow.p.K, meadow.p.spread);
+    g.strokeStyle = '#e0952f'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(pad, Y(rt)); g.lineTo(w - pad, Y(rt)); g.stroke(); g.setLineDash([]);
+  }
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); H.forEach(([t, r], i) => i ? g.lineTo(X(t), Y(r)) : g.moveTo(X(t), Y(r))); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('세로 = r (아래 0 제각각, 위 1 한 박자)', pad, h - 4);
+}
+
+// 위상 시계: 반딧불이마다 원 위의 점, 평균 화살표
+const cc = document.getElementById('clock'), cg = cc.getContext('2d');
+function drawClock() {
+  const S = 264, c = S / 2, R = 100;
+  cg.clearRect(0, 0, S, S);
+  cg.fillStyle = 'rgba(3,8,18,.55)'; cg.beginPath(); cg.arc(c, c, R + 26, 0, TAU); cg.fill();
+  cg.strokeStyle = 'rgba(255,255,255,.25)'; cg.lineWidth = 2; cg.beginPath(); cg.arc(c, c, R, 0, TAU); cg.stroke();
+  for (const f of meadow.flies) {
+    const a = wrap(f.theta) - Math.PI / 2, x = c + Math.cos(a) * R, y = c + Math.sin(a) * R;
+    cg.fillStyle = `rgba(${180 + 75 * f.b | 0},255,${60 + 40 * f.b | 0},${0.45 + 0.55 * f.b})`; cg.beginPath(); cg.arc(x, y, 5 + 5 * f.b, 0, TAU); cg.fill();
+  }
+  const a = meadow.psi - Math.PI / 2, L = (meadow.r || 0) * R;
+  cg.strokeStyle = '#f2b155'; cg.lineWidth = 5; cg.beginPath(); cg.moveTo(c, c); cg.lineTo(c + Math.cos(a) * L, c + Math.sin(a) * L); cg.stroke();
+  cg.fillStyle = '#fff'; cg.font = '600 22px sans-serif'; cg.textAlign = 'center'; cg.fillText('r = ' + (meadow.r || 0).toFixed(2), c, c + 8 + (Math.sin(a) > 0.3 ? -26 : 26));
+  cg.fillStyle = 'rgba(255,255,255,.6)'; cg.font = '18px sans-serif'; cg.fillText('깜빡', c, c - R - 6);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const p = meadow.p, kc = criticalK(p.spread);
+  statusEl.innerHTML =
+    `<span>반딧불이 <b>${meadow.flies.length}</b></span>` +
+    `<span>글자 <b>${meadow.count.toLocaleString()}</b></span>` +
+    `<span>r <b>${(meadow.r || 0).toFixed(3)}</b></span>` +
+    `<span>문턱 2γ <b>${kc.toFixed(2)}</b> ${p.K > kc ? '&lt;' : '&gt;'} K <b>${p.K.toFixed(2)}</b></span>` +
+    `<span>깜빡 <b>${meadow.flashes.toLocaleString()}</b>번</span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+let acc = 0;
+function tick() { meadow.step(meadow.p.dt); }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; const dt = meadow.p.dt; let k = 0; while (acc >= dt && k++ < 4) { tick(); acc -= dt; } if (k >= 4) acc = 0; }
+  view.render(); drawGraph(); drawClock(); status();
+  requestAnimationFrame(loop);
+}
+if (capture) {
+  window.FIREFLY = { meadow, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(); drawGraph(); drawClock(); status(); } };
+  meadow.step(0); window.FIREFLY.render();
+} else { meadow.step(0); requestAnimationFrame(loop); }
+</script>
+</body>
+</html>

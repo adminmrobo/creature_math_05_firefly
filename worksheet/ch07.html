@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 7장 · 반딧불이 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch07.html">7장 해설로</a></div>
+<div class="meta">반딧불이 수학 연구실 · 활동지</div>
+<h1>7장 한 박자가 되기까지 몇 초 — 지수 감쇠</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 거의 맞은 무리의 흩어진 정도는 1초마다 같은 비율로 줄어듭니다(e^(−K t)). 반으로 줄어드는 시간은 ln 2 ÷ K입니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">흩어진 정도 s(t) = s₀ × e^(−K t)<br>반으로 줄어드는 시간 = ln 2 ÷ K<br>s₀에서 s₁까지 걸리는 시간 = ln(s₀ ÷ s₁) ÷ K</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>K를 0.6으로</td><td></td><td></td></tr><tr><td>K를 2.4로</td><td></td><td></td></tr><tr><td>로그 눈금 켜고 끄기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>K = 1.2에서 K = 2.4로 두 배 올리면, 1/100로 줄어드는 시간은?</p><ol type="a"><li>두 배(7.68초)</li><li>그대로(3.84초)</li><li>절반(1.92초)</li></ol><p class="blank">내 답과 이유: </p></li><li><p>K = 1.2일 때 흩어진 정도가 절반이 되는 시간은?</p><ol type="a"><li>0.578초</li><li>0.833초</li><li>1.2초</li></ol><p class="blank">내 답과 이유: </p></li><li><p>흩어진 정도를 로그 눈금으로 그리면 어떤 모양인가요?</p><ol type="a"><li>위로 휘는 곡선</li><li>곧은 직선</li><li>계단</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>절반(1.92초) — 맞아요. 시간 = ln 100 ÷ K라서 K가 두 배면 시간은 절반입니다.</li><li>0.578초 — 맞아요. ln 2 ÷ 1.2 = 0.693 ÷ 1.2 = 0.578초입니다.</li><li>곧은 직선 — 맞아요. 같은 시간마다 같은 비율로 줄면 로그 눈금에서는 직선이 되고, 기울기가 −K입니다.</li></ol><p class="meta">숫자는 저장소의 python/ch07_decay.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

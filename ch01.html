@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 박자를 각도로 세기 — 위상 · 반딧불이 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="반딧불이가 &#x27;지금 박자의 어디쯤인지&#x27;를 시곗바늘 같은 각도 θ 하나로 셉니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1장 박자를 각도로 세기 — 위상">
+<meta property="og:description" content="반딧불이가 &#x27;지금 박자의 어디쯤인지&#x27;를 시곗바늘 같은 각도 θ 하나로 셉니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "박자를 각도로 세기 — 위상", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["위상", "각속도", "라디안"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch01.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html" class=on>1 위상</a><a href="ch02.html">2 빛 곡선</a><a href="ch03.html">3 결합</a><a href="ch04.html">4 오일러 방법</a><a href="ch05.html">5 질서 지표</a><a href="ch06.html">6 쿠라모토 문턱</a><a href="ch07.html">7 지수 감쇠</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">반딧불이 수학 연구실 · 1장</div>
+<h1>박자를 각도로 세기 — 위상</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 반딧불이 한 마리를 가까이 본 모습. 꽁무니 등은 숫자, 몸통은 자음, 날개는 모음 글자로 되어 있다." width="1200" height="675"><figcaption>3D 놀이터 속 반딧불이 한 마리를 가까이 본 모습. 꽁무니 등은 숫자, 몸통은 자음, 날개는 모음 글자로 되어 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 반딧불이가 &#x27;지금 박자의 어디쯤인지&#x27;를 시곗바늘 같은 각도 θ 하나로 셉니다.</li><li><b>왜 중요한가:</b> 깜빡이는 순간만 보면 다음에 언제 깜빡일지, 둘이 언제 다시 함께 깜빡일지 계산할 수 없습니다. 각도로 세면 덧셈 한 번으로 됩니다.</li><li><b>현장에서는:</b> 심장 박동기, 바퀴의 회전, 교류 전기, 신호등 주기, 스마트폰 속 시계 회로가 같은 방법으로 박자를 셉니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="on">1 위상</span><i>→</i><span class="">2 빛 곡선</span><i>→</i><span class="">3 결합</span><i>→</i><span class="">4 오일러 방법</span><i>→</i><span class="">5 질서 지표</span><i>→</i><span class="">6 쿠라모토 문턱</span><i>→</i><span class="">7 지수 감쇠</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 반딧불이 한 마리가 1초마다 깜빡입니다. 0.25초 뒤에 이 반딧불이는 무슨 상태일까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>꺼져 있겠죠. 그런데 &#x27;꺼져 있다&#x27;만으로는 0.25초 뒤인지 0.75초 뒤인지 구별이 안 되네요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그래서 오늘은 박자를 시곗바늘의 각도로 셉니다. 바늘이 꼭대기에 올 때마다 한 번 깜빡이는 거예요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 반딧불이는 켜졌다 꺼졌다만 보입니다. 그런데 &#x27;다음 깜빡임까지 얼마나 남았나&#x27;를 알아야 서로 맞출 수 있습니다.</p>
+      <p><b>앞 방법의 한계</b> — &#x27;마지막으로 깜빡인 시각&#x27;만 적어 두면, 박자가 조금씩 다른 반딧불이 둘이 언제 다시 함께 깜빡일지 매번 표를 그려 세야 합니다.</p>
+      <p><b>해법</b> — 박자를 0부터 2π(한 바퀴)까지 도는 각도 θ로 셉니다. 1초에 ω만큼 돌고, 한 바퀴를 넘을 때 깜빡입니다. 다음 상태는 θ + ω × 시간.</p>
+      <div class="easy"><b>쉽게 말하면</b> 시계의 초침과 같습니다. 초침이 12시에 올 때마다 &#x27;딸깍&#x27;, 그 사이에는 바늘 각도만 보면 지금이 몇 초쯤인지 압니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 2π라는 숫자가 계속 나와요. 왜 360도라고 안 하고 2π라고 해요?</div></div>
+      <p class="school">학교 수학으로 보면: 원의 각도(도와 라디안), 나눗셈, 그리고 &#x27;나머지&#x27;</p>
+      <div class="formula">각속도 ω = 2π ÷ T<br>위상 θ(t) = θ₀ + ω × t   (2π를 넘으면 깜빡, 다시 0부터)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>T</b></td><td>혼자일 때 한 번 깜빡이는 데 걸리는 시간(주기). 여기서는 1초</td></tr><tr><td><b>2π</b></td><td>한 바퀴. 360도와 같은 각도를 &#x27;반지름 1인 원의 둘레 길이&#x27;로 잰 것(라디안)</td></tr><tr><td><b>ω (오메가)</b></td><td>1초에 도는 각도. 각속도</td></tr><tr><td><b>θ (세타)</b></td><td>지금 박자의 자리. 위상</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>T = 1초 → ω = 2π ÷ 1 = <b>6.283</b> 라디안/초</li><li>0.25초 뒤 → θ = 6.283 × 0.25 = <b>1.571</b> 라디안 = 90도 → 한 바퀴의 4분의 1, 아직 꺼져 있음</li><li>1초 뒤 → θ = 6.283 = 2π → 한 바퀴 → <b>깜빡</b></li><li>주기 1.0초와 1.1초인 두 마리가 함께 깜빡인 뒤 다시 함께 깜빡이기까지: 1.0 × 1.1 ÷ (1.1 − 1.0) = <b>11초</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 바늘 각도에 ω × 시간만 더하면 되니까, 표를 그리지 않아도 언제 깜빡일지 바로 나오네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 시곗바늘처럼 도는 위상 θ, 꼭대기에서 깜빡. 오른쪽은 주기 1.0초와 1.1초인 두 반딧불이의 깜빡임이 11초 뒤에 다시 맞는 그림">
+<rect width="860" height="300" fill="#fff"/>
+<circle cx="170" cy="150" r="100" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="3"/>
+<circle cx="170" cy="50" r="14" fill="#c6e85a" stroke="#8fbf2f" stroke-width="3"/><text x="194" y="44" font-size="14" fill="#5e8a12">θ = 0 = 2π 깜빡</text>
+<line x1="170" y1="150" x2="270" y2="150" stroke="#2f7fb8" stroke-width="4"/><circle cx="270" cy="150" r="7" fill="#2f7fb8"/>
+<path d="M170 90 A60 60 0 0 1 230 150" fill="none" stroke="#e0952f" stroke-width="3"/>
+<text x="214" y="104" font-size="14" fill="#e0952f">ω × 0.25초</text>
+<text x="244" y="178" font-size="14" fill="#2f7fb8">θ = 1.571 (90도)</text>
+<text x="60" y="290" font-size="14" fill="#5b6878">바늘이 꼭대기를 지날 때마다 한 번 깜빡</text>
+<line x1="380" y1="120" x2="840" y2="120" stroke="#e3e8ee"/><line x1="380" y1="200" x2="840" y2="200" stroke="#e3e8ee"/>
+<text x="380" y="100" font-size="14" fill="#2f7fb8">T = 1.0초</text><text x="380" y="180" font-size="14" fill="#e0952f">T = 1.1초</text>
+<g fill="#2f7fb8"><rect x="390" y="108" width="6" height="24" rx="3"/><rect x="426" y="108" width="6" height="24" rx="3"/><rect x="462" y="108" width="6" height="24" rx="3"/><rect x="498" y="108" width="6" height="24" rx="3"/><rect x="534" y="108" width="6" height="24" rx="3"/><rect x="570" y="108" width="6" height="24" rx="3"/><rect x="606" y="108" width="6" height="24" rx="3"/><rect x="642" y="108" width="6" height="24" rx="3"/><rect x="678" y="108" width="6" height="24" rx="3"/><rect x="714" y="108" width="6" height="24" rx="3"/><rect x="750" y="108" width="6" height="24" rx="3"/><rect x="786" y="108" width="6" height="24" rx="3"/></g>
+<g fill="#e0952f"><rect x="390.0" y="188" width="6" height="24" rx="3"/><rect x="429.6" y="188" width="6" height="24" rx="3"/><rect x="469.2" y="188" width="6" height="24" rx="3"/><rect x="508.8" y="188" width="6" height="24" rx="3"/><rect x="548.4" y="188" width="6" height="24" rx="3"/><rect x="588.0" y="188" width="6" height="24" rx="3"/><rect x="627.6" y="188" width="6" height="24" rx="3"/><rect x="667.2" y="188" width="6" height="24" rx="3"/><rect x="706.8" y="188" width="6" height="24" rx="3"/><rect x="746.4" y="188" width="6" height="24" rx="3"/><rect x="786.0" y="188" width="6" height="24" rx="3"/></g>
+<rect x="381" y="96" width="24" height="126" rx="6" fill="none" stroke="#8fbf2f" stroke-width="2"/>
+<rect x="777" y="96" width="24" height="126" rx="6" fill="none" stroke="#8fbf2f" stroke-width="2"/>
+<text x="378" y="246" font-size="14" fill="#5e8a12">0초 함께</text><text x="752" y="246" font-size="14" fill="#5e8a12">11초 다시 함께</text>
+<text x="420" y="290" font-size="14" fill="#5b6878">0.1초씩 어긋남이 쌓여 한 바퀴가 되는 데 11초</text>
+</svg><figcaption>깜빡임 사이의 &#x27;지금 어디쯤&#x27;을 각도 하나로 세면, 다음 깜빡임과 다시 만나는 때를 계산할 수 있습니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>두 반딧불이의 주기를 1.0초와 1.1초로 두고, 언제 다시 함께 깜빡이는지 보세요.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>0.1초 차이면 금방 다시 맞습니다! 1초쯤이면 충분합니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? 시계 두 개 바늘을 봐. 한 바퀴에 0.1초씩밖에 안 벌어지는데.</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>0.1초씩 어긋남이 쌓여서 한 바퀴만큼 벌어져야 다시 만나요. 11초나 걸리네요.</div></div></div>
+  <div id="anim" data-hint="주기 슬라이더를 움직여 보세요. 바늘이 꼭대기를 지날 때 반딧불이가 켜집니다." data-alt="박자를 각도로 세기 — 위상 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=2&K=0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>놀이공원 회전목마 두 대가 조금 다른 빠르기로 돌면, 나란히 출발한 두 말이 한참 뒤에야 다시 나란히 섭니다. 빠르기 차이가 작을수록 더 오래 걸립니다.</p></div><div><h3>현장에서는</h3><p>심장 박동기(페이스메이커)는 다음 박동까지의 &#x27;위상&#x27;을 세다가 때가 되면 전기 신호를 보냅니다. 전력망의 발전기들도 교류의 위상을 맞춰야 전기를 함께 보낼 수 있습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>진짜 반딧불이의 박자는 온도에 따라 달라지고(따뜻하면 빨라짐), 한 마리 안에서도 조금씩 흔들립니다. 여기서는 박자가 늘 일정한 시계라고 단순하게 봤습니다. 또 몇몇 반딧불이는 깜빡임을 여러 번 몰아서 하는데, 그런 묶음 박자는 다루지 않았습니다.</p><p class="kicker" style="margin:6px 0 0">반딧불이 박자 관찰: Buck, J. (1988) Synchronous rhythmic flashing of fireflies. II. The Quarterly Review of Biology 63(3)</p></div>
+  <div class="refs"><h3>함께 읽으면 좋은 글 — 연구실의 다른 해설</h3><ul><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">좌표 첫걸음 3장 극좌표 — 거리와 방향으로 찍는 점</a> <span>각도를 라디안으로 재는 법</span></li><li><a href="https://adminmrobo.github.io/euclidean_space_lab/00_orientation.html">자와 각도기의 방 0편 — 가방 점검</a> <span>원 위의 점 (cos θ, sin θ)</span></li><li><a href="https://adminmrobo.github.io/covariant_chase_lab/part2/index.html">주판봇의 초파리 추적 대작전 ② 추적 드론과 짐벌락</a> <span>각속도: 진짜로 도는 빠르기</span></li></ul><p class="kicker" style="margin:4px 0 0">전체 목록: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 목록</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch01_phase.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>w = TAU / T</code></td><td>각속도 ω = 2π ÷ T</td></tr><tr><td><code>(TAU / Ti * t) % TAU</code></td><td>θ = ω × t를 2π로 나눈 나머지 — 한 바퀴를 넘으면 다시 0부터</td></tr><tr><td><code>T1 * T2 / (T2 - T1)</code></td><td>두 박자가 다시 만나는 시간</td></tr></table>
+    <pre class="code"><code># 1장 위상 — 박자를 각도 θ로 센다. ω = 2π ÷ T 씩 돌고, 한 바퀴(2π)를 넘을 때마다 한 번 깜빡.
+# 실행: python ch01_phase.py  →  ch01_phase.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+TAU = 2 * np.pi
+T = 1.0
+w = TAU / T
+print(f&quot;주기 T = {T}초 → 각속도 ω = 2π ÷ T = {w:.3f} 라디안/초&quot;)
+for t in (0.25, 0.5, 1.0):
+    th = w * t
+    print(f&quot;t = {t}초: θ = {th:.3f} 라디안 = {np.degrees(th):.0f}도&quot;)
+T1, T2 = 1.0, 1.1
+beat = T1 * T2 / (T2 - T1)
+print(f&quot;T1 = {T1}, T2 = {T2}: 같이 깜빡이는 때가 다시 오기까지 = T1 × T2 ÷ (T2 − T1) = {beat:.1f}초&quot;)
+# 0초에 함께 깜빡인 두 마리: 깜빡인 시각 목록
+f1 = [round(k * T1, 1) for k in range(1, 13)]
+f2 = [round(k * T2, 1) for k in range(1, 12)]
+both = sorted(set(f1) &amp; set(f2))
+print(&quot;함께 깜빡인 시각:&quot;, both)
+
+t = np.linspace(0, 12, 2400)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for Ti, col, lab in ((T1, &quot;#2f7fb8&quot;, &quot;T = 1.0 s&quot;), (T2, &quot;#e0952f&quot;, &quot;T = 1.1 s&quot;)):
+    a1.plot(t, (TAU / Ti * t) % TAU, color=col, label=lab)
+a1.set_xlabel(&quot;time (s)&quot;); a1.set_ylabel(&quot;phase θ (rad), wraps at 2π&quot;); a1.legend(fontsize=8)
+a1.set_title(f&quot;Phase grows at ω = 2π/T; they meet again after {beat:.0f} s&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.plot(np.cos(np.linspace(0, TAU, 200)), np.sin(np.linspace(0, TAU, 200)), color=&quot;#c9d3dd&quot;)
+for tt, col in ((0.25, &quot;#e2577f&quot;), (0.5, &quot;#2e9d6a&quot;), (0.75, &quot;#8a6fd1&quot;)):
+    th = w * tt; a2.plot([0, np.sin(th)], [0, np.cos(th)], color=col); a2.text(1.12 * np.sin(th), 1.12 * np.cos(th), f&quot;t={tt}&quot;, ha=&quot;center&quot;, fontsize=8)
+a2.plot([0], [1], &quot;o&quot;, color=&quot;#e0952f&quot;); a2.text(0, 1.18, &quot;flash&quot;, ha=&quot;center&quot;, fontsize=9)
+a2.set_xlim(-1.4, 1.4); a2.set_ylim(-1.4, 1.4); a2.axis(&quot;off&quot;); a2.set_title(&quot;θ as a clock hand (T = 1 s)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_phase.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">주기 T = 1.0초 → 각속도 ω = 2π ÷ T = 6.283 라디안/초
+t = 0.25초: θ = 1.571 라디안 = 90도
+t = 0.5초: θ = 3.142 라디안 = 180도
+t = 1.0초: θ = 6.283 라디안 = 360도
+T1 = 1.0, T2 = 1.1: 같이 깜빡이는 때가 다시 오기까지 = T1 × T2 ÷ (T2 − T1) = 11.0초
+함께 깜빡인 시각: [11.0]</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch01_phase.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch01_phase.webp" alt="박자를 각도로 세기 — 위상 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_phase.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;박자를 각도로 세는&#x27; 코드를 써 줘.
+- 주기 T = 1초인 반딧불이의 각속도 ω = 2π ÷ T를 소수 셋째 자리까지 출력한다.
+- 0.25초, 0.5초, 1초 뒤 위상 θ = ω × t를 라디안과 도로 출력한다.
+- 주기 1.0초와 1.1초인 두 마리가 0초에 함께 깜빡였을 때, 다시 함께 깜빡이는 시간 T1 × T2 ÷ (T2 − T1)을 출력한다.
+- 12초 동안 두 마리가 깜빡인 시각(주기의 배수)을 소수 첫째 자리로 반올림해 겹치는 시각을 출력한다.
+- 그림: 왼쪽에 두 마리의 θ를 2π로 나눈 나머지 그래프, 오른쪽에 원 위의 시곗바늘. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>θ를 2π로 나눈 나머지로 감싸지 않고 계속 커지게 그리는지 — 그래프가 톱니가 아니라 직선이면 &#x27;깜빡이는 순간&#x27;을 찾을 수 없습니다.</li><li>각속도를 2π ÷ T가 아니라 1 ÷ T로 쓰는지 — 그러면 0.25초 뒤 θ가 1.571이 아니라 0.25로 나옵니다(도 단위도 라디안도 아님).</li><li>다시 만나는 시간을 T2 − T1 = 0.1초로 내는지 — 차이가 작을수록 오래 걸린다는 점을 거꾸로 계산한 것입니다. 정답은 11초.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. ω = 2π ÷ 2 = π, 1초에 반 바퀴씩 돕니다." data-wrong="ω = 2π ÷ T예요. 2초에 한 바퀴면 1초에는 몇 바퀴일까요?"><b>질문 1. 주기가 2초인 반딧불이의 각속도 ω는?</b><div class="opts"><button class="opt" data-ok="0">2π ≈ 6.283</button><button class="opt" data-ok="1">π ≈ 3.142</button><button class="opt" data-ok="0">4π ≈ 12.566</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 6.283 × 0.5 = 3.142, 반 바퀴입니다. 이때 가장 어둡습니다." data-wrong="θ = ω × t = 6.283 × 0.5를 계산해 보세요."><b>질문 2. 주기 1초인 반딧불이가 0.5초 뒤 있는 위상은?</b><div class="opts"><button class="opt" data-ok="0">0.5 라디안</button><button class="opt" data-ok="1">π ≈ 3.142 라디안 (반 바퀴)</button><button class="opt" data-ok="0">2π (한 바퀴)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1.0 × 1.2 ÷ 0.2 = 6초입니다. 차이가 두 배가 되니 11초의 거의 절반이 됐어요." data-wrong="T1 × T2 ÷ (T2 − T1)에 넣어 보세요."><b>질문 3. 주기 1.0초와 1.2초인 두 마리가 함께 깜빡인 뒤, 다시 함께 깜빡이기까지는?</b><div class="opts"><button class="opt" data-ok="0">0.2초</button><button class="opt" data-ok="1">6초</button><button class="opt" data-ok="0">12초</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>박자를 각도로 세었습니다. 그런데 바늘이 꼭대기에 &#x27;정확히 닿는 순간&#x27;만 켜지면 빛이 보이지도 않을 만큼 짧습니다. 다음 장에서 각도를 밝기로 바꾸는 곡선을 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>반딧불이 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 빛 곡선</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>위상</dt><dd>주기적으로 되풀이되는 일에서 &#x27;지금 한 바퀴의 어디쯤인가&#x27;를 각도로 나타낸 것</dd><dt>각속도</dt><dd>1초에 도는 각도 ω = 2π ÷ T</dd><dt>라디안</dt><dd>반지름 1인 원의 둘레 길이로 잰 각도. 한 바퀴 = 2π</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>
