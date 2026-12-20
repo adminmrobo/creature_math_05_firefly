@@ -561,7 +561,7 @@ MORE_QUIZ = {
         "맞아요. 같은 시간마다 같은 비율로 줄면 로그 눈금에서는 직선이 되고, 기울기가 −K입니다.", "로그 눈금은 1, 1/2, 1/4…를 같은 간격으로 놓아요.")],
 }
 
-# 참고 학습: 같은 글쓴이의 다른 연구실(adminmrobo.github.io · ahnboat.xyz)에서 이 장과 이어지는 글
+# 참고 학습: 같은 글쓴이의 다른 연구실(adminmrobo.github.io)에서 이 장과 이어지는 글
 # (ahnboat_lab_cover_status 목록·온톨로지에서 찾음, 2026-12-19 기준)
 GH = "https://adminmrobo.github.io/"
 REFS = {

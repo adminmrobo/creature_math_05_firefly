@@ -139,7 +139,7 @@ def page(c):
   <h2>⑤ 이 숫자가 뜻하는 것</h2>
   <div class="cols"><div><h3>일상으로 치면</h3><p>{E(c['daily'])}</p></div><div><h3>현장에서는</h3><p>{E(c['field'])}</p></div></div>
   <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>{E(c['limit'])}</p>{c.get('limit_ref', '')}</div>
-  <div class="refs"><h3>함께 읽으면 좋은 글 — 연구실의 다른 해설</h3><ul>{''.join(f'<li><a href="{u}">{E(t)}</a> <span>{E(w)}</span></li>' for t, u, w in REFS[c['num']])}</ul><p class="kicker" style="margin:4px 0 0">전체 목록: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 목록</a></p></div>
+  <div class="refs"><h3>함께 읽으면 좋은 글 — 연구실의 다른 해설</h3><ul>{''.join(f'<li><a href="{u}">{E(t)}</a> <span>{E(w)}</span></li>' for t, u, w in REFS[c['num']])}</ul><p class="kicker" style="margin:4px 0 0">전체 목록: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
 </section>
 
 <section class="step" id="python">
@@ -394,8 +394,8 @@ def index_page():
     <figure><a href="playground.html?n=300"><img src="img/preview_sync.webp" alt="{E(PREVIEWS['sync'][1])}" loading="lazy"></a><figcaption><b>한 박자</b> — 문턱을 넘으면 풀밭이 한꺼번에 켜집니다.</figcaption></figure>
   </div>
 
-  <h2 id="refs">참고 학습 — 연구실의 다른 해설과 함께 읽기</h2>
-  <p style="font-size:14px;color:var(--sub);margin:-4px 0 12px">같은 글쓴이의 <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a> 연구실과 <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 목록</a>에서, 이 연구실의 각 장과 이어지는 글을 골랐습니다. 장 페이지 ⑤에도 같은 목록이 있습니다.</p>
+  <h2 id="refs">참고 학습 — 함께 읽으면 좋은 글</h2>
+  <p style="font-size:14px;color:var(--sub);margin:-4px 0 12px">같은 글쓴이의 <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a> 연구실에서, 이 연구실의 각 장과 이어지는 글을 골랐습니다. 장 페이지 ⑤에도 같은 목록이 있습니다.</p>
   <div class="refs-grid">{refs_html}</div>
 
   <section id="kg" style="margin-top:36px">
