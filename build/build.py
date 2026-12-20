@@ -300,7 +300,7 @@ SERIES_LINKS = [("1편 해파리", "creature_math_01_jellyfish"), ("2편 슬라�
 
 def index_page():
     head = open(os.path.join(ROOT, "build", "index_head.html"), encoding="utf-8").read()
-    cover = ("img/cover_firefly.webp", "연구실 식구 표지: 밤 풀밭에서 반딧불이 봇 무리가 한꺼번에 연두색으로 켜진다. 하루는 두 손을 모으고 올려다보고, 시아는 시계를 들고, 모아는 손바닥에 봇 한 마리를 올려놓았으며, 박사가 하늘을 가리키고, 주판봇은 깜빡임을 세고, 초파리는 혼자 엇박으로 깜빡이는 봇을 쫓아다닌다") \
+    cover = ("img/cover_firefly.webp", "연구실 식구 표지: 밤 풀밭에서 반딧불이 봇 무리가 한꺼번에 연두색으로 켜진다. 하루는 두 손을 모으고 올려다보고, 시아는 회중시계를 들고, 모아는 손바닥에 봇 한 마리를 올려놓았으며, 박사가 하늘을 가리키고, 주판봇은 화면으로 웃고, 초파리는 하늘을 날며 무리 사이로 뛰어든다") \
         if exists("img/cover_firefly.webp") else PREVIEWS["sync"]
     toc = toc_cards()
     ws = " · ".join(f'<a href="worksheet/{c["slug"]}.html">{c["num"]}장</a>' for c in CHAPTERS)
@@ -322,8 +322,8 @@ def index_page():
         vid += '''
   <h2>영상 모음</h2>
   <div class="vids" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
-    <figure style="margin:0"><video src="video/ng_fruitfly.mp4" controls playsinline preload="none" style="width:100%;border-radius:12px;border:1px solid var(--line)" aria-label="초파리의 NG 모음 30초: 사인 그대로 쓰기, 부호 거꾸로, 걸음 너무 크게, 각도 그냥 평균, 그리고 고친 모습"></video><figcaption style="font-size:13px;color:var(--sub)"><b>초파리의 NG 모음</b> (30초) — AI가 자주 빠뜨리는 한 줄과 고친 모습</figcaption></figure>
-    <figure style="margin:0" class="wide"><video src="video/cinematic_16x9.mp4" controls playsinline preload="none" style="width:100%;border-radius:12px;border:1px solid var(--line)" aria-label="가로 30초 시네마틱: 숫자와 자모로 만든 반딧불이 300마리가 제각각 깜빡이다 한 박자로 모이는 모습"></video><figcaption style="font-size:13px;color:var(--sub)"><b>가로 시네마틱</b> (16:9, 30초) — 제각각에서 한 박자로</figcaption></figure>
+    <figure style="margin:0"><video src="video/ng_fruitfly.mp4" poster="video/poster_ng.webp" controls playsinline preload="none" style="width:100%;border-radius:12px;border:1px solid var(--line)" aria-label="초파리의 NG 모음 30초: 사인 그대로 쓰기, 부호 거꾸로, 걸음 너무 크게, 각도 그냥 평균, 그리고 고친 모습"></video><figcaption style="font-size:13px;color:var(--sub)"><b>초파리의 NG 모음</b> (30초) — AI가 자주 빠뜨리는 한 줄과 고친 모습</figcaption></figure>
+    <figure style="margin:0" class="wide"><video src="video/cinematic_16x9.mp4" poster="video/poster_cinematic.webp" controls playsinline preload="none" style="width:100%;border-radius:12px;border:1px solid var(--line)" aria-label="가로 30초 시네마틱: 숫자와 자모로 만든 반딧불이 300마리가 제각각 깜빡이다 한 박자로 모이는 모습"></video><figcaption style="font-size:13px;color:var(--sub)"><b>가로 시네마틱</b> (16:9, 30초) — 제각각에서 한 박자로</figcaption></figure>
   </div>'''
     if exists("video/shorts/short_ch1.mp4"):
         vid += '\n  <p style="font-size:14px;margin-top:12px">장별 15초 쇼츠: ' + " · ".join(f'<a href="video/shorts/short_ch{k}.mp4">{k}장</a>' for k in range(1, 8)) + ' (각 장 페이지 실험 아래에도 있습니다)</p>'
