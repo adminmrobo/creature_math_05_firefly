@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第7章 要多少秒才能成为同一节拍——指数衰减 · 萤火虫数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="接近同步的群体，其散开程度每秒按相同比例减少（e^(−K t)）。减半所需时间为 ln 2 ÷ K。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第7章 成为一个节拍要多少秒 — 指数衰减">
+<meta property="og:description" content="接近同步的群体，其散开程度每秒按相同比例减少（e^(−K t)）。减半所需时间为 ln 2 ÷ K。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "한 박자가 되기까지 몇 초 — 지수 감쇠", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["지수 감쇠", "반감기", "자연로그"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第7章 要多少秒才能成为同一节拍——指数衰减 · 萤火虫数学实验室">
+<meta name="dc.title" content="第7章 要多少秒才能成为同一节拍——指数衰减 · 萤火虫数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="萤火虫数学实验室 · creature_math_05_firefly">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 相位</a><a href="ch02.html">2 光曲线</a><a href="ch03.html">3 耦合</a><a href="ch04.html">4 欧拉方法</a><a href="ch05.html">5 有序指标</a><a href="ch06.html">6 仓本阈值</a><a href="ch07.html" class=on>7 指数衰减</a><a href="practice/">最后一章 练习室</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">萤火虫数学实验室 · 第7章</div>
+<h1>要多少秒才能成为同一节拍——指数衰减</h1>
+<figure class="hero"><img src="img/preview_field.webp" alt="300只萤火虫的草地。萤火虫远近分散。" width="1200" height="675"><figcaption>300只萤火虫的草地。萤火虫远近分散。</figcaption></figure>
+
+<div class="three">
+  <h3>第一次来的朋友——用3句话看这一章</h3>
+  <ol><li><b>是什么：</b>接近同步的群体，其散开程度每秒按相同比例减少（e^(−K t)）。减半所需时间为 ln 2 ÷ K。</li><li><b>为什么重要：</b>可以提前知道“多久才能完全同步”，并且知道把 K 翻倍时所需时间恰好减半。</li><li><b>在现场：</b>凉下来的咖啡趋近室温的速度、药物在体内减半的半衰期、放射性年代测定、音箱声音逐渐消失，都是同样的形状。</li></ol>
+  <p class="note">不懂代码和公式也没关系。Python 代码在最下面的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 相位</span><i>→</i><span class="">2 光曲线</span><i>→</i><span class="">3 耦合</span><i>→</i><span class="">4 欧拉方法</span><i>→</i><span class="">5 有序指标</span><i>→</i><span class="">6 仓本阈值</span><i>→</i><span class="on">7 指数衰减</span></div>
+</div>
+<nav class="jump" aria-label="本章快速导航"><a href="#situation">① 情境</a><a href="#why">② 为什么</a><a href="#diagram">③ 图</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 问题</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境——今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>小夏同学，群体接近同步时，若节拍差每秒减半，那么减到 1/100 需要多少秒？</div></div><div class="say "><img src="img/cast/haru.png" alt="哈鲁" width="52" height="52"><div class="b"><span class="who">小夏</span>1/2、1/4、1/8 … 到 1/128 才比 1/100 小，所以大约 7 秒！</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>很好。我们来看如何精确地用 K 求出这个“每次减半的时间”。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这种方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情境</b>——我们知道 K 越过门槛就会聚拢，但如果是节日灯光或无人机表演，“多少秒内”同步就很重要。</p>
+      <p><b>前一方法的局限</b>——每次都跑模拟可以知道结果，但每改一次 K 都要重跑，也不知道为什么是这个时间。</p>
+      <p><b>解法</b>——接近同步时，sin(小角度) ≈ 小角度，所以每个个体偏离平均的量 δ 的变化速度为 −K × δ。“按自身大小成比例减少”的量会以 e^(−K t) 的形式减少。</p>
+      <div class="easy"><b>简单说</b>热咖啡开始降温很快，接近室温时变慢。差距越大降得越快。节拍差也一样。</div>
+    </div>
+    <div class="box math">
+      <h3>数学公式让助手感到头疼，于是替大家提问</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="哈鲁"><div><b>小夏</b>这里出现了 e 和 ln，这是计算器上的那个按钮吗？</div></div>
+      <p class="school">从学校数学来看：指数函数、对数（指数的逆运算），以及 sin x ≈ x（小角度）</p>
+      <div class="formula">散开程度 s(t) = s₀ × e^(−K t)<br>减半所需时间 = ln 2 ÷ K<br>从 s₀ 减到 s₁ 所需时间 = ln(s₀ ÷ s₁) ÷ K</div>
+      <table class="parts"><tr><th>拆开看</th><th>读法与含义</th></tr><tr><td><b>e</b></td><td>约 2.718。“按自身大小成比例变化”的量总遵循的数</td></tr><tr><td><b>ln</b></td><td>e 要乘几次才能得到该数（自然对数）。ln 2 = 0.693，ln 100 = 4.605</td></tr><tr><td><b>sin δ ≈ δ</b></td><td>δ 很小时（0.1 弧度时 sin 0.1 = 0.0998），正弦与角度几乎相等</td></tr><tr><td><b>K</b></td><td>第3章的拉力。越大下降越快</td></tr></table>
+      <h3 style="margin-top:12px">用数字试一试</h3>
+      <ul class="calc"><li>K = 1.2 → 减半时间 = 0.693 ÷ 1.2 = <b>0.578 秒</b></li><li>1 弧度 → 0.01 弧度（1/100）：ln 100 ÷ 1.2 = 4.605 ÷ 1.2 = <b>3.84 秒</b></li><li>K = 2.4 翻倍 → <b>1.92 秒</b>，恰好减半</li><li>200 只萤火虫模拟的对数斜率 = <b>−1.224</b>（理论 −K = −1.2）</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="哈鲁"><div><b>小夏</b>每次减半的时间都一样，那么用对数刻度画就是一条直线，而它的斜率正是 −K，对吧？</div></div>
+    </div>
+  </div>
+  <p class="relax">这里可以先停一下。上面的计算，与下面实验面板和 Python 代码中的数值完全一致。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图看一看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="左边普通刻度：散开程度开始快速下降，之后变慢的曲线。右边对数刻度：同样的值变成直线，每 0.578 秒下降一格（减半）">
+<rect width="860" height="280" fill="#fff"/>
+<line x1="60" y1="230" x2="400" y2="230" stroke="#1b2430"/><line x1="60" y1="30" x2="60" y2="230" stroke="#1b2430"/>
+<path d="M60 40 L60.0 40.0 L61.7 45.6 L63.4 51.1 L65.1 56.4 L66.8 61.5 L68.5 66.5 L70.2 71.3 L71.9 76.0 L73.6 80.5 L75.3 85.0 L77.0 89.2 L78.7 93.4 L80.4 97.4 L82.1 101.4 L83.8 105.2 L85.5 108.9 L87.2 112.4 L88.9 115.9 L90.6 119.3 L92.3 122.6 L94.0 125.7 L95.7 128.8 L97.4 131.8 L99.1 134.7 L100.8 137.5 L102.5 140.3 L104.2 142.9 L105.9 145.5 L107.6 148.0 L109.3 150.4 L111.0 152.8 L112.7 155.0 L114.4 157.3 L116.1 159.4 L117.8 161.5 L119.5 163.5 L121.2 165.5 L122.9 167.4 L124.6 169.2 L126.3 171.0 L128.0 172.8 L129.7 174.5 L131.4 176.1 L133.1 177.7 L134.8 179.2 L136.5 180.7 L138.2 182.2 L139.9 183.6 L141.6 185.0 L143.3 186.3 L145.0 187.6 L146.7 188.9 L148.4 190.1 L150.1 191.3 L151.8 192.4 L153.5 193.5 L155.2 194.6 L156.9 195.6 L158.6 196.7 L160.3 197.6 L162.0 198.6 L163.7 199.5 L165.4 200.4 L167.1 201.3 L168.8 202.1 L170.5 203.0 L172.2 203.8 L173.9 204.5 L175.6 205.3 L177.3 206.0 L179.0 206.7 L180.7 207.4 L182.4 208.1 L184.1 208.7 L185.8 209.4 L187.5 210.0 L189.2 210.6 L190.9 211.1 L192.6 211.7 L194.3 212.2 L196.0 212.8 L197.7 213.3 L199.4 213.8 L201.1 214.2 L202.8 214.7 L204.5 215.2 L206.2 215.6 L207.9 216.0 L209.6 216.4 L211.3 216.8 L213.0 217.2 L214.7 217.6 L216.4 218.0 L218.1 218.3 L219.8 218.7 L221.5 219.0 L223.2 219.3 L224.9 219.6 L226.6 220.0 L228.3 220.3 L230.0 220.5 L231.7 220.8 L233.4 221.1 L235.1 221.4 L236.8 221.6 L238.5 221.9 L240.2 222.1 L241.9 222.3 L243.6 222.6 L245.3 222.8 L247.0 223.0 L248.7 223.2 L250.4 223.4 L252.1 223.6 L253.8 223.8 L255.5 224.0 L257.2 224.1 L258.9 224.3 L260.6 224.5 L262.3 224.7 L264.0 224.8 L265.7 225.0 L267.4 225.1 L269.1 225.3 L270.8 225.4 L272.5 225.5 L274.2 225.7 L275.9 225.8 L277.6 225.9 L279.3 226.0 L281.0 226.2 L282.7 226.3 L284.4 226.4 L286.1 226.5 L287.8 226.6 L289.5 226.7 L291.2 226.8 L292.9 226.9 L294.6 227.0 L296.3 227.1 L298.0 227.2 L299.7 227.2 L301.4 227.3 L303.1 227.4 L304.8 227.5 L306.5 227.5 L308.2 227.6 L309.9 227.7 L311.6 227.8 L313.3 227.8 L315.0 227.9 L316.7 228.0 L318.4 228.0 L320.1 228.1 L321.8 228.1 L323.5 228.2 L325.2 228.2 L326.9 228.3 L328.6 228.3 L330.3 228.4 L332.0 228.4 L333.7 228.5 L335.4 228.5 L337.1 228.6 L338.8 228.6 L340.5 228.7 L342.2 228.7 L343.9 228.7 L345.6 228.8 L347.3 228.8 L349.0 228.8 L350.7 228.9 L352.4 228.9 L354.1 228.9 L355.8 229.0 L357.5 229.0 L359.2 229.0 L360.9 229.1 L362.6 229.1 L364.3 229.1 L366.0 229.1 L367.7 229.2 L369.4 229.2 L371.1 229.2 L372.8 229.2 L374.5 229.3 L376.2 229.3 L377.9 229.3 L379.6 229.3 L381.3 229.3 L383.0 229.4 L384.7 229.4 L386.4 229.4 L388.1 229.4 L389.8 229.4 L391.5 229.5 L393.2 229.5 L394.9 229.5 L396.6 229.5 L398.3 229.5 L400.0 229.5" fill="none" stroke="#2f7fb8" stroke-width="3.5"/>
+<text x="70" y="258" font-size="14" fill="#5b6878">普通刻度：开始快，之后慢</text>
+<line x1="480" y1="230" x2="820" y2="230" stroke="#1b2430"/><line x1="480" y1="30" x2="480" y2="230" stroke="#1b2430"/>
+<line x1="480" y1="40" x2="820" y2="40" stroke="#e3e8ee"/><text x="440" y="45" font-size="12" fill="#5b6878">1</text><line x1="480" y1="70" x2="820" y2="70" stroke="#e3e8ee"/><text x="440" y="75" font-size="12" fill="#5b6878">0.5</text><line x1="480" y1="100" x2="820" y2="100" stroke="#e3e8ee"/><text x="440" y="105" font-size="12" fill="#5b6878">0.25</text><line x1="480" y1="130" x2="820" y2="130" stroke="#e3e8ee"/><text x="440" y="135" font-size="12" fill="#5b6878">0.125</text><line x1="480" y1="160" x2="820" y2="160" stroke="#e3e8ee"/><text x="440" y="165" font-size="12" fill="#5b6878">0.0625</text><line x1="480" y1="190" x2="820" y2="190" stroke="#e3e8ee"/><text x="440" y="195" font-size="12" fill="#5b6878">0.03125</text><line x1="480" y1="220" x2="820" y2="220" stroke="#e3e8ee"/><text x="440" y="225" font-size="12" fill="#5b6878">0.015625</text>
+<line x1="480" y1="40" x2="770" y2="220" stroke="#e0952f" stroke-width="3.5"/>
+<circle cx="480.0" cy="40" r="5" fill="#e0952f"/><circle cx="528.3" cy="70" r="5" fill="#e0952f"/><circle cx="576.6" cy="100" r="5" fill="#e0952f"/><circle cx="624.9" cy="130" r="5" fill="#e0952f"/><circle cx="673.2" cy="160" r="5" fill="#e0952f"/><circle cx="721.5" cy="190" r="5" fill="#e0952f"/><circle cx="769.8" cy="220" r="5" fill="#e0952f"/>
+<text x="560" y="100" font-size="14" fill="#e0952f">每 0.578 秒减半</text>
+<text x="490" y="258" font-size="14" fill="#5b6878">对数刻度：直线，斜率 −K</text>
+</svg><figcaption>若每段相同时间按相同比例减少，在对数刻度上就是直线。K = 1.2 时，每 0.578 秒减半。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲自动手看看</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>把 K 改为 0.6、1.2、2.4，测量散开程度变为 1/100 所需的时间。</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">计算盘宝</span>散开程度每秒减少 K！K = 1.2 的话，1 秒内就结束了！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇研究员</span>真的吗？打开对数刻度，看看线是不是落到底部。</div></div><div class="say "><img src="img/cast/haru.png" alt="哈鲁" width="52" height="52"><div class="b"><span class="who">小夏</span>不是减去，而是乘以比例减少，所以是减半、再减半……无限接近 0 但永远到不了。到 1/100 需要 3.84 秒。</div></div></div>
+  <div id="anim" data-hint="로그 눈금을 켜면 곡선이 직선으로 펴집니다. 직선의 기울기가 −K입니다." data-alt="한 박자가 되기까지 몇 초 — 지수 감쇠 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?spread=0&K=1.2">在3D游乐场中改变这个值看看 →</a>
+  <details class="fold"><summary>用15秒短视频重新观看 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第7章 15秒短视频：问题、实验画面、数字字幕三个部分"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>热汤变凉、药效消退（半衰期）、智能手机电池随使用逐渐减少，这些“按剩余量成比例减少”的现象都是同一条曲线。</p></div><div><h3>在现场</h3><p>药学用药物的半衰期决定每隔几小时服用一次，考古学用碳-14的半衰期（约5730年）测定文物年代。无人机灯光表演和无线传感器网络则用这个公式设计“多少秒内节拍能否同步”。</p></div></div>
+  <div class="limit"><h3>这种方法的局限——这里是简化讲解的</h3><p>e^(−K t)是“接近同步时”以及“所有人的固有节拍相同时”的公式。开始时若非常分散，需要更长时间；若节拍分布广（γ > 0），则不会减到 0，而会留下 φ* 这样的差距。另外，若像真实萤火虫那样只看近邻，消息需要跨过邻居传播，因此会更慢。可以用游乐场中的“邻域半径”来验证。</p><p class="kicker" style="margin:6px 0 0">萤火虫群体同步的实际测量：Sarfati, R., Hayes, J. C. & Peleg, O. (2021) Self-organization in natural swarms of Photinus carolinus synchronous fireflies, Science Advances 7(28)</p></div>
+  <div class="refs"><h3>推荐一起阅读的文章——研究室的其他解说</h3><ul><li><a href="https://adminmrobo.github.io/llm_memory_trilogy/1_2_fading_echo.html">记忆三部曲 1-2 回声何时消失</a> <span>半衰期：减半所需的时间</span></li><li><a href="https://adminmrobo.github.io/greek_letters_lab/parts/part02.html">计算盘宝的希腊字母特别讲座 第2部分</a> <span>阻尼比：振荡平息的程度</span></li><li><a href="https://adminmrobo.github.io/creature_math_03_amoeba/ch07.html">变形虫数学实验室 第7章 每次翻倍</a> <span>同一形状的反面：指数增长与对数</span></li></ul><p class="kicker" style="margin:4px 0 0">完整目录：<a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码原样实现了本章的计算。附上实际运行的输出和图。</p>
+  <details class="fold"><summary>看教案中的 Python 代码（不懂也没关系） <span class="sub">python/ch07_decay.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>np.log(2) / K</code></td><td>减半所需时间 ln 2 ÷ K</td></tr><tr><td><code>np.log(100) / K</code></td><td>减到 1/100 所需时间 ln 100 ÷ K</td></tr><tr><td><code>np.polyfit(t, np.log(spread), 1)</code></td><td>对取对数后的值拟合直线，测量斜率（−K）</td></tr></table>
+    <pre class="code"><code># 第7章 指数衰减 —— 节拍相同的群体接近同步时，散开程度按 e^(−K t) 减少。
+#   减半所需时间 = ln 2 ÷ K,   从 1 弧度到 0.01 弧度 = ln 100 ÷ K
+# 运行：python ch07_decay.py  →  ch07_decay.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+K = 1.2
+print(f&quot;K = {K}: 减半所需时间 = ln 2 ÷ K = {np.log(2) / K:.3f} 秒&quot;)
+print(f&quot;1 弧度 → 0.01 弧度: ln 100 ÷ K = {np.log(100) / K:.2f} 秒&quot;)
+print(f&quot;K = 2.4 时 = {np.log(100) / 2.4:.2f} 秒 (K 翻倍 → 时间减半)&quot;)
+N, dt = 200, 1 / 30
+rng = np.random.default_rng(7)
+th = rng.uniform(-0.5, 0.5, N); spread = []
+for _ in range(int(6 / dt)):
+    z = np.mean(np.exp(1j * th)); th = th + dt * (2 * np.pi + K * np.abs(z) * np.sin(np.angle(z) - th))
+    spread.append(np.std(np.angle(np.exp(1j * (th - np.angle(np.mean(np.exp(1j * th))))))))
+spread = np.array(spread); t = np.arange(1, len(spread) + 1) * dt
+slope = np.polyfit(t[30:120], np.log(spread[30:120]), 1)[0]
+print(f&quot;模拟(200只，初始散开 ±0.5): 对数斜率 = {slope:.3f}  (理论 −K = {-K})&quot;)
+print(f&quot;只看邻居时(半径内平均)，消息需跨越邻居传播，因此更慢 → 在游乐场用 radius 验证&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+a1.plot(t, spread, color=&quot;#2f7fb8&quot;, label=&quot;simulation&quot;); a1.plot(t, spread[0] * np.exp(-K * t), color=&quot;#e0952f&quot;, ls=&quot;--&quot;, label=&quot;e^(−K t)&quot;)
+a1.set_xlabel(&quot;time (s)&quot;); a1.set_ylabel(&quot;spread of phases (rad)&quot;); a1.legend(fontsize=8); a1.set_title(&quot;Spread shrinks fast, then slowly&quot;)
+a2.semilogy(t, spread, color=&quot;#2f7fb8&quot;); a2.semilogy(t, spread[0] * np.exp(-K * t), color=&quot;#e0952f&quot;, ls=&quot;--&quot;)
+a2.set_xlabel(&quot;time (s)&quot;); a2.set_ylabel(&quot;spread (log scale)&quot;); a2.set_title(f&quot;On a log scale: a straight line, slope {slope:.2f}&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_decay.png&quot;)
+</code></pre>
+    <h3>运行后的输出</h3>
+    <div class="out">K = 1.2: 减半所需时间 = ln 2 ÷ K = 0.578 秒
+1 弧度 → 0.01 弧度: ln 100 ÷ K = 3.84 秒
+K = 2.4 时 = 1.92 秒 (K 翻倍 → 时间减半)
+模拟(200只，初始散开 ±0.5): 对数斜率 = -1.224  (理论 −K = -1.2)
+只看邻居时(半径内平均)，消息需跨越邻居传播，因此更慢 → 在游乐场用 radius 验证</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch07_decay.ipynb">在 Colab 中直接运行（无需安装）→</a></p>
+  <figure class="result"><img src="img/py/ch07_decay.webp" alt="要多少秒才能成为同一节拍——指数衰减 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch07_decay.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 想让 AI 写出这段代码，该怎么做</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python（numpy、matplotlib）写一段代码，计算“达到同一节拍所需时间”。
+- K = 1.2 时输出减半时间 ln 2 ÷ K，以及从 1 弧度到 0.01 弧度所需时间 ln 100 ÷ K。K = 2.4 时也输出。
+- 200 只固有节拍都为 2π 的萤火虫，用随机种子 7 散布在 −0.5 ~ 0.5 弧度，按 速度 = 2π + K × r × sin(ψ − θ)，以 dt = 1/30 秒计算 6 秒。
+- 每一步记录偏离平均节拍的标准差（散开程度），对 1~4 秒区间的对数值拟合直线，输出斜率（理论 −K）。
+- 图：左边普通刻度、右边对数刻度，把散开程度与 e^(−K t) 叠加绘制。图中文字用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——检查 AI 写的代码，请先看这里</h3><ol><li>是否把散开程度写成每秒直接减去 K 的线性减少？那样会在 1/K 秒时变为 0，得到“0.83 秒就完美”这样的错误答案。</li><li>测量偏离平均节拍时，是否直接相减？跨过 2π 的相位需要把 (θ − ψ) 重新包裹到 −π ~ π（第5章的圆平均）。</li><li>是否用了 log10 而不是 ln（自然对数）？那样减半时间会变成 0.251 而不是 0.578。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上清单是编写此类代码时常见的错误类型。要实际检查，请把 AI 生成的代码保存为 <code>ai.py</code>，再用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对：<code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 确认问题</h2>
+  <div class="quiz" data-right="맞아요. 시간 = ln 100 ÷ K라서 K가 두 배면 시간은 절반입니다." data-wrong="걸리는 시간은 ln 100 ÷ K예요. 나누는 수가 두 배가 되면?"><b>问题 1. K = 1.2 改为 K = 2.4（翻倍），减到 1/100 所需时间是？</b><div class="opts"><button class="opt" data-ok="0">翻倍（7.68 秒）</button><button class="opt" data-ok="0">不变（3.84 秒）</button><button class="opt" data-ok="1">减半（1.92 秒）</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. ln 2 ÷ 1.2 = 0.693 ÷ 1.2 = 0.578초입니다." data-wrong="반으로 줄어드는 시간 = ln 2 ÷ K예요."><b>问题 2. K = 1.2 时，散开程度减半所需时间是？</b><div class="opts"><button class="opt" data-ok="1">0.578 秒</button><button class="opt" data-ok="0">0.833 秒</button><button class="opt" data-ok="0">1.2 秒</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 같은 시간마다 같은 비율로 줄면 로그 눈금에서는 직선이 되고, 기울기가 −K입니다." data-wrong="로그 눈금은 1, 1/2, 1/4…를 같은 간격으로 놓아요."><b>问题 3. 用对数刻度画散开程度，是什么形状？</b><div class="opts"><button class="opt" data-ok="0">向上弯的曲线</button><button class="opt" data-ok="1">直线</button><button class="opt" data-ok="0">台阶</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">可打印活动单（3 个问题 · 实验记录表 · AI 结果核对表 · 教师答案）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>七章我们都走完了。用相位表示节拍，用光曲线表示闪烁，用耦合让它们对齐，用欧拉方法计算，用有序指标测量，用仓本阈值解释“突然”，用指数衰减回答“多少秒”。现在请在练习室里亲自解题。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← 上一章</small>第6章 仓本阈值</a><a class="next" href="practice/"><small>最后一章 →</small>实战练习室</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>指数衰减</dt><dd>按剩余量成比例减少。s(t) = s₀ e^(−K t)</dd><dt>半衰期</dt><dd>量减半所需的时间 ln 2 ÷ K</dd><dt>自然对数</dt><dd>e 要乘几次才能得到该数。求指数衰减的时间时使用</dd></dl>
+  <p class="kicker">各章的概念与关系，可以在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian", "zh": "弧度"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/slope", "type": "Concept", "label": {"ko": "기울기", "en": "Slope (derivative)"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "n을 아주 조금 늘렸을 때 cost가 늘어나는지 줄어드는지와 그 크기. 바닥에서는 0."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/slope", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 한 박자가 되기까지 몇 초 — 지수 감쇠 · 반딧불이 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"반딧불이 수학 연구실 · creature_math_05_firefly","schema:about":[{"@id":"lab:concept/radian"},{"@id":"lab:concept/log-scale"},{"@id":"lab:concept/gradient"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/slope","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"Slope (derivative)","@language":"en"}],"skos:definition":[{"@value":"n을 아주 조금 늘렸을 때 cost가 늘어나는지 줄어드는지와 그 크기. 바닥에서는 0.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第7章 要多少秒才能成为同一节拍——指数衰减 · 萤火虫数学实验室", "number": "07", "series": "萤火虫数学实验室 · creature_math_05_firefly", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/radian", "lab:concept/log-scale", "lab:concept/gradient", "lab:concept/prompt", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 한 박자가 되기까지 몇 초 — 지수 감쇠 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "title_ko": "7장 한 박자가 되기까지 몇 초 — 지수 감쇠 · 반딧불이 수학 연구실", "series_ko": "반딧불이 수학 연구실 · creature_math_05_firefly", "suggestedCitation_ko": "안상선 (2026). 7장 한 박자가 되기까지 몇 초 — 지수 감쇠 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "language": ["zh"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文：安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司 CEO · 插图：GPT 图像 · 引擎 <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

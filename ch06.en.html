@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6 All at once, it locks — the Kuramoto threshold · Firefly Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="When each firefly pulls toward the group's average arrow, the group begins to gather from the moment the pull K exceeds the threshold 2γ.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chapter 6: suddenly locked at some moment — the Kuramoto threshold">
+<meta property="og:description" content="When each firefly pulls toward the group's average arrow, the group begins to gather from the moment the pull K exceeds the threshold 2γ.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["쿠라모토 모형", "평균장", "임계 결합"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 6 All at once, it locks — the Kuramoto threshold · Firefly Math Lab">
+<meta name="dc.title" content="Chapter 6 All at once, it locks — the Kuramoto threshold · Firefly Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Firefly Math Lab · creature_math_05_firefly">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Phase</a><a href="ch02.html">2 Light curve</a><a href="ch03.html">3 Coupling</a><a href="ch04.html">4 Euler's method</a><a href="ch05.html">5 Order measure</a><a href="ch06.html" class=on>6 Kuramoto threshold</a><a href="ch07.html">7 Exponential decay</a><a href="practice/">Final practice room</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Firefly Math Lab · Chapter 6</div>
+<h1>All at once, it locks — the Kuramoto threshold</h1>
+<figure class="hero"><img src="img/scene_03_haru_meadow_sync.webp" alt="Dozens of firefly bots light up all at once around Haru sitting in a night meadow, and the whole meadow glows green." width="1200" height="675"><figcaption>Dozens of firefly bots light up all at once around Haru sitting in a night meadow, and the whole meadow glows green.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time visitors — this chapter in three lines</h3>
+  <ol><li><b>What:</b> Look at the whole flock's average arrow and pull: once the coupling K passes the threshold 2γ, the flock starts to gather.</li><li><b>Why it matters:</b> If you know only the spread γ of the natural beats, you can compute in advance how hard you must pull to lock, and how well they lock (r = √(1 − 2γ ÷ K)).</li><li><b>On the shop floor:</b> Like water suddenly freezing at 0°C, 'changes abruptly once a threshold is crossed' also shows up in power-grid blackouts, heart-cell beats, clapping in unison, and the spread of trends.</li></ol>
+  <p class="note">You don't need code or formulas. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Full map"><span class="">1 Phase</span><i>→</i><span class="">2 Light curve</span><i>→</i><span class="">3 Coupling</span><i>→</i><span class="">4 Euler's method</span><i>→</i><span class="">5 Order measure</span><i>→</i><span class="on">6 Kuramoto threshold</span><i>→</i><span class="">7 Exponential decay</span></div>
+</div>
+<nav class="jump" aria-label="Quick links in this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Moa, in a meadow of 300 fireflies I set K to 0.5 and r is almost 0. What happens if I raise it just a bit, to 0.7?</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>If I raised it a little, r should rise a little too, maybe by about 0.1?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Let's see for yourself. Today we calculate the threshold where 'a small raise changes everything.'</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Problem</b> — If 300 fireflies each pull on all the others, each one must add up sin over 299 partners. And we want to know what K has to be for the flock to gather.</p>
+      <p><b>Limit of the earlier method</b> — Adding every pair one by one takes about 300 × 299 ≈ 90,000 calculations at every step, and the result is a value you only know 'by trying it.'</p>
+      <p><b>Solution</b> — Σ sin(θⱼ − θᵢ) ÷ N equals r × sin(ψ − θᵢ) using the average arrow from Chapter 5. So each firefly only needs to look at the flock average, the calculation drops to 300 steps, and the threshold K_c = 2γ and r = √(1 − 2γ ÷ K) can be found as formulas (Kuramoto, 1975).</p>
+      <div class="easy"><b>In plain words</b> Instead of each of 300 fireflies asking every other one for its beat, it's like everyone following a single conductor (the average beat). Except that conductor isn't somewhere else; it's an average everyone creates together.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant, who finds math formulas hard, asks for you</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> What is γ (gamma), and why does it suddenly change at exactly 2γ?</div></div>
+      <p class="school">From school math: averages, square roots, and 'feedback' (a result that becomes a cause again)</p>
+      <div class="formula">speedᵢ = ωᵢ + K × r × sin(ψ − θᵢ)<br>threshold K_c = 2γ<br>If K &gt; 2γ then r = √(1 − 2γ ÷ K),  if K &lt; 2γ then r ≈ 0</div>
+      <table class="parts"><tr><th>Parts</th><th>How to read it and what it means</th></tr><tr><td><b>ωᵢ</b></td><td>Each firefly's own natural angular speed</td></tr><tr><td><b>γ (gamma)</b></td><td>How widely the natural beats are spread. Half of them lie within ±γ of the middle 2π (Lorentzian shape)</td></tr><tr><td><b>K × r</b></td><td>The pull actually applied. The more the flock gathers (the larger r), the stronger it gets → feedback</td></tr><tr><td><b>K_c</b></td><td>The threshold where the flock starts to gather</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>γ = 0.3 → threshold K_c = 2 × 0.3 = <b>0.6</b></li><li>K = 1.2 → r = √(1 − 0.6 ÷ 1.2) = √0.5 = <b>0.707</b>  (simulation of 2000 fireflies: 0.704)</li><li>K = 2.4 → r = √(1 − 0.25) = <b>0.866</b>  (simulation 0.864)</li><li>K = 0.5 → below the threshold → r ≈ 0 (simulation 0.025: a small value that arises by chance)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> The more they gather, the stronger the pull K × r becomes, and that pull gathers them even more, so once you cross the threshold they snap together on their own.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculations above come out to the same values in the experiment panel below and in the Python code.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Seeing it in a picture</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="A graph with K on the horizontal and r on the vertical. Up to K = 0.6, r stays flat at 0 along the bottom; once the threshold is crossed the curve rises steeply, reaching 0.707 at K = 1.2 and 0.866 at K = 2.4.">
+<rect width="860" height="290" fill="#fff"/>
+<line x1="90" y1="240" x2="820" y2="240" stroke="#1b2430"/><line x1="90" y1="30" x2="90" y2="240" stroke="#1b2430"/>
+<text x="800" y="264" font-size="14" fill="#5b6878">K</text><text x="40" y="40" font-size="14" fill="#5b6878">r</text>
+<text x="66" y="54" font-size="13" fill="#5b6878">1</text><text x="66" y="244" font-size="13" fill="#5b6878">0</text>
+<line x1="90" y1="50" x2="820" y2="50" stroke="#e3e8ee" stroke-dasharray="4 5"/>
+<path d="M90 240 L92.3 240.0 94.6 240.0 96.8 240.0 99.1 240.0 101.4 240.0 103.7 240.0 106.0 240.0 108.2 240.0 110.5 240.0 112.8 240.0 115.1 240.0 117.4 240.0 119.6 240.0 121.9 240.0 124.2 240.0 126.5 240.0 128.8 240.0 131.0 240.0 133.3 240.0 135.6 240.0 137.9 240.0 140.2 240.0 142.4 240.0 144.7 240.0 147.0 240.0 149.3 240.0 151.6 240.0 153.8 240.0 156.1 240.0 158.4 240.0 160.7 240.0 163.0 240.0 165.2 240.0 167.5 240.0 169.8 240.0 172.1 240.0 174.4 240.0 176.6 240.0 178.9 240.0 181.2 240.0 183.5 240.0 185.8 240.0 188.0 240.0 190.3 240.0 192.6 240.0 194.9 240.0 197.2 240.0 199.4 240.0 201.7 240.0 204.0 240.0 206.3 240.0 208.6 240.0 210.8 240.0 213.1 240.0 215.4 240.0 217.7 240.0 220.0 240.0 222.2 240.0 224.5 240.0 226.8 240.0 229.1 215.7 231.4 205.9 233.6 198.5 235.9 192.5 238.2 187.3 240.5 182.7 242.8 178.6 245.0 174.8 247.3 171.4 249.6 168.2 251.9 165.2 254.2 162.4 256.4 159.8 258.7 157.4 261.0 155.0 263.3 152.8 265.6 150.7 267.8 148.7 270.1 146.8 272.4 145.0 274.7 143.3 277.0 141.6 279.2 140.0 281.5 138.4 283.8 137.0 286.1 135.5 288.4 134.2 290.6 132.8 292.9 131.5 295.2 130.3 297.5 129.1 299.8 127.9 302.0 126.8 304.3 125.7 306.6 124.7 308.9 123.6 311.2 122.7 313.4 121.7 315.7 120.7 318.0 119.8 320.3 118.9 322.6 118.1 324.8 117.2 327.1 116.4 329.4 115.6 331.7 114.8 334.0 114.1 336.2 113.3 338.5 112.6 340.8 111.9 343.1 111.2 345.4 110.5 347.6 109.9 349.9 109.2 352.2 108.6 354.5 108.0 356.8 107.4 359.0 106.8 361.3 106.2 363.6 105.6 365.9 105.1 368.2 104.6 370.4 104.0 372.7 103.5 375.0 103.0 377.3 102.5 379.6 102.0 381.8 101.5 384.1 101.0 386.4 100.6 388.7 100.1 391.0 99.7 393.2 99.2 395.5 98.8 397.8 98.4 400.1 98.0 402.4 97.6 404.6 97.2 406.9 96.8 409.2 96.4 411.5 96.0 413.8 95.6 416.0 95.2 418.3 94.9 420.6 94.5 422.9 94.2 425.2 93.8 427.4 93.5 429.7 93.2 432.0 92.8 434.3 92.5 436.6 92.2 438.8 91.9 441.1 91.6 443.4 91.3 445.7 91.0 448.0 90.7 450.2 90.4 452.5 90.1 454.8 89.8 457.1 89.5 459.4 89.2 461.6 89.0 463.9 88.7 466.2 88.4 468.5 88.2 470.8 87.9 473.0 87.7 475.3 87.4 477.6 87.2 479.9 86.9 482.2 86.7 484.4 86.4 486.7 86.2 489.0 86.0 491.3 85.7 493.6 85.5 495.8 85.3 498.1 85.1 500.4 84.9 502.7 84.7 505.0 84.4 507.2 84.2 509.5 84.0 511.8 83.8 514.1 83.6 516.4 83.4 518.6 83.2 520.9 83.0 523.2 82.8 525.5 82.6 527.8 82.5 530.0 82.3 532.3 82.1 534.6 81.9 536.9 81.7 539.2 81.6 541.4 81.4 543.7 81.2 546.0 81.0 548.3 80.9 550.6 80.7 552.8 80.5 555.1 80.4 557.4 80.2 559.7 80.0 562.0 79.9 564.2 79.7 566.5 79.6 568.8 79.4 571.1 79.3 573.4 79.1 575.6 79.0 577.9 78.8 580.2 78.7 582.5 78.5 584.8 78.4 587.0 78.2 589.3 78.1 591.6 78.0 593.9 77.8 596.2 77.7 598.4 77.6 600.7 77.4 603.0 77.3 605.3 77.2 607.6 77.0 609.8 76.9 612.1 76.8 614.4 76.7 616.7 76.5 619.0 76.4 621.2 76.3 623.5 76.2 625.8 76.0 628.1 75.9 630.4 75.8 632.6 75.7 634.9 75.6 637.2 75.5 639.5 75.3 641.8 75.2 644.0 75.1 646.3 75.0 648.6 74.9 650.9 74.8 653.2 74.7 655.4 74.6 657.7 74.5 660.0 74.4 662.3 74.3 664.6 74.2 666.8 74.1 669.1 74.0 671.4 73.8 673.7 73.8 676.0 73.7 678.2 73.6 680.5 73.5 682.8 73.4 685.1 73.3 687.4 73.2 689.6 73.1 691.9 73.0 694.2 72.9 696.5 72.8 698.8 72.7 701.0 72.6 703.3 72.5 705.6 72.4 707.9 72.3 710.2 72.3 712.4 72.2 714.7 72.1 717.0 72.0 719.3 71.9 721.6 71.8 723.8 71.7 726.1 71.7 728.4 71.6 730.7 71.5 733.0 71.4 735.2 71.3 737.5 71.3 739.8 71.2 742.1 71.1 744.4 71.0 746.6 70.9 748.9 70.9 751.2 70.8 753.5 70.7 755.8 70.6 758.0 70.6 760.3 70.5 762.6 70.4 764.9 70.3 767.2 70.3 769.4 70.2 771.7 70.1 774.0 70.1 776.3 70.0 778.6 69.9 780.8 69.8 783.1 69.8 785.4 69.7 787.7 69.6 790.0 69.6 792.2 69.5 794.5 69.4 796.8 69.4 799.1 69.3 801.4 69.2 803.6 69.2 805.9 69.1 808.2 69.1 810.5 69.0 812.8 68.9 815.0 68.9 817.3 68.8 819.6 68.7" fill="none" stroke="#e0952f" stroke-width="4"/>
+<line x1="226.8" y1="30" x2="226.8" y2="240" stroke="#e2577f" stroke-dasharray="5 5"/><text x="234" y="232" font-size="14" fill="#e2577f">Threshold 2γ = 0.6</text>
+<circle cx="363.6" cy="105.7" r="7" fill="#2f7fb8"/><text x="376" y="110" font-size="14" fill="#2f7fb8">K = 1.2 → 0.707</text>
+<circle cx="637.2" cy="75.5" r="7" fill="#2f7fb8"/><text x="600" y="100" font-size="14" fill="#2f7fb8">K = 2.4 → 0.866</text>
+<text x="100" y="275" font-size="14" fill="#5b6878">With γ = 0.3. Below the threshold, the fireflies stay scattered no matter how long you wait</text>
+</svg><figcaption>Below the threshold 2γ, r stays pinned at 0; the moment it is passed, r rises steeply.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Move it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Slowly raise K from 0.3 up to 2. Where does r start to rise?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>It rises in proportion to K! Double K and r doubles!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit fly researcher</span>Really? Compare K = 0.5 and 0.7. And 1.2 and 2.4 too.</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>At 0.5 it's near 0, but from 0.7 it jumps up. Yet going from 1.2 to 2.4, doubling K only takes 0.71 to 0.87.</div></div></div>
+  <div id="anim" data-hint="K 슬라이더를 문턱(빨간 선) 양쪽으로 움직여 보세요. 오른쪽 그래프의 흰 점이 지금 무리입니다." data-alt="어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=300&K=0.5">Change these values in the 3D playground →</a>
+  <details class="fold"><summary>Watch again in a 15-second short <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 6 15-second short: three shots — a question, the experiment screen, and numeric captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>Near the end of a round of applause, clapping that began scattered suddenly becomes one beat across the whole hall once a few people start to sync up, 'clap, clap.' This is feedback: the more people have joined, the easier it is for the rest to follow.</p></div><div><h3>In the field</h3><p>Thousands of cells in the heart's pacemaker (the sinoatrial node) each have a slightly different beat, but they couple to one another and beat as one. In the power grid, when the links between generators weaken past a threshold, the rhythm suddenly collapses and blackouts spread.</p></div></div>
+  <div class="limit"><h3>Limits of this method — kept simple here</h3><p>r = √(1 − 2γ ÷ K) is the formula for when there are 'very many' fireflies, everyone sees everyone, and the natural beats are spread in a Lorentzian shape. Real fireflies see only their near neighbors, and their beat spread differs. With few fireflies, r wobbles near the threshold (at K = 0.7, just above it, the theory gives 0.378 and the simulation 0.285).</p><p class="kicker" style="margin:6px 0 0">Original paper: Kuramoto, Y. (1975) Self-entrainment of a population of coupled non-linear oscillators, Lecture Notes in Physics 39 · Commentary: Strogatz, S. H. (2000) From Kuramoto to Crawford, Physica D 143</p></div>
+  <div class="refs"><h3>Good to read together — other explainers from the lab</h3><ul><li><a href="https://adminmrobo.github.io/fof-money-meridian-/03_fof_between_stations.html">Between financial institutions — the links between stations</a> <span>A phase transition where the system abruptly changes once the connection crosses a point</span></li><li><a href="https://adminmrobo.github.io/creature_math_03_amoeba/ch05.html">Amoeba Math Lab Chapter 5, the division threshold</a> <span>A different threshold from the biology math series</span></li></ul><p class="kicker" style="margin:4px 0 0">Full list: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Checking the same values in Python</h2>
+  <p>The code below copies this chapter's calculations as they are. The output and graph from actually running it are included.</p>
+  <details class="fold"><summary>Look at the Python code in the handout (you don't need to understand it) <span class="sub">python/ch06_threshold.py</span></summary><div class="in">
+    <table class="parts"><tr><th>One line of code</th><th>Meaning</th></tr><tr><td><code>z = np.mean(np.exp(1j * th))</code></td><td>The average arrow as a single complex number: length r, direction ψ</td></tr><tr><td><code>K * np.abs(z) * np.sin(np.angle(z) - th)</code></td><td>Each firefly looks only at the flock average and pulls: K r sin(ψ − θᵢ)</td></tr><tr><td><code>np.sqrt(np.maximum(0, 1 - 2 * gamma / K))</code></td><td>Theory r = √(1 − 2γ ÷ K), and 0 below the threshold</td></tr></table>
+    <pre class="code"><code># Chapter 6 threshold — N fireflies, dθi/dt = ωi + K r sin(ψ − θi). If the natural rhythms ωi are spread by γ in a Lorentzian shape:
+#   K &lt; 2γ: r ≈ 0 (everyone on their own),  K &gt; 2γ: r = √(1 − 2γ ÷ K)
+# Run: python ch06_threshold.py  →  ch06_threshold.png   (takes a few seconds)
+import numpy as np
+import matplotlib.pyplot as plt
+
+N, gamma, dt = 2000, 0.3, 0.05
+i = np.arange(N)
+dw = np.clip(np.tan(np.pi * ((i + 0.5) / N - 0.5)), -12, 12)     # evenly spaced like the engine, far tails cut at ±12
+omega = 2 * np.pi + gamma * dw
+def simulate(K, T=60, seed=1):
+    th = np.random.default_rng(seed).uniform(0, 2 * np.pi, N); rs = []
+    for _ in range(int(T / dt)):
+        z = np.mean(np.exp(1j * th)); th = th + dt * (omega + K * np.abs(z) * np.sin(np.angle(z) - th)); rs.append(abs(z))
+    return np.array(rs)
+theory = lambda K: np.sqrt(np.maximum(0, 1 - 2 * gamma / K))
+print(f&quot;γ = {gamma} → threshold K_c = 2γ = {2 * gamma:.1f}&quot;)
+for K in (1.2, 2.4):
+    print(f&quot;K = {K}: theory r = √(1 − {2 * gamma:.1f}/{K}) = {theory(K):.3f}&quot;)
+Ks = [0.3, 0.5, 0.7, 0.9, 1.2, 1.8, 2.4, 3.0]
+sim = []
+for K in Ks:
+    rs = simulate(K); sim.append(rs[-400:].mean())
+    print(f&quot;K = {K}: simulated r = {sim[-1]:.3f}, theory {theory(K):.3f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+kk = np.linspace(0.05, 3.2, 300); a1.plot(kk, theory(kk), color=&quot;#e0952f&quot;, label=&quot;theory √(1 − 2γ/K)&quot;)
+a1.plot(Ks, sim, &quot;o&quot;, color=&quot;#2f7fb8&quot;, label=f&quot;simulation, N = {N}&quot;); a1.axvline(2 * gamma, color=&quot;#e2577f&quot;, ls=&quot;:&quot;)
+a1.set_xlabel(&quot;coupling K&quot;); a1.set_ylabel(&quot;order r&quot;); a1.legend(fontsize=8); a1.set_title(f&quot;Threshold K_c = 2γ = {2 * gamma:.1f}&quot;)
+tt = np.arange(1, int(60 / dt) + 1) * dt
+for K, col in ((0.4, &quot;#e2577f&quot;), (1.2, &quot;#2f7fb8&quot;), (2.4, &quot;#2e9d6a&quot;)):
+    a2.plot(tt, simulate(K), color=col, label=f&quot;K = {K}&quot;)
+a2.set_xlabel(&quot;time (s)&quot;); a2.set_ylabel(&quot;r&quot;); a2.legend(fontsize=8); a2.set_title(&quot;r over time from random start&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_threshold.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">γ = 0.3 → threshold K_c = 2γ = 0.6
+K = 1.2: theory r = √(1 − 0.6/1.2) = 0.707
+K = 2.4: theory r = √(1 − 0.6/2.4) = 0.866
+K = 0.3: simulated r = 0.017, theory 0.000
+K = 0.5: simulated r = 0.025, theory 0.000
+K = 0.7: simulated r = 0.285, theory 0.378
+K = 0.9: simulated r = 0.573, theory 0.577
+K = 1.2: simulated r = 0.704, theory 0.707
+K = 1.8: simulated r = 0.814, theory 0.816
+K = 2.4: simulated r = 0.864, theory 0.866
+K = 3.0: simulated r = 0.893, theory 0.894</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch06_threshold.ipynb">Run it right away in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch06_threshold.webp" alt="All at once, it locks — Kuramoto threshold, Python output graph" loading="lazy"><figcaption class="kicker">Output of python/ch06_threshold.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ If you want AI to write this code</h2>
+  <div class="prompt"><h3>Prompt to make the code</h3><button class="btn copy">Copy prompt</button><pre>Write numpy and matplotlib code that checks the threshold of the 'Kuramoto model'.
+- N = 2000 fireflies, natural angular speed ωᵢ = 2π + γ × tan(π × ((i + 0.5) ÷ N − 0.5)), γ = 0.3. Clip the tan values to −12 ~ 12.
+- speed_i = ωᵢ + K × r × sin(ψ − θᵢ). Compute r and ψ at each step from the average arrow of the phases (complex average). dt = 0.05, 60 seconds, initial phases uniform random with seed 1.
+- Print the threshold 2γ, and the theory r = √(1 − 2γ ÷ K) for K = 1.2 and 2.4 to three decimal places.
+- For each K = 0.3, 0.5, 0.7, 0.9, 1.2, 1.8, 2.4, 3.0, print the average r over the last 20 seconds (simulation) and the theory value.
+- Figure: on the left, the theory curve versus K with simulation points; on the right, r(t) for K = 0.4, 1.2, 2.4. Graph text in English.</pre></div>
+  <div class="aicheck"><h3>AI check corner — check these first in AI-generated code</h3><ol><li>Does it sum the sin of every pair with a double loop instead of using the average arrow? The answer is the same, but with 2000 fireflies it is 4 million calculations per step, which takes minutes.</li><li>Does it forget r in K × r × sin and use K × sin(ψ − θ) instead? The feedback disappears, so the threshold comes out lower than 2γ = 0.6, and at K = 1.2 r comes out larger than 0.707.</li><li>Does it start with all phases at 0? Then the flock is already locked at the start, and even below the threshold (K = 0.3) r stays near 1 for a while. You must scatter them randomly to begin.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows the kinds of mistakes that often appear when writing this kind of code. To check for real, save the AI-generated code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 문턱 K_c = 2γ = 1.0입니다. 박자가 많이 퍼질수록 더 세게 당겨야 합니다." data-wrong="문턱은 K_c = 2γ예요. γ에 2를 곱해 보세요."><b>Question 1. With spread of natural beats γ = 0.5, what K is needed for the flock to start gathering?</b><div class="opts"><button class="opt" data-ok="0">0.25</button><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">1.0</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. √(1 − 0.6 ÷ 1.2) = √0.5 = 0.707입니다." data-wrong="r = √(1 − 2γ ÷ K)에 넣어 보세요."><b>Question 2. With γ = 0.3 and K = 1.2, what is r in theory?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0.707</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 문턱 아래에서는 아무리 기다려도 무리가 모이지 않습니다. 시간 문제가 아니라 세기 문제예요." data-wrong="6장 그래프에서 문턱 왼쪽의 r 값을 보세요."><b>Question 3. If you set K below the threshold (say 0.5) and wait a long time, what happens?</b><div class="opts"><button class="opt" data-ok="0">It slowly gathers and eventually reaches r = 1</button><button class="opt" data-ok="1">r stays near 0</button><button class="opt" data-ok="0">r becomes negative</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">Printable worksheet (3 questions · experiment log · AI check table · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Now we know how hard the pull has to be for them to gather. One question remains: how many seconds does it take for a gathering crowd to become an almost perfect single beat? We'll calculate that in the next chapter.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← Previous chapter</small>Chapter 5: Order parameter</a><a class="next" href="ch07.html"><small>Next chapter →</small>Chapter 7: Exponential decay</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Kuramoto model</dt><dd>A model in which oscillators, each with its own natural rhythm, are pulled toward the group's average rhythm by a sine term.</dd><dt>Mean field</dt><dd>An approximation in which each firefly, instead of looking at every other one, responds to a single average of the whole group.</dd><dt>Critical coupling</dt><dd>The threshold strength of attraction at which the group begins to gather, K_c = 2γ.</dd></dl>
+  <p class="kicker">Concepts and relations from every chapter are available in the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/feedback", "type": "Concept", "label": {"ko": "되먹임", "en": "Feedback"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "ch06", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/angular-velocity", "type": "Concept", "label": {"ko": "각속도", "en": "Angular velocity"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "물체가 진짜로 도는 빠르기와 축."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch06", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/optimal-control", "type": "Topic", "label": {"ko": "최적제어(폰트랴긴)", "en": "Optimal control (Pontryagin)"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/feedback", "p": "lab:broader", "o": "lab:topic/optimal-control", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/angular-velocity", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#python", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"반딧불이 수학 연구실 · creature_math_05_firefly","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/feedback"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/feedback","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"되먹임","@language":"ko"},{"@value":"Feedback","@language":"en"}],"skos:definition":[{"@value":"새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/optimal-control"}],"skos:broader":[{"@id":"lab:topic/optimal-control"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/angular-velocity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"각속도","@language":"ko"},{"@value":"Angular velocity","@language":"en"}],"skos:definition":[{"@value":"물체가 진짜로 도는 빠르기와 축.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/optimal-control","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최적제어(폰트랴긴)","@language":"ko"},{"@value":"Optimal control (Pontryagin)","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 6 All at once, it locks — the Kuramoto threshold · Firefly Math Lab", "number": "06", "series": "Firefly Math Lab · creature_math_05_firefly", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/prompt", "lab:concept/vector-2d", "lab:concept/feedback", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "title_ko": "6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실", "series_ko": "반딧불이 수학 연구실 · creature_math_05_firefly", "suggestedCitation_ko": "안상선 (2026). 6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "language": ["en"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5章 群れがどれだけ揃ったか — 秩序指標 r · ホタルの数学研究室</title>
+<meta name="author" content="Ahn Sangsun（株式会社M-Robo 代表）">
+<meta name="description" content="ホタル一匹ごとの位相を円周上の矢印に変えて平均します。平均の矢印の長さ r が 0 ならばらばら、1 なら一つの拍です。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5章 群れがどれだけ合ったか — 秩序指標 r">
+<meta property="og:description" content="ホタル一匹ごとの位相を円周上の矢印に変えて平均します。平均の矢印の長さ r が 0 ならばらばら、1 なら一つの拍です。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "무리가 얼마나 맞았나 — 질서 지표 r", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["질서 지표", "원형 평균", "평균 박자"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="5章 群れがどれだけ揃ったか — 秩序指標 r · ホタルの数学研究室">
+<meta name="dc.title" content="5章 群れがどれだけ揃ったか — 秩序指標 r · ホタルの数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ホタルの数学研究室 · creature_math_05_firefly">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">はじめ</a><a href="ch01.html">1 位相</a><a href="ch02.html">2 光の曲線</a><a href="ch03.html">3 結合</a><a href="ch04.html">4 オイラー法</a><a href="ch05.html" class=on>5 秩序指標</a><a href="ch06.html">6 倉本の閾値</a><a href="ch07.html">7 指数減衰</a><a href="practice/">最後の章 練習場</a><a href="playground.html">遊び場</a></nav>
+<div class="kicker">ホタルの数学研究室 · 5章</div>
+<h1>群れがどれだけ揃ったか — 秩序指標 r</h1>
+<figure class="hero"><img src="img/scene_04_order_arrows.webp" alt="白い黒板に、ホタルボット8匹と矢印が一つずつ描かれている。七つは右を向き、一つだけ左を向いているが、これらを集めると一本の長い矢印になる。アバボットがその矢印を指さし、ショウジョウバエは消えたボットを一つつかんでもがき、モアは笑いながら拍手している。" width="1200" height="675"><figcaption>白い黒板に、ホタルボット8匹と矢印が一つずつ描かれている。七つは右を向き、一つだけ左を向いているが、これらを集めると一本の長い矢印になる。アバボットがその矢印を指さし、ショウジョウバエは消えたボットを一つつかんでもがき、モアは笑いながら拍手している。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b>ホタル一匹ごとの位相を円の上の矢印に変えて平均します。平均の矢印の長さrが0ならばらばら、1なら一つのリズムです。</li><li><b>なぜ大事か:</b>角度をそのまま平均すると、350度と10度の平均が180度という間違いになります。矢印で平均すれば、正しく0度になります。</li><li><b>現場では:</b>脳波の同期の測定、電力網の安定度、観客の拍手のリズム、風向きの平均、一日のうち活動する時間の平均に、同じ方法が使われます。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体の地図"><span class="">1 位相</span><i>→</i><span class="">2 光の曲線</span><i>→</i><span class="">3 結合</span><i>→</i><span class="">4 オイラー法</span><i>→</i><span class="on">5 秩序指標</span><i>→</i><span class="">6 倉本の閾値</span><i>→</i><span class="">7 指数減衰</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のショートカット"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 確認</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>シアさん、夜11時50分に寝た人と0時10分に寝た人、平均するとだいたい何時に寝たことになるでしょう？</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>0時ですよね。でも23.83と0.17をそのまま平均すると12時、真昼になってしまいます！</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>時計のように回る値は、そのまま平均してはいけません。今日は矢印で平均する方法を見ます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 60匹がどれだけ揃ったかを数字一つで知りたい。そうすればKを変えたとき「よく揃った」を測れます。</p>
+      <p><b>前の方法の限界</b> — 位相の角度をそのまま平均すると、0の近く（350度と10度）が180度になってしまいます。また平均の角度だけでは「集まったのか散ったのか」が分かりません。</p>
+      <p><b>解法</b> — それぞれのθを長さ1の矢印 (cos θ, sin θ) に変え、矢印をすべてつなげてNで割ります。その矢印の長さがr、向きが群れの平均のリズムψ。</p>
+      <div class="easy"><b>簡単に言えば</b>綱引きで全員が同じ方向に引けば力がすべて足され（r = 1）、四方八方に引けば打ち消し合って綱は動きません（r = 0）。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b>cosとsinを両方使うんですね。片方だけではだめですか？</div></div>
+      <p class="school">学校の数学で見ると：ベクトル（矢印）の足し算、平均、三平方の定理</p>
+      <div class="formula">X = (cos θ₁ + … + cos θ_N) ÷ N,  Y = (sin θ₁ + … + sin θ_N) ÷ N<br>秩序指標 r = √(X² + Y²),  平均のリズム ψ = atan2(Y, X)</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>(cos θ, sin θ)</b></td><td>円の上の点 = 長さ1の矢印。角度を「向き」に変える</td></tr><tr><td><b>X, Y</b></td><td>矢印の横と縦をそれぞれ平均</td></tr><tr><td><b>r</b></td><td>平均の矢印の長さ。0〜1</td></tr><tr><td><b>ψ（プサイ）</b></td><td>平均の矢印の向き = 群れのリズム</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>全部0 → 矢印がみな同じ向き → r = <b>1</b></li><li>0、90、180、270度 → 打ち消し合う → r = <b>0</b></li><li>0、+0.5、−0.5ラジアン → X = (1 + 2 × 0.8776) ÷ 3 = 0.9184、Y = 0 → r = <b>0.9184</b></li><li>350度と10度 → 矢印の平均の向きは <b>0度</b>（そのまま平均すると180度になり、間違い）</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b>cosだけだと上向きと下向きの矢印が区別できないから、横と縦の両方を使うと向きが正しく出るんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まってもかまいません。上の計算は、下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 絵で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="三つの円：左は点が散らばって平均の矢印が短い（r = 0.1）、真ん中は半分ほど集まって中くらいの長さ、右は一か所に集まって矢印が円の縁に届く（r = 0.95）">
+<rect width="860" height="290" fill="#fff"/>
+<circle cx="150" cy="140" r="90" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="2"/><circle cx="176.6" cy="54.0" r="7" fill="#8fbf2f"/><circle cx="238.7" cy="124.7" r="7" fill="#8fbf2f"/><circle cx="222.8" cy="193.0" r="7" fill="#8fbf2f"/><circle cx="153.7" cy="229.9" r="7" fill="#8fbf2f"/><circle cx="88.1" cy="205.3" r="7" fill="#8fbf2f"/><circle cx="60.6" cy="150.1" r="7" fill="#8fbf2f"/><circle cx="75.1" cy="90.1" r="7" fill="#8fbf2f"/><circle cx="124.9" cy="53.6" r="7" fill="#8fbf2f"/><line x1="150" y1="140" x2="150" y2="131.0" stroke="#e0952f" stroke-width="5"/><text x="150" y="262" font-size="15" fill="#1b2430" text-anchor="middle">ばらばら: r = 0.1</text><circle cx="430" cy="140" r="90" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="2"/><circle cx="341.3" cy="124.7" r="7" fill="#8fbf2f"/><circle cx="359.5" cy="84.1" r="7" fill="#8fbf2f"/><circle cx="386.9" cy="61.0" r="7" fill="#8fbf2f"/><circle cx="412.1" cy="51.8" r="7" fill="#8fbf2f"/><circle cx="439.0" cy="50.4" r="7" fill="#8fbf2f"/><circle cx="465.0" cy="57.1" r="7" fill="#8fbf2f"/><circle cx="494.6" cy="77.3" r="7" fill="#8fbf2f"/><circle cx="516.7" cy="115.9" r="7" fill="#8fbf2f"/><line x1="430" y1="140" x2="430" y2="77.0" stroke="#e0952f" stroke-width="5"/><text x="430" y="262" font-size="15" fill="#1b2430" text-anchor="middle">半分集まる: r = 0.7</text><circle cx="710" cy="140" r="90" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="2"/><circle cx="679.1" cy="55.5" r="7" fill="#8fbf2f"/><circle cx="692.1" cy="51.8" r="7" fill="#8fbf2f"/><circle cx="701.0" cy="50.4" r="7" fill="#8fbf2f"/><circle cx="710.0" cy="50.0" r="7" fill="#8fbf2f"/><circle cx="714.5" cy="50.1" r="7" fill="#8fbf2f"/><circle cx="723.4" cy="51.0" r="7" fill="#8fbf2f"/><circle cx="732.3" cy="52.8" r="7" fill="#8fbf2f"/><circle cx="740.9" cy="55.5" r="7" fill="#8fbf2f"/><line x1="710" y1="140" x2="710" y2="54.5" stroke="#e0952f" stroke-width="5"/><text x="710" y="262" font-size="15" fill="#1b2430" text-anchor="middle">一つのリズム: r = 0.95</text>
+<text x="300" y="286" font-size="14" fill="#5b6878">オレンジの矢印 = 緑の点（矢印）たちの平均</text>
+</svg><figcaption>円の上の点を矢印とみなして平均すると、集まるほど平均の矢印は長くなります。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>点を引き寄せたり散らしたりしてみてください。オレンジの矢印の長さはどう変わりますか？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>角度を全部足して個数で割ればいいんです！ 平均は本来そうやって求めます。</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>そう？ 「角度をそのまま平均」をオンにして、点二つをてっぺんの両脇（350度、10度）に置いてみて。</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>紫の「そのまま平均」は一番下の180度を指していますよ。点はみんなてっぺんにあるのに！ 矢印の平均はちゃんとてっぺんを指しています。</div></div></div>
+  <div id="anim" data-hint="초록 점을 끌어 보세요. &#x27;흩뜨리기&#x27;·&#x27;모으기&#x27; 버튼도 있습니다." data-alt="무리가 얼마나 맞았나 — 질서 지표 r 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=60">3D遊び場でこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5章15秒ショート：質問、実験の画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>風向きの平均、「平均して何時に起きるか」、季節ごとの平均の日付のように、一周して戻る値の平均はすべて矢印で求めなければなりません。</p></div><div><h3>現場では</h3><p>神経科学では、脳波の複数のチャンネルの位相を矢印で平均して「どれくらい一緒に脈打つか（位相同期）」を測り、電力網の運用者は発電機の位相のrで網が安定しているかを見ます。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純にみました</h3><p>rは「どれだけ集まったか」しか言わず、群れが二つに分かれて半周ずつずれて点滅すると r = 0 になり、「ばらばら」と区別できません。そういうときは角度を2倍して（2θ）改めてrを測る方法も併用します。また匹数が少ないと、ばらばらでもrが偶然 1 ÷ √N 程度に出ることがあります。</p><p class="kicker" style="margin:6px 0 0">秩序指標の元の定義：Kuramoto, Y. (1984) Chemical Oscillations, Waves, and Turbulence, Springer</p></div>
+  <div class="refs"><h3>一緒に読むとよい記事 — 研究室の他の解説</h3><ul><li><a href="https://adminmrobo.github.io/vector_analysis_lab/01_everyday.html">ベクトル解析ラボ 第1部 — 同じ1度、違う長さ</a> <span>矢印（ベクトル）の長さと向き</span></li><li><a href="https://adminmrobo.github.io/euclidean_space_lab/00_orientation.html">定規と分度器の部屋 0話 — カバンの点検</a> <span>角度を (cos, sin) に変換する</span></li></ul><p class="kicker" style="margin:4px 0 0">全リスト: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図も一緒に載せています。</p>
+  <details class="fold"><summary><span class="sub">python/ch05_order.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コード一行</th><th>意味</th></tr><tr><td><code>np.mean(np.cos(th)), np.mean(np.sin(th))</code></td><td>矢印の横と縦をそれぞれ平均</td></tr><tr><td><code>np.hypot(c, s)</code></td><td>平均矢印の長さ r = √(X² + Y²)</td></tr><tr><td><code>np.arctan2(s, c)</code></td><td>平均矢印の向き ψ — 四つの方向を区別する atan2</td></tr></table>
+    <pre class="code"><code># 5章 秩序指標 — 各自の拍子を円上の矢印 (cos θ, sin θ) に変えて平均する。平均矢印の長さ r。
+# r = 1 なら全員が同じ拍子、r = 0 ならばらばら（一様に散らばる）
+# 実行: python ch05_order.py  →  ch05_order.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def order(th):
+    c, s = np.mean(np.cos(th)), np.mean(np.sin(th))
+    return np.hypot(c, s), np.arctan2(s, c)
+cases = {"全員同じ拍子 (0, 0, 0)": [0, 0, 0],
+         "0, 90, 180, 270度": np.radians([0, 90, 180, 270]),
+         "0, +0.5, −0.5 ラジアン": [0, 0.5, -0.5],
+         "向かい合う二つ (0, π)": [0, np.pi]}
+for name, th in cases.items():
+    r, psi = order(np.array(th, float))
+    print(f"{name}: r = {r:.4f}")
+th = np.radians([350, 10])
+print(f"350度と10度: 矢印の平均方向 = {round(np.degrees(order(th)[1])) % 360}度,  角度をそのまま平均 = {np.mean([350, 10]):.0f}度 (誤り)")
+rng = np.random.default_rng(3)
+rand = rng.uniform(0, 2 * np.pi, 1000)
+print(f"ランダム1000匹: r = {order(rand)[0]:.3f}  (1 ÷ √N = {1 / np.sqrt(1000):.3f} 程度)")
+
+fig, axs = plt.subplots(1, 3, figsize=(11, 3.8), dpi=110)
+for ax, (title, th) in zip(axs, (("scattered", rng.uniform(0, 2 * np.pi, 40)), ("half gathered", rng.normal(0, 1.0, 40)), ("in step", rng.normal(0, 0.25, 40)))):
+    r, psi = order(th)
+    ax.plot(np.cos(np.linspace(0, 6.3, 200)), np.sin(np.linspace(0, 6.3, 200)), color="#c9d3dd")
+    ax.plot(np.sin(th), np.cos(th), "o", color="#8fbf2f", alpha=.8)
+    ax.annotate("", xy=(r * np.sin(psi), r * np.cos(psi)), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="#e0952f", lw=3))
+    ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"{title}: r = {r:.2f}")
+plt.tight_layout(); plt.savefig("ch05_order.png")
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">全員同じ拍子 (0, 0, 0): r = 1.0000
+0, 90, 180, 270度: r = 0.0000
+0, +0.5, −0.5 ラジアン: r = 0.9184
+向かい合う二つ (0, π): r = 0.0000
+350度と10度: 矢印の平均方向 = 0度,  角度をそのまま平均 = 180度 (誤り)
+ランダム1000匹: r = 0.016  (1 ÷ √N = 0.032 程度)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch05_order.ipynb">Colabですぐ実行する（インストール不要）→</a></p>
+  <figure class="result"><img src="img/py/ch05_order.webp" alt="群れがどれだけ揃ったか — 秩序指標 r の Python 実行結果グラフ" loading="lazy"><figcaption class="kicker">python/ch05_order.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作らせるプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>NumPy と Matplotlib で群れの「秩序指標 r」を計算するコードを書いてください。
+- 位相リスト θ を受け取り、X = cos θ の平均、Y = sin θ の平均、r = √(X² + Y²)、ψ = atan2(Y, X) を返す関数を作る。
+- [0, 0, 0]、[0, 90, 180, 270度]、[0, 0.5, −0.5 ラジアン]、[0, π] の r を小数第4位まで出力する。
+- 350度と10度の矢印の平均方向（度、0〜359）と、角度をそのまま平均した値を併せて出力する。
+- 種 3 でランダムな位相 1000 個の r と 1 ÷ √1000 を出力する。
+- 図: ばらばら・半分まとまった・揃った 40 匹を円上の点で描き、平均矢印を描く。図の文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AI判定コーナー — AIが出したコードで、まずここを確かめてください</h3><ol><li>角度をそのまま平均していないか — 350度と10度の平均が0度ではなく180度になったら、この誤りです。</li><li>atan2(Y, X)の代わりにatan(Y ÷ X)を使っていないか ― 左半分（X &lt; 0）を右と取り違え、X = 0のとき0で割るエラーになります。</li><li>平均の代わりに合計を使って r が 1 を超えていないか — 三匹がすべて 0 なら、r は 3 ではなく 1 でなければなりません。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上の一覧は、この種のコードでよく起きる誤りの類型です。実際に確かめるには、AI が作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認クイズ</h2>
+  <div class="quiz" data-right="맞아요. 네 화살표가 동서남북으로 서로 상쇄되어 평균 화살표 길이가 0입니다." data-wrong="화살표 네 개를 이어 붙이면 제자리로 돌아와요. 평균 화살표의 길이는?"><b>問1. 四匹の位相が 0, 90, 180, 270 度のとき、r は？</b><div class="opts"><button class="opt" data-ok="0">1</button><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 + 0.878 + 0.878) ÷ 3 = 0.918, 위아래 sin은 서로 상쇄됩니다." data-wrong="X = cos들의 평균, Y = sin들의 평균이에요. Y는 0이 됩니다."><b>問2. 三匹の位相が 0, +0.5, −0.5 ラジアンのとき、r は？（cos 0.5 ≈ 0.878）</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0.918</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 두 패의 화살표가 정반대라 상쇄되어 0입니다. 그래서 r만으로는 &#x27;두 패&#x27;와 &#x27;제각각&#x27;을 구별하지 못해요." data-wrong="정반대 방향 화살표 두 묶음을 평균 내면?"><b>問3. 群れが半々に分かれて半周期ずれて点滅するとき、r は？</b><div class="opts"><button class="opt" data-ok="0">1</button><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">印刷用ワークシート（問3問・実験記録表・AI結果確認表・教師用答え）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>群れがどれだけ揃ったかを r で測れるようになりました。ところが、妙なことが起きます。K を少しずつ上げると、r は少しずつ上がるのではなく、ある閾値まで 0 にとどまり、そこで急に上がるのです。次の章で、その閾値を計算します。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 前の章</small>4章 オイラー法</a><a class="next" href="ch06.html"><small>次の章 →</small>6章 倉本の閾値</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>秩序指標</dt><dd>位相を円上の矢印として平均した長さ r。0 = ばらばら、1 = 一つの拍子</dd><dt>円形平均</dt><dd>角度のように一周する値を、(cos, sin) の矢印として平均する方法</dd><dt>平均の拍子</dt><dd>平均矢印の向き ψ。群れ全体がいま拍子のどこにいるか</dd></dl>
+  <p class="kicker">すべての章の概念と関係は、<a href="index.html#export">トップページの資料セット</a>で受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch05", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch05", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian", "ja": "ラジアン"}, "page": "ch05", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 무리가 얼마나 맞았나 — 질서 지표 r · 반딧불이 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"반딧불이 수학 연구실 · creature_math_05_firefly","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/radian"},{"@id":"lab:concept/prompt"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "5章 群れがどれだけ揃ったか — 秩序指標 r · ホタルの数学研究室", "number": "05", "series": "ホタルの数学研究室 · creature_math_05_firefly", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/vector-2d", "lab:concept/norm", "lab:concept/radian", "lab:concept/prompt"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 무리가 얼마나 맞았나 — 질서 지표 r · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "title_ko": "5장 무리가 얼마나 맞았나 — 질서 지표 r · 반딧불이 수학 연구실", "series_ko": "반딧불이 수학 연구실 · creature_math_05_firefly", "suggestedCitation_ko": "안상선 (2026). 5장 무리가 얼마나 맞았나 — 질서 지표 r · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "language": ["ja"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · Ahn Sangsun（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· 株式会社M-Robo 代表 · 絵: GPT image · エンジン <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

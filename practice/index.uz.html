@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxirgi bob · amaliy mashq maydoni · chaqnoq matematikasi laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Festival yorug‘lik nazorat xonasi, yurak urishi laboratoriyasi, dron shousi boshqaruv markazi — chaqnoq sinxronizatsiya matematikasini virtual korxonada o‘zingiz boshqaradigan mashq maydoni">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Amaliy mashq maydoni · chaqnoq matematikasi laboratoriyasi">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati">
+  <a href="../index.html">Bosh sahifa</a><a href="../ch01.html">1 Faza</a><a href="../ch02.html">2 Yorug‘lik egri chizig‘i</a><a href="../ch03.html">3 Bog‘lanish</a><a href="../ch04.html">4 Eyler usuli</a><a href="../ch05.html">5 Tartib ko‘rsatkichi</a><a href="../ch06.html">6 Kuramoto chegarasi</a><a href="../ch07.html">7 Eksponensial so‘nish</a><a href="./" class="on">Oxirgi bob mashqi</a><a href="../playground.html">Maydon</a>
+</nav>
+<div class="kicker">Chaqnoq matematikasi laboratoriyasi · oxirgi bob</div>
+<h1>Amaliy mashq — chaqnoq matematikasi bilan virtual korxonani boshqarish</h1>
+<p class="lead">O‘rganilgan hisoblarni uchta virtual korxonada qo‘llaysiz. Yashil quti — o‘zgartirib bo‘lmaydigan <b>muhit sharti</b>, ko‘k quti — siz tanlaydigan <b>qaror</b>. Vazifalar faqat qiymatlarni o‘zingiz harakatlantirgandan keyin tekshiriladi.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#festival" data-tab="festival">① Festival yorug‘lik nazorat xonasi</a>
+  <a href="#heart" data-tab="heart">② Yurak urishi laboratoriyasi</a>
+  <a href="#drone" data-tab="drone">③ Dron shousi boshqaruv markazi</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Uch sahna birgalikda nimani so‘raydi</h2>
+  <p>Uchala joyda “qattiqroq tortsangiz yaxshi” degani yarim to‘g‘ri ekanini ko‘rdik. Festival yorug‘ligi chegara 2γ ni zo‘rg‘a oshganda r past chiqib, ko‘rinish yomon bo‘ldi; yetarli oshirish uchun quvvat byudjeti kerak edi. Yurak laboratoriyasida zo‘rg‘a moslashgan (Δω ≈ K) zarb 90 darajaga yaqin kechikib, xavfli bo‘ldi; dron shousida tortishishni oshirish tez moslashtirardi, lekin aloqa oralig‘i dt bilan ko‘paytma 2 dan oshgan zahoti tebranib, hech qachon moslashmadi. Chegara (6-bob), qolgan farq asin(Δω ÷ K) (3-bob), qadam sharti dt × K &lt; 2 (4-bob) va vaqt ln 100 ÷ K (7-bob) birgalikda ko‘rilib qaror qilinadi.</p>
+  <p class="relax">Bu mashqdagi raqamlar o‘quv uchun misol. Haqiqiy yorug‘lik qurilmalari, tibbiy asbob yoki dron boshqaruvi bo‘yicha tavsiya emas. Model har bobda aytilganidek sodda qilingan (Lorents shaklidagi zarb taqsimotining o‘rtacha maydoni, ikki tebranuvchining faza qulflanishi, deyarli moslashgan holatda to‘g‘ri chiziqli yaqinlashish). Haqiqiy yurak urishini sozlash ancha murakkab va shifokor qarorini talab qiladi.</p>
+</div>
+
+<footer class="foot">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari · yozuvlar faqat shu bo‘limda qoladi, saqlanmaydi.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Doktor', '../img/cast/doctor.png', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.png', 'bot'], fly: ['Pashsha', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Haru', '../img/cast/haru.png', ''], sia: ['Sia', '../img/cast/sia.png', ''], moa: ['Moa', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const TAU = Math.PI * 2, deg = x => x * 180 / Math.PI;
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} grafigi"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="15" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="15" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="15" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="15" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="15" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="15" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 축제 조명 관제실 (6장 문턱·5장 r) ──────────────────────
+const TARGET_R = 0.9;
+const rOf = (K, g) => K > 2 * g ? Math.sqrt(1 - 2 * g / K) : 0;
+const FEST = {
+  id: 'festival', title: '① Festival yorug‘lik nazorat xonasi', learn: [['../ch06.html', '6-bob Kuramoto chegarasi'], ['../ch05.html', '5-bob tartib ko‘rsatkichi']],
+  situation: `Daryo bo‘yidagi festivalga chaqnoq shaklidagi simsiz 400 ta chiroq qo‘yiladi. Har bir chiroqning zarbi ozgina farq qiladi (tarqalish γ) va ular signal almashib (kuch K) moslashadi. Tomoshabin “birdaniga yonadi” deb his qilishi uchun tartib ko‘rsatkichi r ${TARGET_R} dan kam bo‘lmasligi kerak. Signal kuchi 1 uchun 80 Vt quvvat ketadi va byudjet cheklangan. Hozirgi sozlama (K = 0,2) bilan chiroqlar hali tarqoq.`,
+  env: [{ k: 'g', label: 'Zarb tarqalishi γ (radian/soniya)', min: 0.05, max: 0.3, step: 0.01, v: 0.12, d: 2 },
+        { k: 'budget', label: 'Quvvat byudjeti (Vt)', min: 80, max: 320, step: 10, v: 160, d: 0 }],
+  dec: [{ k: 'K', label: 'Signal kuchi K', min: 0, max: 4, step: 0.02, v: 0.2, d: 2 }],
+  compute(v) {
+    const r = rOf(v.K, v.g), P = 80 * v.K, ok = r >= TARGET_R && P <= v.budget, Kneed = 2 * v.g / (1 - TARGET_R ** 2);
+    const xs = [], ys = [], ps = []; for (let K = 0; K <= 4.0001; K += 0.02) { xs.push(K); ys.push(rOf(K, v.g)); ps.push(80 * K); }
+    return {
+      res: { r, P, ok, Kneed },
+      cards: [
+        { l: `Tartib ko‘rsatkichi r (${TARGET_R} dan kam emas)`, v: f(r, 3), good: r >= TARGET_R },
+        { l: 'Chegara 2γ', v: f(2 * v.g, 2), good: v.K > 2 * v.g },
+        { l: `Quvvat (byudjet ${v.budget} Vt)`, v: f(P, 0) + ' W', good: P <= v.budget },
+        { l: `r ${TARGET_R} uchun kerak bo‘lgan K = 2γ ÷ (1 − r²)`, v: f(Kneed, 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ys }], xmin: 0, xmax: 4, ymin: 0, ymax: 1, bands: [[Kneed, Math.min(4, v.budget / 80), '#2e9d6a']],
+        vlines: [{ x: 2 * v.g, c: '#e2577f', t: 'Chegara 2γ' }], marks: [{ x: v.K, y: r, c: '#1b2430', t: 'Tanlovim r ' + f(r, 2) }], xlabel: 'Signal kuchi K', ylabel: 'r = √(1 − 2γ ÷ K) · yashil = maqsad va byudjet ikkalasi bajarildi' }),
+      g1c: `Tuzilma: chegara ${f(2 * v.g, 2)} gacha r = 0, oshganda tik ko‘tarilib, asta 1 ga yaqinlashadi. r ${TARGET_R} uchun chegaraning ${f(1 / (1 - TARGET_R ** 2), 1)} barobari kerak.`,
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ps }], xmin: 0, xmax: 4, ymin: 0, ymax: 330, vlines: [{ x: v.budget / 80, c: '#2e9d6a', t: 'Byudjet chegarasi' }], marks: [{ x: v.K, y: P, c: '#e2577f', t: f(P, 0) + ' W' }], xlabel: 'Signal kuchi K', ylabel: 'Quvvat (Vt)' }),
+      g2c: `Xarajat: quvvat = 80 Vt × K. ${v.budget} Vt byudjet bilan chiqishi mumkin bo‘lgan K ${f(v.budget / 80, 2)} gacha.`,
+      talk: [
+        ['doctor', ok ? `r = ${f(r, 3)}, quvvat ${f(P, 0)} Vt — ikkalasini ham bajardingiz.` : r < TARGET_R ? (v.K <= 2 * v.g ? `K ${f(v.K, 2)} chegara ${f(2 * v.g, 2)} dan pastda. Qancha kutsangiz ham chiroqlar tarqoq qoladi.` : `Chegara oshildi, lekin r ${f(r, 2)} tomoshabin uchun “taxminan” xolos. K ni ${f(Kneed, 2)} gacha ko‘tarish kerak.`) : `r yetarli, lekin quvvat byudjetdan ${f(P - v.budget, 0)} Vt ortiq. K ni ${f(Kneed, 2)} atrofiga tushiring.`],
+        ['moa', `Xabar: √(1 − ${f(2 * v.g, 2)} ÷ ${f(v.K, 2)}) = ${f(r, 3)}, quvvat 80 × ${f(v.K, 2)} = ${f(P, 0)} Vt.`],
+        ['fly', ok ? 'Yaxshi. Lekin bugun kechasi issiq — chiroq zarbi ko‘proq tarqaladimi (γ↑)? γ ni 1,5 barobar oshirib ko‘ring.' : 'Chegarani oshsangiz yetmaydimi? K ni 2γ dan ozgina katta qilib ko‘ring.'],
+        ['bot', 'Kuchni maksimal qilsangiz, doim r = 1 bo‘ladi!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Tomoshabin bir zarb sifatida his qilsin', s: `r ${TARGET_R} dan kam emas, quvvat byudjet ichida`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Kuzatish: chegarani zo‘rg‘a oshirsangiz', s: 'K ni chegara 2γ dan katta, lekin chegaraning 1,2 barobaridan kichik qilib, r ning 0,45 dan past bo‘lishini ko‘ring', check: (v, r) => v.K > 2 * v.g && v.K <= 2.4 * v.g && r.r < 0.45 },
+    { t: 'Shartlar o‘zgarsa: issiq kecha', s: 'Zarb tarqalishi γ ni birinchi muvaffaqiyatdagidan kamida 1,5 barobar oshiring, byudjetni o‘zgartirmay birinchi vazifani yana bajaring', check: (v, r, st) => !!st.m1 && v.g >= st.m1.g * 1.5 - 1e-9 && v.budget === st.m1.budget && r.ok },
+  ],
+};
+
+// ── 장면 ② 심장 박동 연구소 (3장 결합·1장 위상) ──────────────────────
+const HEART = {
+  id: 'heart', title: '③ Dron shousi boshqaruv markazi', learn: [['../ch03.html', '3-bob bog‘lanish'], ['../ch01.html', '1-bob faza']],
+  situation: 'Petri idishidagi yurak mushak hujayralari to‘plami o‘zi-o‘zidan har 0,86 soniyada uradi. Tadqiqot guruhi bu hujayralarni elektr stimulyatori (0,80 soniyalik zarb) bilan bir zarbga keltirmoqchi. Stimul kuchli bo‘lsa (K) yaxshi moslashadi, lekin hujayra shikastlanishi mumkin, shuning uchun chegara bor. Moslashgandan keyin ham qolgan kechikish (φ*) 20 darajadan oshsa o‘lchov buziladi. Hozirgi stimul kuchi (0,3) bilan zarb moslashmaydi.',
+  env: [{ k: 'Th', label: 'Hujayraning o‘z zarbi (soniya)', min: 0.7, max: 1.0, step: 0.005, v: 0.86, d: 3 },
+        { k: 'Tp', label: 'Tashqi signal davri (soniya)', min: 0.7, max: 1.0, step: 0.005, v: 0.80, d: 3 },
+        { k: 'Kmax', label: 'Xavfsiz chegara (signal kuchi)', min: 1, max: 5, step: 0.1, v: 3, d: 1 }],
+  dec: [{ k: 'K', label: 'Signal kuchi K', min: 0, max: 5, step: 0.02, v: 0.3, d: 2 }],
+  compute(v) {
+    const dw = TAU * Math.abs(1 / v.Tp - 1 / v.Th), lock = dw <= v.K, lag = lock ? Math.asin(dw / v.K) : NaN;
+    const ok = lock && deg(lag) <= 20 && v.K <= v.Kmax, beat = dw > 0 ? TAU / dw : Infinity, Kneed = dw / Math.sin(20 * Math.PI / 180);
+    const xs = [], ys = []; for (let p = -Math.PI; p <= Math.PI + 1e-9; p += Math.PI / 60) { xs.push(p); ys.push(dw - v.K * Math.sin(p)); }
+    const kx = [], ky = []; for (let K = 0.02; K <= 5.0001; K += 0.02) { kx.push(K); ky.push(K >= dw ? deg(Math.asin(dw / K)) : 95); }
+    return {
+      res: { dw, lock, lag, ok, Kneed },
+      cards: [
+        { l: 'Tugʻma farq Δω = 2π|1/T_signal − 1/T_hujayra|', v: f(dw, 3), good: true },
+        { l: 'Moslashdimi? (Δω ≤ K)', v: lock ? 'ha' : 'yoʻq', good: lock },
+        { l: 'Qolgan kechikish φ* (20 gradusdan kam)', v: lock ? f(deg(lag), 1) + 'gradus' : '—', good: lock && deg(lag) <= 20 },
+        { l: `Signal kuchi (chegara ${f(v.Kmax, 1)})`, v: f(v.K, 2), good: v.K <= v.Kmax },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: -Math.PI, xmax: Math.PI, ymin: -5, ymax: 5, zero: true, marks: lock ? [{ x: lag, y: 0, c: '#2e9d6a', t: 'φ* ' + f(deg(lag), 1) + 'gradus' }] : [], xlabel: 'Farq φ (radian)', ylabel: 'Farq tezligi Δω − K sin φ' }),
+      g1c: lock ? `Tuzilma: egri nol bilan uchrashgan joyda farq toʻxtaydi. Hozir φ* = asin(${f(dw, 3)} ÷ ${f(v.K, 2)}) = ${f(lag, 3)} radian.` : `Tuzilma: egri doim noldan yuqorida, shuning uchun farq oshib boradi. Moslashtirilmasa, har ${f(beat, 1)} soniyada bir marta taktlar faqat toʻqnashadi (1-bob).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }], xmin: 0, xmax: 5, ymin: 0, ymax: 95, vlines: [{ x: v.Kmax, c: '#e2577f', t: 'Xavfsiz chegara' }, { x: dw, c: '#8a6fd1', t: 'Δω' }], marks: [{ x: v.K, y: lock ? deg(lag) : 95, c: '#1b2430', t: 'Mening tanlovim' }], xlabel: 'Signal kuchi K', ylabel: 'Qolgan kechikish φ* (gradus)' }),
+      g2c: `Natija: 20 gradusdan kam moslash uchun K ≥ Δω ÷ sin 20° = ${f(Kneed, 2)}. Δω ustida kechikish 90° ga yaqin boʻladi.`,
+      talk: [
+        ['doctor', ok ? `Kechikish ${f(deg(lag), 1)} gradus, xavfsiz chegara ichida moslashtirdingiz.` : !lock ? `Δω ${f(dw, 3)} dan K ${f(v.K, 2)} kichik, shuning uchun moslashmaydi.` : v.K > v.Kmax ? `Moslashdi, lekin signal ${f(v.K, 2)} xavfsiz chegara ${f(v.Kmax, 1)} dan oshdi.` : `Moslashdi, lekin kechikish ${f(deg(lag), 1)} gradus. K ni ${f(Kneed, 2)} dan katta qilib koʻring.`],
+        ['haru', `Hisobot: 2π × |1/${f(v.Tp, 3)} − 1/${f(v.Th, 3)}| = ${f(dw, 3)}, va ${lock ? `asin(${f(dw / v.K, 3)}) = ${f(deg(lag), 1)}도 늦게 따라옵니다` : '아직 박자가 미끄러집니다'}.`],
+        ['fly', ok ? 'Hujayra bir kun oʻtib sekinlashsa (0,9 soniya)? Hujayra taktini oʻzgartirib koʻring.' : 'Shunchaki moslashtirish kifoya-ku. K ni Δω dan biroz katta qilib koʻr.'],
+        ['bot', lock ? 'Moslashdi, shuning uchun kechikish 0 gradus!' : 'Biroz kutsangiz oʻzi moslashadi!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Xavfsiz tarzda taktlarni moslash', s: 'Moslashdi, qolgan kechikish 20 gradusdan kam, signal xavfsiz chegara ichida', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Tuzoq kuzatuvi: chegaradagi moslashuv', s: 'K ni Δω dan katta, lekin Δω ning 1,1 barobaridan kichik qilib, kechikish 65 gradusdan oshishini koʻring', check: (v, r) => r.lock && v.K <= 1.1 * r.dw && deg(r.lag) > 65 },
+    { t: 'Sharoit oʻzgarganda: hujayra davri oʻzgarsa', s: 'Hujayraning tugʻma taktini birinchi muvaffaqiyatdagidan 0,02 soniyadan koʻproq oʻzgartiring, xavfsiz chegarani oʻzgarishsiz qoldiring va birinchi vazifani qayta moslang', check: (v, r, st) => !!st.m1 && Math.abs(v.Th - st.m1.Th) >= 0.02 - 1e-9 && v.Kmax === st.m1.Kmax && r.ok },
+  ],
+};
+
+// ── 장면 ③ 드론 쇼 지휘소 (4장 오일러·7장 지수 감쇠) ──────────────────────
+const DRONE = {
+  id: 'drone', title: '③ Dron shou boshqaruv markazi', learn: [['../ch04.html', '4-bob Eyler usuli'], ['../ch07.html', '7-bob Eksponensial soʻnish']],
+  situation: '500 ta dron chiroqlarini birga yondirishi uchun, uchgandan keyingi takt farqi (dastlab 1 radian) muddat ichida 0,01 radiangacha kamayishi kerak. Dron har bir aloqa oraligʻi dt da bir marta umumiy taktni oladi va uni K ga tuzatadi (4-bobdagi Eyler bir qadami). Aloqa qanchalik tez boʻlsa, batareya shuncha koʻp sarflanadi. Hozirgi sozlama (K = 0,5) bilan muddatdan ancha kechikiladi.',
+  env: [{ k: 'deadline', label: 'Muddat (soniya)', min: 1, max: 10, step: 0.5, v: 4, d: 1 },
+        { k: 'rate', label: 'Aloqa chegarasi (sekundiga necha marta)', min: 2, max: 30, step: 1, v: 10, d: 0 }],
+  dec: [{ k: 'K', label: 'Tuzatish kuchi K', min: 0.1, max: 12, step: 0.05, v: 0.5, d: 2 },
+        { k: 'dt', label: 'Aloqa oraligʻi dt (soniya)', min: 0.02, max: 1, step: 0.01, v: 0.2, d: 2 }],
+  compute(v) {
+    const q = 1 - v.K * v.dt, a = Math.abs(q), stable = a < 1, smooth = q >= 0;
+    const steps = stable ? Math.ceil(Math.log(0.01) / Math.log(a)) : Infinity, T = steps * v.dt, ideal = Math.log(100) / v.K;
+    const ok = stable && smooth && T <= v.deadline && 1 / v.dt <= v.rate + 1e-9;
+    const xs = [], ys = []; let d = 1; for (let i = 0; i <= 60; i++) { const t = i * v.dt; if (t > 10) break; xs.push(t); ys.push(Math.log10(Math.max(1e-3, Math.min(10, Math.abs(d))))); d *= q; }
+    const kx = [], ky = [], ki = []; for (let K = 0.1; K <= 12.0001; K += 0.05) { const aa = Math.abs(1 - K * v.dt); kx.push(K); ky.push(aa < 1 ? Math.min(12, Math.ceil(Math.log(0.01) / Math.log(aa)) * v.dt) : 12); ki.push(Math.min(12, Math.log(100) / K)); }
+    return {
+      res: { stable, smooth, T, ok },
+      cards: [
+        { l: `1/100 gacha ketadigan vaqt (muddat ${f(v.deadline, 1)} soniya)`, v: stable ? f(T, 2) + 'M' : 'Moslashmadi', good: stable && T <= v.deadline },
+        { l: 'Har bir qadamda qolgan ulush 1 − K × dt', v: f(q, 2), good: smooth && stable },
+        { l: `Aloqalar soni (sekundiga ${v.rate} tadan oshmasin)`, v: f(1 / v.dt, 1) + 'marta', good: 1 / v.dt <= v.rate + 1e-9 },
+        { l: 'Ideal (dt → 0) vaqt ln 100 ÷ K', v: f(ideal, 2) + 'M', good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: stable ? '#2f7fb8' : '#e2577f', y: ys }], xmin: 0, xmax: Math.max(xs[xs.length - 1], 0.5), ymin: -3, ymax: 1, vlines: [{ x: Math.min(v.deadline, Math.max(xs[xs.length - 1], 0.5)), c: '#2e9d6a', t: 'Muddat' }], xlabel: 'Vaqt (soniya)', ylabel: 'log₁₀(takt farqi): −2 = 0,01 radian' }),
+      g1c: stable ? (smooth ? `Tuzilma: har qadamda ${f(q, 2)} marta kamayadi, log shkalada toʻgʻri pogʻona boʻladi (7-bob).` : `Tuzilma: qolgan ulush manfiy (${f(q, 2)}), shuning uchun har qadamda belgi almashadi va tebranadi. Kamayadi, lekin dron chiroqlari notekis chaqnaydi.`) : `Tuzilma: |1 − K × dt| = ${f(a, 2)} ≥ 1, shuning uchun har qadamda farq oshadi (4-bobdagi tebranish).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }, { c: '#8a96a3', y: ki }], xmin: 0.1, xmax: 12, ymin: 0, ymax: 12, vlines: [{ x: 2 / v.dt, c: '#e2577f', t: 'K × dt = 2' }], marks: [{ x: v.K, y: Math.min(12, stable ? T : 12), c: '#1b2430', t: 'Mening tanlovim' }], xlabel: 'Tuzatish kuchi K', ylabel: '1/100 gacha vaqt (soniya) · kulrang = ln 100 ÷ K' }),
+      g2c: `Natija: K ni oshirsangiz tezlashadi, lekin K × dt 1 dan oshsa tebranadi, 2 dan oshsa (K > ${f(2 / v.dt, 1)}) umuman moslashmaydi.`,
+      talk: [
+        ['doctor', ok ? `${f(T, 2)} soniyada moslashdi va tebranish ham yoʻq.` : !stable ? `K × dt = ${f(v.K * v.dt, 2)}, 2 dan oshdi. Har tuzatishda teskari tomonga yanada kattaroq oshib ketadi.` : !smooth ? `Moslashadi, lekin har qadamda belgi almashib chiroq tebranadi (K × dt > 1).` : 1 / v.dt > v.rate ? `Sekundiga ${f(1 / v.dt, 1)} marta aloqa kerak, bu ${v.rate} martalik chegaradan oshadi.` : `${f(T, 2)} soniya ketadi, bu muddat ${f(v.deadline, 1)} soniyadan oshadi. K ni oshirib koʻring.`],
+        ['sia', `Hisobot: har qadamda ${f(q, 3)} marta boʻladi, 0,01 gacha esa ${stable ? steps + '걸음 × ' + f(v.dt, 2) + '초 = ' + f(T, 2) + '초' : '닿지 못합니다'}.`],
+        ['fly', ok ? 'Muddat yarmiga tushsa-chi? Muddatni ikki barobar kamaytirib koʻring.' : 'K ni oxirigacha oshirsa eng tez boʻlmaydimi? Oshirib koʻring.'],
+        ['bot', 'Aloqa oraligʻi qancha uzun boʻlsa, batareya shuncha tejaladi! dt ni 1 soniya qiling!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Muddat ichida tebranishsiz', s: '1/100 gacha muddat ichida, 1 − K × dt ≥ 0, aloqa chegarasi ichida', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Tuzoq kuzatuvi: juda kuchli tuzatish', s: 'Aloqa oraligʻini oʻzgartirmay K ni oshiring, K × dt 2 dan oshib, umuman moslashmasligini koʻring', check: (v, r) => !r.stable },
+    { t: 'Sharoit oʻzgarganda: muddat yarmiga tushsa', s: 'Muddatni birinchi muvaffaqiyatdagi yarmidan kamaytiring, aloqa chegarasini oʻzgarishsiz qoldiring va birinchi vazifani qayta moslang', check: (v, r, st) => !!st.m1 && v.deadline <= st.m1.deadline / 2 + 1e-9 && v.rate === st.m1.rate && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { festival: FEST, heart: HEART, drone: DRONE };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || FEST;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Muhit sharoitlari (yashil)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Mening qarorim (koʻk)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Vazifalar</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Oʻrganilgan joyni qayta koʻrish: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Qiymatlarni oʻzingiz surib koʻrsangiz, baholash boshlanadi.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'festival'); const S = SCENES[id] || FEST, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

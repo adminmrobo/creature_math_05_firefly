@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最後の章 · 実践の練習場 · ホタル数学研究室</title>
+<meta name="author" content="Ahn Sangsun（株式会社M-Robo 代表）">
+<meta name="description" content="文化祭の照明管制室、心臓の拍動研究所、ドローンショー指揮所 — ホタルの同期の数学を仮想の事業所で実際に運営してみる練習場">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="実践の練習場 · ホタル数学研究室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧">
+  <a href="../index.html">はじめ</a><a href="../ch01.html">1 位相</a><a href="../ch02.html">2 光の曲線</a><a href="../ch03.html">3 結合</a><a href="../ch04.html">4 オイラー法</a><a href="../ch05.html">5 秩序指標</a><a href="../ch06.html">6 倉本閾値</a><a href="../ch07.html">7 指数減衰</a><a href="./" class="on">最後の章の練習場</a><a href="../playground.html">遊び場</a>
+</nav>
+<div class="kicker">ホタル数学研究室 · 最後の章</div>
+<h1>実践の練習場 — ホタルの数学で事業所を運営してみる</h1>
+<p class="lead">学んだ計算を仮想の事業所3か所で実際に使ってみます。緑の箱は変えられない<b>環境条件</b>、青の箱は自分が決める<b>決定</b>です。ミッションは自分で値を動かした後にだけ判定します。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#festival" data-tab="festival">① 文化祭の照明管制室</a>
+  <a href="#heart" data-tab="heart">② 心臓の拍動研究所</a>
+  <a href="#drone" data-tab="drone">③ ドローンショー指揮所</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>三つの場面が一緒に問うこと</h2>
+  <p>三か所とも「強く引くほど良い」は半分しか正しくないと確かめました。文化祭の照明は閾値 2γ をぎりぎり超えただけでは r が低く見栄えが悪く、十分に超えるには電力予算が必要でした。心臓の拍動研究所では、ぎりぎり揃えた（Δω ≈ K）拍動が90度近く遅れて危険でした。ドローンショーでは引き寄せを強めると早く揃いますが、通信の間隔 dt との積が2を超えた瞬間に揺れて、いつまでも揃いませんでした。閾値（6章）、残るずれ asin(Δω ÷ K)（3章）、歩幅の条件 dt × K &lt; 2（4章）、かかる時間 ln 100 ÷ K（7章）を一緒に見て初めて決められます。</p>
+  <p class="relax">この練習場の数字は教育用の例です。実際の照明設備、医療機器、ドローン運用の推奨ではありません。模型は各章で述べたとおり単純化しています（ローレンツ型の拍子分布の平均場、二つの振動子の位相固定、ほぼ揃ったときの直線近似）。実際の心臓の拍動の調律ははるかに複雑で、医療従事者の判断が必要です。</p>
+</div>
+
+<footer class="foot">文・安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· (株)M-Robo 代表 · 記録はこのタブにのみ残り、保存はしません。</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['博士', '../img/cast/doctor.png', 'doctor'], bot: ['アバボット', '../img/cast/jupanbot.png', 'bot'], fly: ['ショウジョウバエ', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['ハル', '../img/cast/haru.png', ''], sia: ['シア', '../img/cast/sia.png', ''], moa: ['モア', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const TAU = Math.PI * 2, deg = x => x * 180 / Math.PI;
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} グラフ"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="15" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="15" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="15" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="15" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="15" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="15" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 축제 조명 관제실 (6장 문턱·5장 r) ──────────────────────
+const TARGET_R = 0.9;
+const rOf = (K, g) => K > 2 * g ? Math.sqrt(1 - 2 * g / K) : 0;
+const FEST = {
+  id: 'festival', title: '① 文化祭の照明管制室', learn: [['../ch06.html', '6章 倉本の閾値'], ['../ch05.html', '5章 秩序指標']],
+  situation: `川辺の祭りに、ホタル型の無線ライトを400個浮かべます。ライトごとに拍子をわずかに変えてあり（ばらつき γ）、互いに信号を交わして（強さ K）揃えます。観客が「一斉に点いた」と感じるには、秩序指標 r が ${TARGET_R} 以上である必要があります。信号の強さ1につき電力80 W がかかり、予算は決まっています。今の設定（K = 0.2）ではライトはバラバラです。`,
+  env: [{ k: 'g', label: '拍子のばらつき γ（ラジアン/秒）', min: 0.05, max: 0.3, step: 0.01, v: 0.12, d: 2 },
+        { k: 'budget', label: '電力予算（W）', min: 80, max: 320, step: 10, v: 160, d: 0 }],
+  dec: [{ k: 'K', label: '信号の強さ K', min: 0, max: 4, step: 0.02, v: 0.2, d: 2 }],
+  compute(v) {
+    const r = rOf(v.K, v.g), P = 80 * v.K, ok = r >= TARGET_R && P <= v.budget, Kneed = 2 * v.g / (1 - TARGET_R ** 2);
+    const xs = [], ys = [], ps = []; for (let K = 0; K <= 4.0001; K += 0.02) { xs.push(K); ys.push(rOf(K, v.g)); ps.push(80 * K); }
+    return {
+      res: { r, P, ok, Kneed },
+      cards: [
+        { l: `秩序指標 r（${TARGET_R} 以上）`, v: f(r, 3), good: r >= TARGET_R },
+        { l: '閾値 2γ', v: f(2 * v.g, 2), good: v.K > 2 * v.g },
+        { l: `電力（予算 ${v.budget} W）`, v: f(P, 0) + ' W', good: P <= v.budget },
+        { l: `r ${TARGET_R} に必要な K = 2γ ÷ (1 − r²)`, v: f(Kneed, 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ys }], xmin: 0, xmax: 4, ymin: 0, ymax: 1, bands: [[Kneed, Math.min(4, v.budget / 80), '#2e9d6a']],
+        vlines: [{ x: 2 * v.g, c: '#e2577f', t: '閾値 2γ' }], marks: [{ x: v.K, y: r, c: '#1b2430', t: '自分の選択 r ' + f(r, 2) }], xlabel: '信号の強さ K', ylabel: 'r = √(1 − 2γ ÷ K) · 緑 = 目標と予算の両方を満たす' }),
+      g1c: `構造: 閾値 ${f(2 * v.g, 2)} までは r = 0、超えると急に上がり、やがて1に近づきます。r ${TARGET_R} には閾値の ${f(1 / (1 - TARGET_R ** 2), 1)} 倍が必要です。`,
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ps }], xmin: 0, xmax: 4, ymin: 0, ymax: 330, vlines: [{ x: v.budget / 80, c: '#2e9d6a', t: '予算の上限' }], marks: [{ x: v.K, y: P, c: '#e2577f', t: f(P, 0) + ' W' }], xlabel: '信号の強さ K', ylabel: '電力（W）' }),
+      g2c: `コスト: 電力 = 80 W × K。予算 ${v.budget} W で出せる K は ${f(v.budget / 80, 2)} までです。`,
+      talk: [
+        ['doctor', ok ? `r = ${f(r, 3)}、電力 ${f(P, 0)} W で両方満たしました。` : r < TARGET_R ? (v.K <= 2 * v.g ? `K ${f(v.K, 2)} は閾値 ${f(2 * v.g, 2)} より下です。いくら待ってもライトはバラバラのままです。` : `閾値は超えましたが、r ${f(r, 2)} では観客には「まあまあ」です。K を ${f(Kneed, 2)} まで上げる必要があります。`) : `r は十分ですが、電力が予算を ${f(P - v.budget, 0)} W 超えています。K を ${f(Kneed, 2)} 付近まで下げてみてください。`],
+        ['moa', `報告します。√(1 − ${f(2 * v.g, 2)} ÷ ${f(v.K, 2)}) = ${f(r, 3)}、電力は 80 × ${f(v.K, 2)} = ${f(P, 0)} W です。`],
+        ['fly', ok ? 'いいね。では今夜は暑くて、ライトの拍子がもっとばらつく（γ↑）としたら？ γ を1.5倍にしてみて。' : '閾値を超えさえすればいいのでは？ K を 2γ より少しだけ大きくしてみて。'],
+        ['bot', '強さを最大にすれば、必ず r = 1 になるのでは！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '観客が一拍に感じられるように', s: `r ${TARGET_R} 以上、電力予算以内`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '注意して観察: 閾値をぎりぎり超えると', s: 'K を閾値 2γ より大きく、ただし閾値の1.2倍以下にして、r が 0.45 未満になるのを見てみる', check: (v, r) => v.K > 2 * v.g && v.K <= 2.4 * v.g && r.r < 0.45 },
+    { t: '条件が変わっても: 暑い夜', s: '拍子のばらつき γ を最初に成功したときの1.5倍以上に上げ、予算はそのままにして、最初のミッションをもう一度合わせてみる', check: (v, r, st) => !!st.m1 && v.g >= st.m1.g * 1.5 - 1e-9 && v.budget === st.m1.budget && r.ok },
+  ],
+};
+
+// ── 장면 ② 심장 박동 연구소 (3장 결합·1장 위상) ──────────────────────
+const HEART = {
+  id: 'heart', title: '② 心臓の拍動研究所', learn: [['../ch03.html', '3章 結合'], ['../ch01.html', '1章 位相']],
+  situation: 'シャーレの中の心筋細胞の塊は、自力で約0.86秒ごとに拍動します。研究チームは電気刺激装置（0.80秒の拍子）でこの細胞を同じ拍子に合わせようとしています。刺激を強くすると（K）よく揃いますが、細胞を傷めるおそれがあるため上限があり、揃えた後も残る遅れ（φ*）が20度を超えると測定が乱れます。今の刺激の強さ（0.3）では拍子が揃いません。',
+  env: [{ k: 'Th', label: '細胞の自前の拍子（秒）', min: 0.7, max: 1.0, step: 0.005, v: 0.86, d: 3 },
+        { k: 'Tp', label: '刺激装置の拍子（秒）', min: 0.7, max: 1.0, step: 0.005, v: 0.80, d: 3 },
+        { k: 'Kmax', label: '安全な上限（刺激の強さ）', min: 1, max: 5, step: 0.1, v: 3, d: 1 }],
+  dec: [{ k: 'K', label: '刺激の強さ K', min: 0, max: 5, step: 0.02, v: 0.3, d: 2 }],
+  compute(v) {
+    const dw = TAU * Math.abs(1 / v.Tp - 1 / v.Th), lock = dw <= v.K, lag = lock ? Math.asin(dw / v.K) : NaN;
+    const ok = lock && deg(lag) <= 20 && v.K <= v.Kmax, beat = dw > 0 ? TAU / dw : Infinity, Kneed = dw / Math.sin(20 * Math.PI / 180);
+    const xs = [], ys = []; for (let p = -Math.PI; p <= Math.PI + 1e-9; p += Math.PI / 60) { xs.push(p); ys.push(dw - v.K * Math.sin(p)); }
+    const kx = [], ky = []; for (let K = 0.02; K <= 5.0001; K += 0.02) { kx.push(K); ky.push(K >= dw ? deg(Math.asin(dw / K)) : 95); }
+    return {
+      res: { dw, lock, lag, ok, Kneed },
+      cards: [
+        { l: '生まれつきの差 Δω = 2π|1/T刺激 − 1/T細胞|', v: f(dw, 3), good: true },
+        { l: '合った？（Δω ≤ K）', v: lock ? 'はい' : 'いいえ', good: lock },
+        { l: '残る遅れ φ*（20度以下）', v: lock ? f(deg(lag), 1) + '度' : '—', good: lock && deg(lag) <= 20 },
+        { l: `刺激の強さ（上限 ${f(v.Kmax, 1)}）`, v: f(v.K, 2), good: v.K <= v.Kmax },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: -Math.PI, xmax: Math.PI, ymin: -5, ymax: 5, zero: true, marks: lock ? [{ x: lag, y: 0, c: '#2e9d6a', t: 'φ* ' + f(deg(lag), 1) + '度' }] : [], xlabel: '差 φ（ラジアン）', ylabel: '差の速さ Δω − K sin φ' }),
+      g1c: lock ? `構造：曲線が0と交わるところで差が止まります。今は φ* = asin(${f(dw, 3)} ÷ ${f(v.K, 2)}) = ${f(lag, 3)} ラジアン。` : `構造：曲線がいつも0より上なので差は大きくなり続けます。合わせなければ${f(beat, 1)}秒ごとに一度だけ拍子が重なるだけです（1章）。`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }], xmin: 0, xmax: 5, ymin: 0, ymax: 95, vlines: [{ x: v.Kmax, c: '#e2577f', t: '安全な上限' }, { x: dw, c: '#8a6fd1', t: 'Δω' }], marks: [{ x: v.K, y: lock ? deg(lag) : 95, c: '#1b2430', t: '自分の選択' }], xlabel: '刺激の強さ K', ylabel: '残る遅れ φ*（度）' }),
+      g2c: `成果：20度以下に合わせるには K ≥ Δω ÷ sin 20度 = ${f(Kneed, 2)}。Δω のすぐ上では遅れは90度に近いです。`,
+      talk: [
+        ['doctor', ok ? `遅れ ${f(deg(lag), 1)}度で、安全な上限の中で合わせられました。` : !lock ? `Δω ${f(dw, 3)}より K ${f(v.K, 2)}が小さいので合わせられません。` : v.K > v.Kmax ? `合いはしましたが、刺激 ${f(v.K, 2)}は安全な上限 ${f(v.Kmax, 1)}を超えています。` : `合わせられましたが遅れが${f(deg(lag), 1)}度です。K を ${f(Kneed, 2)}以上に上げてみてください。`],
+        ['haru', `報告します。2π × |1/${f(v.Tp, 3)} − 1/${f(v.Th, 3)}| = ${f(dw, 3)}で、${lock ? `asin(${f(dw / v.K, 3)}) = ${f(deg(lag), 1)}도 늦게 따라옵니다` : '아직 박자가 미끄러집니다'}。`],
+        ['fly', ok ? '細胞が一日たって拍子が遅くなったら（0.9秒）？細胞の拍子を変えてみて。' : '合わせるだけでいいでしょ。K を Δω よりほんの少しだけ大きくしてみて。'],
+        ['bot', lock ? '合ったので遅れは0度です！' : '少し待てば自然に合います！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '安全に拍子を合わせる', s: '合って、残る遅れ20度以下、刺激は安全な上限の中', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '落とし穴の観察：ギリギリの一致', s: 'K を Δω より大きく、でも Δω の1.1倍以下にして、遅れが65度を超えるのを見てみよう', check: (v, r) => r.lock && v.K <= 1.1 * r.dw && deg(r.lag) > 65 },
+    { t: '条件が変わっても：細胞の拍子が変わったら', s: '細胞の自分の拍子を最初の成功より0.02秒以上変え、安全な上限はそのままにして、もう一度最初のミッションを合わせてみよう', check: (v, r, st) => !!st.m1 && Math.abs(v.Th - st.m1.Th) >= 0.02 - 1e-9 && v.Kmax === st.m1.Kmax && r.ok },
+  ],
+};
+
+// ── 장면 ③ 드론 쇼 지휘소 (4장 오일러·7장 지수 감쇠) ──────────────────────
+const DRONE = {
+  id: 'drone', title: '③ ドローンショー指令所', learn: [['../ch04.html', '4章 オイラー法'], ['../ch07.html', '7章 指数減衰']],
+  situation: 'ドローン500機が照明を一緒に点滅させるには、離陸後の拍子の差（最初は1ラジアン）を締切時間内に0.01ラジアンまで減らす必要があります。ドローンは通信間隔 dt ごとに群れの拍子を一度受け取り、K 分だけ直します（4章のオイラーの一歩）。通信を多くするほどバッテリーを使います。今の設定（K = 0.5）では締切を大きく超えます。',
+  env: [{ k: 'deadline', label: '締切時間（秒）', min: 1, max: 10, step: 0.5, v: 4, d: 1 },
+        { k: 'rate', label: '通信の上限（1秒に何回）', min: 2, max: 30, step: 1, v: 10, d: 0 }],
+  dec: [{ k: 'K', label: '直す強さ K', min: 0.1, max: 12, step: 0.05, v: 0.5, d: 2 },
+        { k: 'dt', label: '通信間隔 dt（秒）', min: 0.02, max: 1, step: 0.01, v: 0.2, d: 2 }],
+  compute(v) {
+    const q = 1 - v.K * v.dt, a = Math.abs(q), stable = a < 1, smooth = q >= 0;
+    const steps = stable ? Math.ceil(Math.log(0.01) / Math.log(a)) : Infinity, T = steps * v.dt, ideal = Math.log(100) / v.K;
+    const ok = stable && smooth && T <= v.deadline && 1 / v.dt <= v.rate + 1e-9;
+    const xs = [], ys = []; let d = 1; for (let i = 0; i <= 60; i++) { const t = i * v.dt; if (t > 10) break; xs.push(t); ys.push(Math.log10(Math.max(1e-3, Math.min(10, Math.abs(d))))); d *= q; }
+    const kx = [], ky = [], ki = []; for (let K = 0.1; K <= 12.0001; K += 0.05) { const aa = Math.abs(1 - K * v.dt); kx.push(K); ky.push(aa < 1 ? Math.min(12, Math.ceil(Math.log(0.01) / Math.log(aa)) * v.dt) : 12); ki.push(Math.min(12, Math.log(100) / K)); }
+    return {
+      res: { stable, smooth, T, ok },
+      cards: [
+        { l: `1/100になるまでの時間（締切 ${f(v.deadline, 1)}秒）`, v: stable ? f(T, 2) + '蝿' : '合わず', good: stable && T <= v.deadline },
+        { l: '一歩ごとに残る割合 1 − K × dt', v: f(q, 2), good: smooth && stable },
+        { l: `通信回数（1秒に${v.rate}回以下）`, v: f(1 / v.dt, 1) + '回', good: 1 / v.dt <= v.rate + 1e-9 },
+        { l: '理想（dt → 0）の時間 ln 100 ÷ K', v: f(ideal, 2) + '蝿', good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: stable ? '#2f7fb8' : '#e2577f', y: ys }], xmin: 0, xmax: Math.max(xs[xs.length - 1], 0.5), ymin: -3, ymax: 1, vlines: [{ x: Math.min(v.deadline, Math.max(xs[xs.length - 1], 0.5)), c: '#2e9d6a', t: '締切' }], xlabel: '時間（秒）', ylabel: 'log₁₀(拍子の差)：−2 = 0.01ラジアン' }),
+      g1c: stable ? (smooth ? `構造：一歩ごとに${f(q, 2)}倍ずつ減り、対数目盛りでは直線の階段になります（7章）。` : `構造：残る割合が負（${f(q, 2)}）なので、一歩ごとに符号が変わって揺れます。減ってはいきますが、ドローンの光がチカチカ入れ違います。`) : `構造：|1 − K × dt| = ${f(a, 2)} ≥ 1 なので、一歩ごとに差が大きくなります（4章の揺れ）。`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }, { c: '#8a96a3', y: ki }], xmin: 0.1, xmax: 12, ymin: 0, ymax: 12, vlines: [{ x: 2 / v.dt, c: '#e2577f', t: 'K × dt = 2' }], marks: [{ x: v.K, y: Math.min(12, stable ? T : 12), c: '#1b2430', t: '自分の選択' }], xlabel: '直す強さ K', ylabel: '1/100までの時間（秒）· 灰色 = ln 100 ÷ K' }),
+      g2c: `成果：K を上げると速くなりますが、K × dt が1を超えると揺れ、2を超えると（K > ${f(2 / v.dt, 1)}）永遠に合いません。`,
+      talk: [
+        ['doctor', ok ? `${f(T, 2)}秒で合い、揺れもありません。` : !stable ? `K × dt = ${f(v.K * v.dt, 2)}で2を超えました。直すたびに反対側へ大きく超えてしまいます。` : !smooth ? `合うには合いますが、一歩ごとに符号が変わって光が揺れます（K × dt > 1）。` : 1 / v.dt > v.rate ? `通信を1秒に${f(1 / v.dt, 1)}回しなければならず、上限の${v.rate}回を超えます。` : `${f(T, 2)}秒かかり、締切${f(v.deadline, 1)}秒を超えます。K を上げてみてください。`],
+        ['sia', `報告します。一歩ごとに${f(q, 3)}倍になり、0.01まで${stable ? steps + '걸음 × ' + f(v.dt, 2) + '초 = ' + f(T, 2) + '초' : '닿지 못합니다'}。`],
+        ['fly', ok ? '締切が半分になったら？締切を半分に変えてみて。' : 'K を最後まで上げれば一番速いよね？上げてみて。'],
+        ['bot', '通信間隔は長いほどバッテリーが節約できます！dt を1秒にしましょう！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '締切内に揺れなく', s: '1/100まで締切内、1 − K × dt ≥ 0、通信上限内', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '落とし穴の観察：強く直しすぎると', s: '通信間隔はそのままにして K を上げ、K × dt が2を超えて永遠に合わなくなるのを見てみよう', check: (v, r) => !r.stable },
+    { t: '条件が変わっても：締切が半分に', s: '締切を最初の成功時の半分以下にし、通信上限はそのままにして、もう一度最初のミッションを合わせてみよう', check: (v, r, st) => !!st.m1 && v.deadline <= st.m1.deadline / 2 + 1e-9 && v.rate === st.m1.rate && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { festival: FEST, heart: HEART, drone: DRONE };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || FEST;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>環境条件（緑）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>自分の決定（青）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">ミッション</h2><ul class="missions" id="ms"></ul>
+  <p class="back">学んだ場所をもう一度見る：${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>値を直接動かすと判定が始まります。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'festival'); const S = SCENES[id] || FEST, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

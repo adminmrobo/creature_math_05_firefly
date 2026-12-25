@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "playground.html", "en": "playground.en.html", "zh": "playground.zh.html", "ja": "playground.ja.html", "uz": "playground.uz.html", "ru": "playground.ru.html", "vi": "playground.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>ホタルの遊び場 · creature_math_05_firefly</title>
+<meta name="author" content="Ahn Sangsun（株式会社M-Robo 代表）">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; --lime:#8fbf2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .clock { position:absolute; right:12px; top:12px; width:132px; height:132px; pointer-events:none; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a, .group a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:92px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="alternate" hreflang="ko" href="playground.html"><link rel="alternate" hreflang="en" href="playground.en.html"><link rel="alternate" hreflang="zh-CN" href="playground.zh.html"><link rel="alternate" hreflang="ja" href="playground.ja.html"><link rel="alternate" hreflang="uz" href="playground.uz.html"><link rel="alternate" hreflang="ru" href="playground.ru.html"><link rel="alternate" hreflang="vi" href="playground.vi.html"><link rel="alternate" hreflang="x-default" href="playground.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header>
+  <h1>ホタルの遊び場 <span style="font-weight:400;color:var(--sub);font-size:15px">· 数字と字母で作ったホタル</span></h1>
+  <p>ドラッグすると回り、ホイールや二本指で近づくと、お尻の光は数字、胴体は子音、羽は母音でできているのが見えます。最初はバラバラに点滅していた群れが、互いの光を見て少しずつ一拍に揃っていきます。値を変えながら（広い画面は右、スマホは下）確かめてみてください。</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"><canvas class="clock" id="clock" width="264" height="264" aria-label="位相の時計：ホタル一匹ごとに円周上の点一つ、真ん中の矢印の長さが秩序指標 r"></canvas></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>値を変えてみる</h2>
+    <p>括弧内の英語はエンジン（<code>js/firefly-core.js</code>）の中の名前です。右上の時計は、ホタル一匹ごとに点一つ、真ん中の矢印の長さが秩序指標 r です。</p>
+
+    <div class="group">
+      <h3>群れの大きさ · <a href="ch05.html">5章 秩序指標 r</a></h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1">1匹</button><button data-n="2">2匹</button><button data-n="60" class="on">60匹</button><button data-n="300">300匹 草むら</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">青 = 今の r、オレンジの点線 = 理論値 √(1 − 2γ÷K) · <a href="ch06.html">6章</a></small>
+    </div>
+
+    <div class="group">
+      <h3>拍子 · 1章 位相 / 2章 光の曲線</h3>
+      <div class="row"><label>一匹のときの周期 T（秒）<code>period</code><span class="v" id="v-period"></span></label><input type="range" id="period" min="0.4" max="3" step="0.05"><small class="hint">ω = 2π ÷ T。1秒なら1秒に6.283ラジアン回る · <a href="ch01.html">1章</a></small></div>
+      <div class="row"><label>明滅の鋭さ k<code>sharp</code><span class="v" id="v-sharp"></span></label><input type="range" id="sharp" min="1" max="40" step="1"><small class="hint">1ならほのかに明るくなって暗くなり、8以上だと「ピカッ」 · <a href="ch02.html">2章</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>互いに揃える · 3章 結合 / 6章 閾値</h3>
+      <div class="row"><label>引き寄せの強さ<code>K</code><span class="v" id="v-K"></span></label><input type="range" id="K" min="0" max="4" step="0.05"><small class="hint">0ならバラバラ。2γを超えると集まり始める · <a href="ch03.html">3章</a> · <a href="ch06.html">6章</a></small></div>
+      <div class="row"><label>自然な拍子の散らばり<code>spread</code><span class="v" id="v-spread"></span></label><input type="range" id="spread" min="0" max="1.5" step="0.01"><small class="hint">γ。0ならみな同じ拍子で生まれる</small></div>
+      <div class="row"><label>近所の半径（0 = 群れ全体）<code>radius</code><span class="v" id="v-radius"></span></label><input type="range" id="radius" min="0" max="8" step="0.1"><small class="hint">小さくすると近い仲間だけ見て揃う。群れのあちこちに拍子の違う村ができる · <a href="ch07.html">7章</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>計算 · 4章 オイラー法</h3>
+      <div class="row"><label>一歩の時間 dt（秒）<code>dt</code><span class="v" id="v-dt"></span></label><input type="range" id="dt" min="0.005" max="0.5" step="0.005"><small class="hint">一度描くごとにこの時間ぶん進む。大きくすると計算が粗くなる · <a href="ch04.html">4章</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>表示</h3>
+      <div class="row"><label>光のにじみ glow<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"></div>
+      <div class="row"><label>飛ぶ速さ fly<code>fly</code><span class="v" id="v-fly"></span></label><input type="range" id="fly" min="0" max="1.5" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">再び動かす</button>
+        <button id="shuffle">拍子をばらす</button>
+        <button id="zoom">一匹に近づく</button>
+        <button id="reset">初期値に戻す</button>
+      </div>
+      <p class="hint">ショウジョウバエのように値を最後まで押してみてください。K を 0.5 より下げると（γ = 0.3 のとき閾値 0.6）群れはまた散らばります。その理由は6章で見られます。</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_05_firefly · 文・安相善（(株)M-Robo 代表）· エンジン <a href="js/firefly-core.js">firefly-core.js</a> · 描画 Three.js (MIT) · <a href="index.html">はじめに戻る</a>
+</footer>
+
+<script type="module">
+import { Meadow, DEFAULTS, theoryR, criticalK, TAU, wrap } from './js/firefly-core.js';
+import { createView } from './js/firefly-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['period', 'sharp', 'K', 'spread', 'radius', 'dt', 'glow', 'fly'];
+const fmt = { period: 2, sharp: 0, K: 2, spread: 2, radius: 1, dt: 3, glow: 2, fly: 2 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?K=0.4&spread=0.5
+for (const k of keys) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const meadow = new Meadow(preset, { count: +(Q.get('n') || 60) });
+const view = createView(document.getElementById('stage'), meadow, { capture, pixelRatio: capture ? 1 : undefined, autoRotate: !capture });
+addEventListener('resize', view.resize);
+
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = meadow.p[k]; document.getElementById('v-' + k).textContent = (+meadow.p[k]).toFixed(fmt[k]); }
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  meadow.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+meadow.p[k]).toFixed(fmt[k]);
+});
+syncUI();
+function frameFor(n) { view.follow(-1); view.controls.target.set(0, 1.4, 0); view.zoomTo(n > 60 ? 22 : n > 2 ? 15 : 5, [0, 1.4, 0]); }
+function setCount(n) {
+  meadow.rebuild(n); view.attach();
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  frameFor(n);
+}
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === meadow.flies.length));
+frameFor(meadow.flies.length);
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '一時停止' : '再び動かす'; e.target.classList.toggle('on', paused); };
+document.getElementById('shuffle').onclick = () => { for (const f of meadow.flies) f.theta = Math.random() * TAU; meadow.hist.length = 0; meadow.time = 0; };
+document.getElementById('zoom').onclick = () => { view.follow(0); const f = meadow.flies[0]; view.zoomTo(1.1, f.pos); };
+document.getElementById('reset').onclick = () => { Object.assign(meadow.p, DEFAULTS); setCount(60); syncUI(); };
+
+// r 그래프 (5·6장)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 8, bot = h - 18, H = meadow.hist, T = Math.max(30, meadow.time), t0 = H.length ? H[0][0] : 0;
+  const Y = r => bot - r * (bot - top), X = t => pad + (t - t0) / Math.max(1e-6, T - t0) * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.moveTo(pad, top); g.lineTo(w - pad, top); g.stroke();
+  if (meadow.p.radius <= 0 && meadow.flies.length > 20) {
+    const rt = theoryR(meadow.p.K, meadow.p.spread);
+    g.strokeStyle = '#e0952f'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(pad, Y(rt)); g.lineTo(w - pad, Y(rt)); g.stroke(); g.setLineDash([]);
+  }
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); H.forEach(([t, r], i) => i ? g.lineTo(X(t), Y(r)) : g.moveTo(X(t), Y(r))); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('縦 = r（下 0 バラバラ、上 1 一拍）', pad, h - 4);
+}
+
+// 위상 시계: 반딧불이마다 원 위의 점, 평균 화살표
+const cc = document.getElementById('clock'), cg = cc.getContext('2d');
+function drawClock() {
+  const S = 264, c = S / 2, R = 100;
+  cg.clearRect(0, 0, S, S);
+  cg.fillStyle = 'rgba(3,8,18,.55)'; cg.beginPath(); cg.arc(c, c, R + 26, 0, TAU); cg.fill();
+  cg.strokeStyle = 'rgba(255,255,255,.25)'; cg.lineWidth = 2; cg.beginPath(); cg.arc(c, c, R, 0, TAU); cg.stroke();
+  for (const f of meadow.flies) {
+    const a = wrap(f.theta) - Math.PI / 2, x = c + Math.cos(a) * R, y = c + Math.sin(a) * R;
+    cg.fillStyle = `rgba(${180 + 75 * f.b | 0},255,${60 + 40 * f.b | 0},${0.45 + 0.55 * f.b})`; cg.beginPath(); cg.arc(x, y, 5 + 5 * f.b, 0, TAU); cg.fill();
+  }
+  const a = meadow.psi - Math.PI / 2, L = (meadow.r || 0) * R;
+  cg.strokeStyle = '#f2b155'; cg.lineWidth = 5; cg.beginPath(); cg.moveTo(c, c); cg.lineTo(c + Math.cos(a) * L, c + Math.sin(a) * L); cg.stroke();
+  cg.fillStyle = '#fff'; cg.font = '600 22px sans-serif'; cg.textAlign = 'center'; cg.fillText('r = ' + (meadow.r || 0).toFixed(2), c, c + 8 + (Math.sin(a) > 0.3 ? -26 : 26));
+  cg.fillStyle = 'rgba(255,255,255,.6)'; cg.font = '18px sans-serif'; cg.fillText('明滅', c, c - R - 6);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const p = meadow.p, kc = criticalK(p.spread);
+  statusEl.innerHTML =
+    `<span>ホタル <b>${meadow.flies.length}</b></span>` +
+    `<span>文字 <b>${meadow.count.toLocaleString()}</b></span>` +
+    `<span>r <b>${(meadow.r || 0).toFixed(3)}</b></span>` +
+    `<span>閾値 2γ <b>${kc.toFixed(2)}</b> ${p.K > kc ? '&lt;' : '&gt;'} K <b>${p.K.toFixed(2)}</b></span>` +
+    `<span>明滅 <b>${meadow.flashes.toLocaleString()}</b>回</span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+let acc = 0;
+function tick() { meadow.step(meadow.p.dt); }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; const dt = meadow.p.dt; let k = 0; while (acc >= dt && k++ < 4) { tick(); acc -= dt; } if (k >= 4) acc = 0; }
+  view.render(); drawGraph(); drawClock(); status();
+  requestAnimationFrame(loop);
+}
+if (capture) {
+  window.FIREFLY = { meadow, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(); drawGraph(); drawClock(); status(); } };
+  meadow.step(0); window.FIREFLY.render();
+} else { meadow.step(0); requestAnimationFrame(loop); }
+</script>
+</body>
+</html>

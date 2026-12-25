@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 3 Hai nhịp tự điều chỉnh theo nhau — liên kết · Phòng thí nghiệm toán học đom đóm</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Hai con đom đóm, nếu hàng xóm vượt trước thì mình tăng tốc một chút, nếu tụt sau thì giảm một chút để khớp nhịp. Độ mạnh của việc đó là K.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 3 Hai nhịp dần khớp nhau — Liên kết">
+<meta property="og:description" content="Hai con đom đóm, nếu hàng xóm vượt trước thì mình tăng tốc một chút, nếu tụt sau thì giảm một chút để khớp nhịp. Độ mạnh của việc đó là K.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "서로 맞춰 가는 두 박자 — 결합", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["결합 진동자", "위상 고정", "아크사인"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 3 Hai nhịp tự điều chỉnh theo nhau — liên kết · Phòng thí nghiệm toán học đom đóm">
+<meta name="dc.title" content="Chương 3 Hai nhịp tự điều chỉnh theo nhau — liên kết · Phòng thí nghiệm toán học đom đóm">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán đom đóm · creature_math_05_firefly">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang chủ</a><a href="ch01.html">1 Pha</a><a href="ch02.html">2 Đường cong ánh sáng</a><a href="ch03.html" class=on>3 Liên kết</a><a href="ch04.html">4 Phương pháp Euler</a><a href="ch05.html">5 Chỉ số trật tự</a><a href="ch06.html">6 Ngưỡng Kuramoto</a><a href="ch07.html">7 Suy giảm mũ</a><a href="practice/">Bài tập cuối chương</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán học đom đóm · Chương 3</div>
+<h1>Hai nhịp tự điều chỉnh theo nhau — liên kết</h1>
+<figure class="hero"><img src="img/scene_02_moa_two_bots.webp" alt="Moa hai tay nâng hai con robot đom đóm, vui vẻ nhìn những làn sóng ánh sáng qua lại giữa hai con và cùng bật sáng." width="1200" height="675"><figcaption>Moa hai tay nâng hai con robot đom đóm, vui vẻ nhìn những làn sóng ánh sáng qua lại giữa hai con và cùng bật sáng.</figcaption></figure>
+
+<div class="three">
+  <h3>Gửi người mới — chương này trong 3 dòng</h3>
+  <ol><li><b>Cái gì:</b> Hai con đom đóm: nếu con kia đi trước thì hơi nhanh lên, nếu đi sau thì hơi chậm lại để khớp nhịp. Mức độ đó là K.</li><li><b>Vì sao quan trọng:</b> Dù nhịp hơi khác nhau, nếu lực kéo đủ mạnh, hai con vẫn nhấp nháy cùng nhau với một độ lệch cố định. Nếu yếu, sẽ không bao giờ khớp.</li><li><b>Ngoài hiện trường:</b> Hai đồng hồ quả lắc treo trên tường, khán giả cùng vỗ tay, máy phát điện và lưới điện, màn trình diễn đèn của nhiều drone đều đồng bộ nhịp theo cùng một quy luật.</li></ol>
+  <p class="note">Không cần biết code hay công thức. Code Python nằm trong hộp gập ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Pha</span><i>→</i><span class="">2 Đường cong ánh sáng</span><i>→</i><span class="on">3 Liên kết</span><i>→</i><span class="">4 Phương pháp Euler</span><i>→</i><span class="">5 Chỉ số trật tự</span><i>→</i><span class="">6 Ngưỡng Kuramoto</span><i>→</i><span class="">7 Suy giảm mũ</span></div>
+</div>
+<nav class="jump" aria-label="Lối tắt trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Haru, khi đi song song với bạn, bước chân chúng ta tự khớp nhau. Vì sao vậy?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Vì khi bạn đi trước, mình vô thức bước nhanh hơn chút, còn khi mình đi trước thì mình chậm lại chút, đúng không ạ?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chính xác. Hôm nay, ta dùng một công thức duy nhất để diễn tả &#x27;hơi nhanh lên, hơi chậm lại&#x27; đó.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Mỗi con đom đóm có nhịp bẩm sinh hơi khác nhau. Cứ để vậy thì như chương 1, phải rất lâu mới tình cờ khớp một lần.</p>
+      <p><b>Hạn chế của cách trước</b> — Nếu &#x27;con kia nhấp nháy thì mình nhấp nháy ngay&#x27; kiểu ép khớp đột ngột, hai con có nhịp hơi khác sẽ bị kéo qua kéo lại liên tục, và với ba con trở lên thì không biết theo ai.</p>
+      <p><b>Cách giải</b> — Kéo nhẹ theo mức sin của chênh lệch góc với đối phương: tốc độ = ω + K × sin(θ đối phương − θ mình). Chênh ít thì kéo nhẹ, gần nửa vòng thì kéo mạnh, đúng khớp thì bằng 0.</p>
+      <div class="easy"><b>Nói dễ hiểu</b> giống đi bộ đồng bước: chỉ chỉnh một chút phần lệch. Không cần sửa một lần cho xong, cứ sửa liên tục thì cuối cùng cũng khớp.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý ngại công thức toán sẽ hỏi thay</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> trong sin có phép trừ. Sao không chỉ trừ mà lại lấy sin?</div></div>
+      <p class="school">Nhìn theo toán học ở trường: đồ thị sin, dấu (dương·âm), arcsin (giải ngược sin)</p>
+      <div class="formula">tốc độ₁ = ω₁ + (K ÷ 2) × sin(θ₂ − θ₁)<br>Chênh lệch φ = θ₂ − θ₁ thì tốc độ của φ = Δω − K × sin φ<br>Nếu |Δω| ≤ K thì dừng tại φ* = asin(Δω ÷ K)</div>
+      <table class="parts"><tr><th>Mảnh ghép</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>K</b></td><td>Lực kéo. Để khớp với công thức lấy trung bình cả bầy (chương 5·6), với hai con thì kéo K ÷ 2</td></tr><tr><td><b>sin(θ₂ − θ₁)</b></td><td>Đối phương đi trước thì +, đi sau thì −. Quay một vòng vẫn cùng giá trị (lặp lại mỗi 2π)</td></tr><tr><td><b>Δω</b></td><td>Chênh lệch vận tốc góc bẩm sinh của hai con</td></tr><tr><td><b>φ* (phi sao)</b></td><td>Chênh lệch cố định còn lại dù đã khớp</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>Δω = 0,3, K = 0,6 → sin φ* = 0,3 ÷ 0,6 = 0,5 → φ* = <b>0,5236</b> rad = 30 độ</li><li>Đổi sang chu kỳ 1 giây thì 30 độ ÷ 360 độ = <b>0,083 giây</b> chậm hơn, nhấp nháy đều một khoảng cách cố định</li><li>Tăng K lên 1,2 thì φ* = asin(0,25) = <b>0,2527</b> (14,5 độ) → khớp gần hơn</li><li>Giảm K xuống 0,2 thì 0,3 > 0,2 → <b>không khớp được</b>, chênh lệch cứ quay mãi</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Nếu chỉ dùng phép trừ, người ta sẽ nhầm sự chênh lệch một vòng (2π) thành chênh lệch lớn. Còn sin thì quay một vòng vẫn cho cùng giá trị, nên đo đúng &#x27;chênh lệch trên vòng tròn&#x27; ạ.</div></div>
+    </div>
+  </div>
+  <p class="relax">Dừng ở đây một chút cũng được. Phép tính trên được lặp lại đúng giá trị đó trong bảng thí nghiệm và code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="Bên trái là hai điểm trên vòng tròn lệch nhau 30 độ; bên phải là đường tốc độ của chênh lệch φ là Δω − K sin φ, chênh lệch dừng lại tại chỗ đường cắt 0">
+<rect width="860" height="290" fill="#fff"/>
+<circle cx="170" cy="140" r="100" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="3"/>
+<circle cx="170" cy="40" r="11" fill="#8fbf2f"/><text x="186" y="34" font-size="14" fill="#5e8a12">θ₂ (đi trước)</text>
+<circle cx="120" cy="53.4" r="11" fill="#e0952f"/><text x="34" y="44" font-size="14" fill="#e0952f">θ₁</text>
+<path d="M120 53.4 A100 100 0 0 1 170 40" fill="none" stroke="#e2577f" stroke-width="4"/>
+<text x="118" y="86" font-size="14" fill="#e2577f">φ* = 30 độ</text>
+<text x="40" y="282" font-size="14" fill="#5b6878">Giữ chênh lệch 30 độ và cùng quay</text>
+<line x1="420" y1="160" x2="840" y2="160" stroke="#1b2430"/><text x="806" y="180" font-size="13" fill="#5b6878">φ</text>
+<path d="M420 160 L420.0 139.0 L422.1 137.7 L424.2 136.4 L426.3 135.0 L428.4 133.7 L430.5 132.4 L432.6 131.1 L434.7 129.8 L436.8 128.6 L438.9 127.3 L441.0 126.0 L443.1 124.8 L445.2 123.5 L447.3 122.3 L449.4 121.1 L451.5 119.9 L453.6 118.8 L455.7 117.6 L457.8 116.5 L459.9 115.4 L462.0 114.3 L464.1 113.3 L466.2 112.2 L468.3 111.2 L470.4 110.2 L472.5 109.3 L474.6 108.4 L476.7 107.5 L478.8 106.6 L480.9 105.8 L483.0 105.0 L485.1 104.3 L487.2 103.5 L489.3 102.8 L491.4 102.2 L493.5 101.6 L495.6 101.0 L497.7 100.5 L499.8 99.9 L501.9 99.5 L504.0 99.1 L506.1 98.7 L508.2 98.3 L510.3 98.0 L512.4 97.7 L514.5 97.5 L516.6 97.3 L518.7 97.2 L520.8 97.1 L522.9 97.0 L525.0 97.0 L527.1 97.0 L529.2 97.1 L531.3 97.2 L533.4 97.3 L535.5 97.5 L537.6 97.7 L539.7 98.0 L541.8 98.3 L543.9 98.7 L546.0 99.1 L548.1 99.5 L550.2 99.9 L552.3 100.5 L554.4 101.0 L556.5 101.6 L558.6 102.2 L560.7 102.8 L562.8 103.5 L564.9 104.3 L567.0 105.0 L569.1 105.8 L571.2 106.6 L573.3 107.5 L575.4 108.4 L577.5 109.3 L579.6 110.2 L581.7 111.2 L583.8 112.2 L585.9 113.3 L588.0 114.3 L590.1 115.4 L592.2 116.5 L594.3 117.6 L596.4 118.8 L598.5 119.9 L600.6 121.1 L602.7 122.3 L604.8 123.5 L606.9 124.8 L609.0 126.0 L611.1 127.3 L613.2 128.6 L615.3 129.8 L617.4 131.1 L619.5 132.4 L621.6 133.7 L623.7 135.0 L625.8 136.4 L627.9 137.7 L630.0 139.0 L632.1 140.3 L634.2 141.6 L636.3 143.0 L638.4 144.3 L640.5 145.6 L642.6 146.9 L644.7 148.2 L646.8 149.4 L648.9 150.7 L651.0 152.0 L653.1 153.2 L655.2 154.5 L657.3 155.7 L659.4 156.9 L661.5 158.1 L663.6 159.2 L665.7 160.4 L667.8 161.5 L669.9 162.6 L672.0 163.7 L674.1 164.7 L676.2 165.8 L678.3 166.8 L680.4 167.8 L682.5 168.7 L684.6 169.6 L686.7 170.5 L688.8 171.4 L690.9 172.2 L693.0 173.0 L695.1 173.7 L697.2 174.5 L699.3 175.2 L701.4 175.8 L703.5 176.4 L705.6 177.0 L707.7 177.5 L709.8 178.1 L711.9 178.5 L714.0 178.9 L716.1 179.3 L718.2 179.7 L720.3 180.0 L722.4 180.3 L724.5 180.5 L726.6 180.7 L728.7 180.8 L730.8 180.9 L732.9 181.0 L735.0 181.0 L737.1 181.0 L739.2 180.9 L741.3 180.8 L743.4 180.7 L745.5 180.5 L747.6 180.3 L749.7 180.0 L751.8 179.7 L753.9 179.3 L756.0 178.9 L758.1 178.5 L760.2 178.1 L762.3 177.5 L764.4 177.0 L766.5 176.4 L768.6 175.8 L770.7 175.2 L772.8 174.5 L774.9 173.7 L777.0 173.0 L779.1 172.2 L781.2 171.4 L783.3 170.5 L785.4 169.6 L787.5 168.7 L789.6 167.8 L791.7 166.8 L793.8 165.8 L795.9 164.7 L798.0 163.7 L800.1 162.6 L802.2 161.5 L804.3 160.4 L806.4 159.2 L808.5 158.1 L810.6 156.9 L812.7 155.7 L814.8 154.5 L816.9 153.2 L819.0 152.0 L821.1 150.7 L823.2 149.4 L825.3 148.2 L827.4 146.9 L829.5 145.6 L831.6 144.3 L833.7 143.0 L835.8 141.6 L837.9 140.3 L840.0 139.0" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<path d="M420 160 L420.0 139.0 L422.1 138.6 L424.2 138.1 L426.3 137.7 L428.4 137.2 L430.5 136.8 L432.6 136.4 L434.7 135.9 L436.8 135.5 L438.9 135.1 L441.0 134.7 L443.1 134.3 L445.2 133.8 L447.3 133.4 L449.4 133.0 L451.5 132.6 L453.6 132.3 L455.7 131.9 L457.8 131.5 L459.9 131.1 L462.0 130.8 L464.1 130.4 L466.2 130.1 L468.3 129.7 L470.4 129.4 L472.5 129.1 L474.6 128.8 L476.7 128.5 L478.8 128.2 L480.9 127.9 L483.0 127.7 L485.1 127.4 L487.2 127.2 L489.3 126.9 L491.4 126.7 L493.5 126.5 L495.6 126.3 L497.7 126.2 L499.8 126.0 L501.9 125.8 L504.0 125.7 L506.1 125.6 L508.2 125.4 L510.3 125.3 L512.4 125.2 L514.5 125.2 L516.6 125.1 L518.7 125.1 L520.8 125.0 L522.9 125.0 L525.0 125.0 L527.1 125.0 L529.2 125.0 L531.3 125.1 L533.4 125.1 L535.5 125.2 L537.6 125.2 L539.7 125.3 L541.8 125.4 L543.9 125.6 L546.0 125.7 L548.1 125.8 L550.2 126.0 L552.3 126.2 L554.4 126.3 L556.5 126.5 L558.6 126.7 L560.7 126.9 L562.8 127.2 L564.9 127.4 L567.0 127.7 L569.1 127.9 L571.2 128.2 L573.3 128.5 L575.4 128.8 L577.5 129.1 L579.6 129.4 L581.7 129.7 L583.8 130.1 L585.9 130.4 L588.0 130.8 L590.1 131.1 L592.2 131.5 L594.3 131.9 L596.4 132.3 L598.5 132.6 L600.6 133.0 L602.7 133.4 L604.8 133.8 L606.9 134.3 L609.0 134.7 L611.1 135.1 L613.2 135.5 L615.3 135.9 L617.4 136.4 L619.5 136.8 L621.6 137.2 L623.7 137.7 L625.8 138.1 L627.9 138.6 L630.0 139.0 L632.1 139.4 L634.2 139.9 L636.3 140.3 L638.4 140.8 L640.5 141.2 L642.6 141.6 L644.7 142.1 L646.8 142.5 L648.9 142.9 L651.0 143.3 L653.1 143.7 L655.2 144.2 L657.3 144.6 L659.4 145.0 L661.5 145.4 L663.6 145.7 L665.7 146.1 L667.8 146.5 L669.9 146.9 L672.0 147.2 L674.1 147.6 L676.2 147.9 L678.3 148.3 L680.4 148.6 L682.5 148.9 L684.6 149.2 L686.7 149.5 L688.8 149.8 L690.9 150.1 L693.0 150.3 L695.1 150.6 L697.2 150.8 L699.3 151.1 L701.4 151.3 L703.5 151.5 L705.6 151.7 L707.7 151.8 L709.8 152.0 L711.9 152.2 L714.0 152.3 L716.1 152.4 L718.2 152.6 L720.3 152.7 L722.4 152.8 L724.5 152.8 L726.6 152.9 L728.7 152.9 L730.8 153.0 L732.9 153.0 L735.0 153.0 L737.1 153.0 L739.2 153.0 L741.3 152.9 L743.4 152.9 L745.5 152.8 L747.6 152.8 L749.7 152.7 L751.8 152.6 L753.9 152.4 L756.0 152.3 L758.1 152.2 L760.2 152.0 L762.3 151.8 L764.4 151.7 L766.5 151.5 L768.6 151.3 L770.7 151.1 L772.8 150.8 L774.9 150.6 L777.0 150.3 L779.1 150.1 L781.2 149.8 L783.3 149.5 L785.4 149.2 L787.5 148.9 L789.6 148.6 L791.7 148.3 L793.8 147.9 L795.9 147.6 L798.0 147.2 L800.1 146.9 L802.2 146.5 L804.3 146.1 L806.4 145.7 L808.5 145.4 L810.6 145.0 L812.7 144.6 L814.8 144.2 L816.9 143.7 L819.0 143.3 L821.1 142.9 L823.2 142.5 L825.3 142.1 L827.4 141.6 L829.5 141.2 L831.6 140.8 L833.7 140.3 L835.8 139.9 L837.9 139.4 L840.0 139.0" fill="none" stroke="#e2577f" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="665" cy="160" r="7" fill="#8fbf2f"/><text x="676" y="196" font-size="14" fill="#5e8a12">Dừng tại đây φ* = 0,524</text>
+<text x="430" y="40" font-size="14" fill="#2f7fb8">K = 0,6: gặp 0 → khớp</text>
+<text x="430" y="270" font-size="14" fill="#e2577f">K = 0,2: luôn cao hơn 0 → chênh lệch cứ tăng</text>
+</svg><figcaption>Chênh lệch dừng lại ở chỗ tốc độ của nó bằng 0. Nếu lực kéo K nhỏ hơn độ lệch bẩm sinh Δω thì không có chỗ nào như vậy.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Tự thử bằng tay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Đặt độ lệch bẩm sinh Δω là 0,3, rồi thử giảm tăng lực kéo K.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Nếu chỉ kéo thôi thì cuối cùng sẽ nhấp nháy đúng cùng lúc! Chênh lệch bằng 0 luôn!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>Thật à? Nhìn đồ thị bên phải xem chênh lệch dừng ở đâu. Và bật thử cả &#x27;đảo dấu&#x27; nữa.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>K = 0,6 thì dừng ở lệch 30 độ chứ không phải 0 đâu ạ! Nếu đảo dấu thì chúng đẩy nhau, thành lệch nửa vòng ngược pha.</div></div></div>
+  <div id="anim" data-hint="K를 0.3 아래로 내리면 차이가 멈추지 않고 계속 돕니다." data-alt="서로 맞춰 가는 두 박자 — 결합 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=2&K=0.6&spread=0.3">Thử đổi các giá trị này ở sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bản shorts 15 giây <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Shorts 15 giây chương 3: ba khung hình gồm câu hỏi, màn hình thí nghiệm và chú thích số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Những con số này có nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Khi tràng vỗ tay kết thúc, khán giả tự động vỗ theo nhịp &#x27;bốp, bốp, bốp&#x27; cũng vì họ nghe người bên cạnh và từ từ điều chỉnh. Đó là nguyên lý giống đi bộ đồng bước.</p></div><div><h3>Ngoài hiện trường</h3><p>Năm 1665, Huygens phát hiện hai đồng hồ quả lắc treo trên cùng một bức tường đồng bộ nhịp nhờ rung động của tường. Ngày nay các máy phát trên lưới điện, trạm thu phát di động và màn trình diễn đèn drone cũng đồng bộ nhịp bằng cách &#x27;điều chỉnh từng chút một&#x27;.</p></div></div>
+  <div class="limit"><h3>Hạn chế của cách này — ở đây chỉ nói đơn giản</h3><p>Đom đóm thật chỉ điều chỉnh nhịp vào lúc &#x27;nhìn thấy&#x27; ánh sáng của con kia (liên kết xung). Ở đây đơn giản hóa rằng lúc nào cũng biết góc của đối phương và kéo đều. Với loài có ánh sáng ngắn, mô hình liên kết xung gần đúng hơn.</p><p class="kicker" style="margin:6px 0 0">Mô hình liên kết xung: Mirollo, R. E. &amp; Strogatz, S. H. (1990) Synchronization of pulse-coupled biological oscillators, SIAM J. Applied Mathematics 50(6)</p></div>
+  <div class="refs"><h3>Đọc thêm — các bài giải thích khác của phòng thí nghiệm</h3><ul><li><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/3_fruitfly_minecraft_connectome.html">Đặc biệt ruồi giấm 3 — Não ruồi giấm trong Minecraft</a> <span>Nơ-ron &#x27;kích hoạt&#x27; khi vượt ngưỡng — mô hình gần giống liên kết xung</span></li><li><a href="https://adminmrobo.github.io/optimization_3d_map/first_step_2.html">Bước đầu tối ưu ② Từ nhà máy đến AI</a> <span>Phương trình vi phân: công thức mà trạng thái hiện tại quyết định tốc độ biến đổi</span></li></ul><p class="kicker" style="margin:4px 0 0">Danh sách đầy đủ: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép nguyên phép tính của chương này. Kết quả và hình được chạy thật và đính kèm.</p>
+  <details class="fold"><summary>Xem bằng mã Python trong giáo án (không cần hiểu cũng được) <span class="sub">python/ch03_pair.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>phi += dt * (dw - K * np.sin(phi))</code></td><td>Đổi chênh lệch φ từng bước nhỏ (phương pháp chương 4)</td></tr><tr><td><code>np.arcsin(dw / K)</code></td><td>Chênh lệch dừng φ* = asin(Δω ÷ K)</td></tr><tr><td><code>abs(dw) &lt;= K</code></td><td>Kiểm tra có khớp được không</td></tr></table>
+    <pre class="code"><code># Chương 3 liên kết — hai con: dθ1/dt = ω1 + K sin(θ2 − θ1),  dθ2/dt = ω2 + K sin(θ1 − θ2)
+# Chênh lệch φ = θ2 − θ1 thì dφ/dt = Δω − 2K sin φ. Trong sách này, để khớp với công thức &#x27;trung bình cả bầy&#x27; (K ÷ N), với hai con ta kéo K ÷ 2:
+#   dθ1/dt = ω1 + (K/2) sin(θ2 − θ1)  →  dφ/dt = Δω − K sin φ.  Nếu |Δω| ≤ K thì dừng tại φ* = asin(Δω ÷ K)
+# Chạy: python ch03_pair.py  →  ch03_pair.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def run(dw, K, phi0=2.5, T=20, dt=1 / 30):
+    phi, out = phi0, []
+    for _ in range(int(T / dt)):
+        phi += dt * (dw - K * np.sin(phi)); out.append(phi)
+    return np.array(out)
+dw = 0.3
+for K in (0.6, 1.2, 0.2):
+    if abs(dw) &lt;= K:
+        star = np.arcsin(dw / K)
+        print(f&quot;Δω = {dw}, K = {K}: khớp. Chênh lệch dừng φ* = asin({dw}/{K}) = {star:.4f} rad = {np.degrees(star):.1f} độ&quot;
+              f&quot; (chu kỳ 1 giây thì chậm {star / (2 * np.pi):.3f} giây)&quot;)
+    else:
+        print(f&quot;Δω = {dw}, K = {K}: |Δω| &gt; K nên không khớp (chênh lệch cứ quay mãi)&quot;)
+sim = run(dw, 0.6)[-1]
+print(f&quot;Sau 20 giây mô phỏng φ = {sim:.4f} (lý thuyết 0.5236)&quot;)
+bad = run(dw, -0.6)[-1] % (2 * np.pi)
+print(f&quot;Đảo dấu (K = −0.6) thì sau 20 giây φ = {bad:.4f} → gần π: đẩy nhau thành ngược pha&quot;)
+
+t = np.arange(1, 601) / 30
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for K, col in ((1.2, &quot;#2e9d6a&quot;), (0.6, &quot;#2f7fb8&quot;), (0.2, &quot;#e2577f&quot;), (-0.6, &quot;#8a6fd1&quot;)):
+    a1.plot(t, run(dw, K), color=col, label=f&quot;K = {K}&quot;)
+a1.set_xlabel(&quot;time (s)&quot;); a1.set_ylabel(&quot;phase gap φ (rad)&quot;); a1.legend(fontsize=8); a1.set_title(&quot;Two fireflies, Δω = 0.3&quot;)
+ph = np.linspace(-np.pi, np.pi, 400)
+for K, col in ((1.2, &quot;#2e9d6a&quot;), (0.6, &quot;#2f7fb8&quot;), (0.2, &quot;#e2577f&quot;)):
+    a2.plot(ph, dw - K * np.sin(ph), color=col, label=f&quot;K = {K}&quot;)
+a2.axhline(0, color=&quot;#1b2430&quot;, lw=1); a2.set_xlabel(&quot;phase gap φ&quot;); a2.set_ylabel(&quot;dφ/dt&quot;); a2.legend(fontsize=8)
+a2.set_title(&quot;Locks where the curve crosses 0&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_pair.png&quot;)
+</code></pre>
+    <h3>Kết quả khi chạy</h3>
+    <div class="out">Δω = 0.3, K = 0.6: khớp. Chênh lệch dừng φ* = asin(0.3/0.6) = 0.5236 rad = 30.0 độ (chu kỳ 1 giây thì chậm 0.083 giây)
+Δω = 0.3, K = 1.2: khớp. Chênh lệch dừng φ* = asin(0.3/1.2) = 0.2527 rad = 14.5 độ (chu kỳ 1 giây thì chậm 0.040 giây)
+Δω = 0.3, K = 0.2: |Δω| > K nên không khớp (chênh lệch cứ quay mãi)
+Sau 20 giây mô phỏng φ = 0.5243 (lý thuyết 0.5236)
+Đảo dấu (K = −0.6) thì sau 20 giây φ = 3.6652 → gần π: đẩy nhau thành ngược pha</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch03_pair.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch03_pair.webp" alt="Hai nhịp tự điều chỉnh theo nhau — liên kết kết quả chạy Python đồ thị" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch03_pair.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Nếu muốn AI viết đoạn code này</h2>
+  <div class="prompt"><h3>Prompt để AI viết code</h3><button class="btn copy">Sao chép prompt</button><pre>Hãy viết mã Python (numpy, matplotlib) để tính &#x27;hai con đom đóm đồng bộ nhịp&#x27;.
+- Tốc độ của mỗi con = ω + (K ÷ 2) × sin(θ đối phương − θ mình). Do đó tốc độ của chênh lệch φ = θ2 − θ1 là Δω − K × sin φ.
+- Với Δω = 0,3 và K = 0,6, 1,2, 0,2: nếu |Δω| ≤ K thì in chênh lệch dừng φ* = asin(Δω ÷ K) theo rad (4 chữ số thập phân) và theo độ, còn không thì in là không khớp được.
+- Từ φ0 = 2,5, với dt = 1/30 giây, mô phỏng φ trong 20 giây từng bước (K = 0,6) và in giá trị cuối.
+- Với K = −0,6 (đảo dấu), sau 20 giây in φ chia lấy dư cho 2π.
+- Hình: bên trái φ(t) với K = 1,2, 0,6, 0,2, −0,6; bên phải đường Δω − K sin φ theo φ. Chữ trên đồ thị viết bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Mục AI kiểm tra — hãy xem trước các điểm này trong code AI đưa ra</h3><ol><li>Có viết sin(θ đối phương − θ mình) thành sin(θ mình − θ đối phương) không — đảo dấu thì chúng đẩy nhau thành lệch nửa vòng (π). Sau 20 giây φ sẽ ra gần 3,67 chứ không phải 0,52.</li><li>Có dùng (θ đối phương − θ mình) thẳng mà không qua sin không — khi vượt một vòng, chênh lệch nhảy 6,28, nên kéo ngược mạnh cả những cặp đã khớp.</li><li>Có in ra rằng khớp rồi thì chênh lệch bằng 0 không — nếu có độ lệch bẩm sinh thì φ* = 0,5236 (30 độ) vẫn còn, đó mới đúng.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các kiểu lỗi thường gặp khi viết mã kiểu này. Để kiểm tra thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> rồi đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. |Δω| ≤ K라야 하니 K = 0.3부터 됩니다. 이때 φ* = asin(1) = 90도, 아슬아슬하게 맞춥니다." data-wrong="sin φ*= Δω ÷ K가 1을 넘으면 답이 없어요. Δω ÷ K ≤ 1이 되는 K를 찾아보세요."><b>Câu hỏi 1. Với Δω = 0,3, K nhỏ nhất để hai con khớp được là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">0.15</button><button class="opt" data-ok="1">0.3</button><button class="opt" data-ok="0">0.6</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. asin(0.25) = 0.2527 라디안 = 14.5도. 세게 당길수록 차이가 줄어듭니다." data-wrong="sin φ* = 0.3 ÷ 1.2 = 0.25예요. 그 각도는?"><b>Câu hỏi 2. Với Δω = 0,3, K = 1,2, chênh lệch pha cố định của hai con là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">30 độ</button><button class="opt" data-ok="1">14,5 độ</button><button class="opt" data-ok="0">0 độ</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 앞선 쪽을 더 앞으로, 뒤진 쪽을 더 뒤로 밀어 π만큼 벌어집니다." data-wrong="상대가 앞서 있을 때 내가 늦춰지면 차이는 어떻게 될까요?"><b>Câu hỏi 3. Nếu đổi dấu của sin(θ_đối_phương − θ_mình) thì sao?</b><div class="opts"><button class="opt" data-ok="0">Sẽ khớp nhịp nhanh hơn</button><button class="opt" data-ok="1">Đẩy nhau, lệch nhịp nửa vòng</button><button class="opt" data-ok="0">Không có gì xảy ra</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">Phiếu hoạt động để in (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm kết quả AI · đáp án cho giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chúng ta đã viết quy luật của hai con đom đóm thành công thức. Nhưng công thức này chỉ cho biết 'tốc độ', chưa nói ngay 10 giây sau góc là bao nhiêu. Chương sau sẽ xem cách tính đi từng bước một theo tốc độ.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← Chương trước</small>Chương 2 Đường cong ánh sáng</a><a class="next" href="ch04.html"><small>Chương sau →</small>Chương 4 Phương pháp Euler</a></div>
+
+<section id="kg" aria-label="Bảng chỉ mục tri thức">
+  <h3>Bảng chỉ mục tri thức</h3>
+  <dl><dt>Dao động ghép</dt><dd>Hệ mà mỗi vật có nhịp riêng, và mỗi vật chỉnh nhịp của mình theo trạng thái của các vật khác</dd><dt>Khóa pha</dt><dd>Trạng thái mà dù nhịp bẩm sinh khác nhau, các vật vẫn quay cùng nhau với một độ lệch φ* không đổi</dd><dt>Arcsin</dt><dd>Hàm tìm góc ngược lại khi đã biết giá trị sin, tức là asin</dd></dl>
+  <p class="kicker">Khái niệm và mối liên hệ của mọi chương có thể tải trong <a href="index.html#export">gói dữ liệu ở trang chủ</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian", "vi": "Radian"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:method/star", "type": "Method", "label": {"ko": "STaR", "en": "Self-Taught Reasoner"}, "page": "ch03", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정답에 닿은 자기 풀이만 골라 다시 학습하기를 반복"}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/pretrained-lm", "type": "Topic", "label": {"ko": "사전학습 언어 모델", "en": "Pretrained language models"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/star", "p": "lab:broader", "o": "lab:topic/pretrained-lm", "anchor": "#python", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 서로 맞춰 가는 두 박자 — 결합 · 반딧불이 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"반딧불이 수학 연구실 · creature_math_05_firefly","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/radian"},{"@id":"lab:method/star"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:method/star","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"STaR","@language":"ko"},{"@value":"Self-Taught Reasoner","@language":"en"}],"skos:definition":[{"@value":"정답에 닿은 자기 풀이만 골라 다시 학습하기를 반복","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/pretrained-lm"}],"skos:broader":[{"@id":"lab:topic/pretrained-lm"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/pretrained-lm","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사전학습 언어 모델","@language":"ko"},{"@value":"Pretrained language models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 3 Hai nhịp tự điều chỉnh theo nhau — liên kết · Phòng thí nghiệm toán học đom đóm", "number": "03", "series": "Phòng thí nghiệm toán đom đóm · creature_math_05_firefly", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/radian", "lab:method/star", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 서로 맞춰 가는 두 박자 — 결합 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "title_ko": "3장 서로 맞춰 가는 두 박자 — 결합 · 반딧불이 수학 연구실", "series_ko": "반딧불이 수학 연구실 · creature_math_05_firefly", "suggestedCitation_ko": "안상선 (2026). 3장 서로 맞춰 가는 두 박자 — 결합 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "language": ["vi"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Hình: GPT Image · Engine <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

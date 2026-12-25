@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-bob Bir-biriga moslashib boradigan ikki ritm — bogʻlanish · Chaqmoqqurtlar matematika laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Ikki chaqmoqqurt qo‘shnisi oldinda bo‘lsa biroz tezlashadi, orqada bo‘lsa biroz sekinlashadi va takt moslashadi. Uning kuchi K.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3-bob bir-biriga moslashadigan ikki takt — bogʻlanish">
+<meta property="og:description" content="Ikki chaqmoqqurt qo‘shnisi oldinda bo‘lsa biroz tezlashadi, orqada bo‘lsa biroz sekinlashadi va takt moslashadi. Uning kuchi K.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "서로 맞춰 가는 두 박자 — 결합", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["결합 진동자", "위상 고정", "아크사인"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="3-bob Bir-biriga moslashib boradigan ikki ritm — bogʻlanish · Chaqmoqqurtlar matematika laboratoriyasi">
+<meta name="dc.title" content="3-bob Bir-biriga moslashib boradigan ikki ritm — bogʻlanish · Chaqmoqqurtlar matematika laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chaqmoqqurt matematika laboratoriyasi · creature_math_05_firefly">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html">1 Faza</a><a href="ch02.html">2 Yorugʻlik egri chizigʻi</a><a href="ch03.html" class=on>3 Bogʻlanish</a><a href="ch04.html">4 Eyler usuli</a><a href="ch05.html">5 Tartib koʻrsatkichi</a><a href="ch06.html">6 Kuramoto chegarasi</a><a href="ch07.html">7 Eksponensial pasayish</a><a href="practice/">Oxirgi bob mashqxonasi</a><a href="playground.html">Oʻyin maydoni</a></nav>
+<div class="kicker">Chaqmoqqurtlar matematika laboratoriyasi · 3-bob</div>
+<h1>Bir-biriga moslashib boradigan ikki ritm — bogʻlanish</h1>
+<figure class="hero"><img src="img/scene_02_moa_two_bots.webp" alt="Moa ikki qoʻlida birma-bir ikkita chaqmoqqurt botini koʻtarib oladi va ikki bot orasida yorugʻlik toʻlqini aylanib, birga yonayotganini quvonch bilan kuzatadi." width="1200" height="675"><figcaption>Moa ikki qoʻlida birma-bir ikkita chaqmoqqurt botini koʻtarib oladi va ikki bot orasida yorugʻlik toʻlqini aylanib, birga yonayotganini quvonch bilan kuzatadi.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlar uchun — bobni 3 qatorda</h3>
+  <ol><li><b>Nima:</b> Ikki chaqmoqqurt bir-biri oldinda boʻlsa biroz tezlashadi, orqada qolsa biroz sekinlashib ritmni moslaydi. Bu kuch K dir.</li><li><b>Nima uchun muhim:</b> Ritmlari biroz farq qiladigan ikkisi ham yetarli tortishish boʻlsa, doimiy farq bilan birga yalt-yult qiladi. Yetmasa, hech qachon moslashmaydi.</li><li><b>Amaliyotda:</b> Devorga osilgan ikki soat, birga qarsak chalayotgan tomoshabinlar, generator va elektr tarmogʻi, koʻp dronli yorugʻlik shousi bir xil qoida bilan ritmni moslashtiradi.</li></ol>
+  <p class="note">Kod va formulalarni bilish shart emas. Python kodi pastdagi yig‘iladigan qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="">1 Faza</span><i>→</i><span class="">2 Yorugʻlik egri chizigʻi</span><i>→</i><span class="on">3 Bogʻlanish</span><i>→</i><span class="">4 Eyler usuli</span><i>→</i><span class="">5 Tartib koʻrsatkichi</span><i>→</i><span class="">6 Kuramoto chegarasi</span><i>→</i><span class="">7 Eksponensial pasayish</span></div>
+</div>
+<nav class="jump" aria-label="Bu bobdagi tezkor havolalar"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma’nosi</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ So‘rov</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Haru, doʻstingiz bilan yonma-yon yursangiz, qadamlaringiz oʻz-oʻzidan moslashadi. Nima uchun shunday boʻladi?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Doʻstim oldinda ketsa, men bilmasdan biroz tezroq yuraman, men oldinda boʻlsam, biroz sekinlashtiraman-da?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Aynan shu. Bugun shu «biroz tezroq, biroz sekinroq»ni bitta formulada yozamiz.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega bu usul ishlatiladi</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega bu usul ishlatiladi</h3>
+      <p><b>Muammo</b> — Har bir chaqmoqqurtning tugʻma ritmi biroz farq qiladi. Shunday qoldirsak, 1-bobdagidek bir marta tasodifan moslashadi.</p>
+      <p><b>Oldingi usulning chegarasi</b> — «Qarshi tomon yaltiraganda men ham darhol yaltirayman» deb bir zumda moslashtirsak, ritmi biroz farq qiluvchi ikki bot har safar bir-biriga tortilib tebranadi, uchtadan koʻp boʻlsa kimga ergashishni bilmay chalkashadi.</p>
+      <p><b>Yechim</b> — Qarshi tomon bilan burchak farqining sinusi qadar sekin tortamiz: tezlik = ω + K × sin(θqarshi − θmen). Farq kichik boʻlsa oz, yarim aylanishga yaqin boʻlsa kuchli, aynan mos boʻlsa 0.</p>
+      <div class="easy"><b>Oddiy qilib aytsak</b> qadam tutishib yurish kabi: qanchalik chetga chiqsangiz, shuncha sal tuzatasiz. Bir zumda hammasini tuzatmasangiz ham, doimiy tuzatib borsangiz oxir-oqibat mos keladi.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> sin ichida ayirish bor. Nega oddiy ayirish emas, sinus qoʻllanadi?</div></div>
+      <p class="school">Maktab matematikasi nuqtai nazaridan: sinus grafigi, ishora (musbat-manfiy), arksinus (sinusni teskari yechish)</p>
+      <div class="formula">tezlik₁ = ω₁ + (K ÷ 2) × sin(θ₂ − θ₁)<br>Farq φ = θ₂ − θ₁ boʻlsa, φ ning tezligi = Δω − K × sin φ<br>|Δω| ≤ K boʻlsa φ* = asin(Δω ÷ K) da toʻxtaydi</div>
+      <table class="parts"><tr><th>Bo‘lak</th><th>O‘qish va ma’nosi</th></tr><tr><td><b>K</b></td><td>Tortishish kuchi. Butun guruh oʻrtachasini hisoblash formulasi (5- va 6-boblar) bilan mos kelishi uchun ikki kishida K ÷ 2 tortiladi</td></tr><tr><td><b>sin(θ₂ − θ₁)</b></td><td>Qarshi tomon oldinda boʻlsa +, orqada boʻlsa −. Bir aylanib kelganda ham bir xil qiymat (har 2π da takrorlanadi)</td></tr><tr><td><b>Δω</b></td><td>Ikki kishining tugʻma burchak tezligi farqi</td></tr><tr><td><b>φ* (fi yulduz)</b></td><td>Moslashgandan keyin ham qoladigan doimiy farq</td></tr></table>
+      <h3 style="margin-top:12px">Raqam bilan bir marta ko‘rib chiqing</h3>
+      <ul class="calc"><li>Δω = 0.3, K = 0.6 → sin φ* = 0.3 ÷ 0.6 = 0.5 → φ* = <b>0.5236</b> radian = 30 daraja</li><li>Davrni 1 soniya qilsak 30 daraja ÷ 360 daraja = <b>0.083 soniya</b> kechikib, har doim bir xil oraliq bilan yonadi</li><li>K = 1.2 ga oshirsak φ* = asin(0.25) = <b>0.2527</b> (14.5 daraja) → yanada yaqin yopishadi</li><li>K = 0.2 ga tushirsak 0.3 > 0.2 → <b>moslashmaydi</b>, farq doimo aylanib yuradi</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> faqat ayirish ishlatsak, bir aylanish (2π) farqini katta farq deb adashardik, sinus esa aylanada har aylanishda bir xil boʻlgani uchun «aylana boʻylab farq»ni toʻgʻri oʻlchaydi-da.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bu yerda to‘xtab olishingiz mumkin. Yuqoridagi hisob pastdagi tajriba panelida va Python kodida xuddi shu qiymatlar bilan chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko‘rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="Chapda aylanadagi ikki nuqta va 30 daraja farq, oʻngda farq φ ning tezlik egri chizigʻi Δω − K sin φ, u 0 bilan kesishgan nuqtada farq toʻxtaydi">
+<rect width="860" height="290" fill="#fff"/>
+<circle cx="170" cy="140" r="100" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="3"/>
+<circle cx="170" cy="40" r="11" fill="#8fbf2f"/><text x="186" y="34" font-size="14" fill="#5e8a12">θ₂ (oldinda)</text>
+<circle cx="120" cy="53.4" r="11" fill="#e0952f"/><text x="34" y="44" font-size="14" fill="#e0952f">θ₁</text>
+<path d="M120 53.4 A100 100 0 0 1 170 40" fill="none" stroke="#e2577f" stroke-width="4"/>
+<text x="118" y="86" font-size="14" fill="#e2577f">φ* = 30 daraja</text>
+<text x="40" y="282" font-size="14" fill="#5b6878">Farq 30 daraja boʻlib birga aylanadi</text>
+<line x1="420" y1="160" x2="840" y2="160" stroke="#1b2430"/><text x="806" y="180" font-size="13" fill="#5b6878">φ</text>
+<path d="M420 160 L420.0 139.0 L422.1 137.7 L424.2 136.4 L426.3 135.0 L428.4 133.7 L430.5 132.4 L432.6 131.1 L434.7 129.8 L436.8 128.6 L438.9 127.3 L441.0 126.0 L443.1 124.8 L445.2 123.5 L447.3 122.3 L449.4 121.1 L451.5 119.9 L453.6 118.8 L455.7 117.6 L457.8 116.5 L459.9 115.4 L462.0 114.3 L464.1 113.3 L466.2 112.2 L468.3 111.2 L470.4 110.2 L472.5 109.3 L474.6 108.4 L476.7 107.5 L478.8 106.6 L480.9 105.8 L483.0 105.0 L485.1 104.3 L487.2 103.5 L489.3 102.8 L491.4 102.2 L493.5 101.6 L495.6 101.0 L497.7 100.5 L499.8 99.9 L501.9 99.5 L504.0 99.1 L506.1 98.7 L508.2 98.3 L510.3 98.0 L512.4 97.7 L514.5 97.5 L516.6 97.3 L518.7 97.2 L520.8 97.1 L522.9 97.0 L525.0 97.0 L527.1 97.0 L529.2 97.1 L531.3 97.2 L533.4 97.3 L535.5 97.5 L537.6 97.7 L539.7 98.0 L541.8 98.3 L543.9 98.7 L546.0 99.1 L548.1 99.5 L550.2 99.9 L552.3 100.5 L554.4 101.0 L556.5 101.6 L558.6 102.2 L560.7 102.8 L562.8 103.5 L564.9 104.3 L567.0 105.0 L569.1 105.8 L571.2 106.6 L573.3 107.5 L575.4 108.4 L577.5 109.3 L579.6 110.2 L581.7 111.2 L583.8 112.2 L585.9 113.3 L588.0 114.3 L590.1 115.4 L592.2 116.5 L594.3 117.6 L596.4 118.8 L598.5 119.9 L600.6 121.1 L602.7 122.3 L604.8 123.5 L606.9 124.8 L609.0 126.0 L611.1 127.3 L613.2 128.6 L615.3 129.8 L617.4 131.1 L619.5 132.4 L621.6 133.7 L623.7 135.0 L625.8 136.4 L627.9 137.7 L630.0 139.0 L632.1 140.3 L634.2 141.6 L636.3 143.0 L638.4 144.3 L640.5 145.6 L642.6 146.9 L644.7 148.2 L646.8 149.4 L648.9 150.7 L651.0 152.0 L653.1 153.2 L655.2 154.5 L657.3 155.7 L659.4 156.9 L661.5 158.1 L663.6 159.2 L665.7 160.4 L667.8 161.5 L669.9 162.6 L672.0 163.7 L674.1 164.7 L676.2 165.8 L678.3 166.8 L680.4 167.8 L682.5 168.7 L684.6 169.6 L686.7 170.5 L688.8 171.4 L690.9 172.2 L693.0 173.0 L695.1 173.7 L697.2 174.5 L699.3 175.2 L701.4 175.8 L703.5 176.4 L705.6 177.0 L707.7 177.5 L709.8 178.1 L711.9 178.5 L714.0 178.9 L716.1 179.3 L718.2 179.7 L720.3 180.0 L722.4 180.3 L724.5 180.5 L726.6 180.7 L728.7 180.8 L730.8 180.9 L732.9 181.0 L735.0 181.0 L737.1 181.0 L739.2 180.9 L741.3 180.8 L743.4 180.7 L745.5 180.5 L747.6 180.3 L749.7 180.0 L751.8 179.7 L753.9 179.3 L756.0 178.9 L758.1 178.5 L760.2 178.1 L762.3 177.5 L764.4 177.0 L766.5 176.4 L768.6 175.8 L770.7 175.2 L772.8 174.5 L774.9 173.7 L777.0 173.0 L779.1 172.2 L781.2 171.4 L783.3 170.5 L785.4 169.6 L787.5 168.7 L789.6 167.8 L791.7 166.8 L793.8 165.8 L795.9 164.7 L798.0 163.7 L800.1 162.6 L802.2 161.5 L804.3 160.4 L806.4 159.2 L808.5 158.1 L810.6 156.9 L812.7 155.7 L814.8 154.5 L816.9 153.2 L819.0 152.0 L821.1 150.7 L823.2 149.4 L825.3 148.2 L827.4 146.9 L829.5 145.6 L831.6 144.3 L833.7 143.0 L835.8 141.6 L837.9 140.3 L840.0 139.0" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<path d="M420 160 L420.0 139.0 L422.1 138.6 L424.2 138.1 L426.3 137.7 L428.4 137.2 L430.5 136.8 L432.6 136.4 L434.7 135.9 L436.8 135.5 L438.9 135.1 L441.0 134.7 L443.1 134.3 L445.2 133.8 L447.3 133.4 L449.4 133.0 L451.5 132.6 L453.6 132.3 L455.7 131.9 L457.8 131.5 L459.9 131.1 L462.0 130.8 L464.1 130.4 L466.2 130.1 L468.3 129.7 L470.4 129.4 L472.5 129.1 L474.6 128.8 L476.7 128.5 L478.8 128.2 L480.9 127.9 L483.0 127.7 L485.1 127.4 L487.2 127.2 L489.3 126.9 L491.4 126.7 L493.5 126.5 L495.6 126.3 L497.7 126.2 L499.8 126.0 L501.9 125.8 L504.0 125.7 L506.1 125.6 L508.2 125.4 L510.3 125.3 L512.4 125.2 L514.5 125.2 L516.6 125.1 L518.7 125.1 L520.8 125.0 L522.9 125.0 L525.0 125.0 L527.1 125.0 L529.2 125.0 L531.3 125.1 L533.4 125.1 L535.5 125.2 L537.6 125.2 L539.7 125.3 L541.8 125.4 L543.9 125.6 L546.0 125.7 L548.1 125.8 L550.2 126.0 L552.3 126.2 L554.4 126.3 L556.5 126.5 L558.6 126.7 L560.7 126.9 L562.8 127.2 L564.9 127.4 L567.0 127.7 L569.1 127.9 L571.2 128.2 L573.3 128.5 L575.4 128.8 L577.5 129.1 L579.6 129.4 L581.7 129.7 L583.8 130.1 L585.9 130.4 L588.0 130.8 L590.1 131.1 L592.2 131.5 L594.3 131.9 L596.4 132.3 L598.5 132.6 L600.6 133.0 L602.7 133.4 L604.8 133.8 L606.9 134.3 L609.0 134.7 L611.1 135.1 L613.2 135.5 L615.3 135.9 L617.4 136.4 L619.5 136.8 L621.6 137.2 L623.7 137.7 L625.8 138.1 L627.9 138.6 L630.0 139.0 L632.1 139.4 L634.2 139.9 L636.3 140.3 L638.4 140.8 L640.5 141.2 L642.6 141.6 L644.7 142.1 L646.8 142.5 L648.9 142.9 L651.0 143.3 L653.1 143.7 L655.2 144.2 L657.3 144.6 L659.4 145.0 L661.5 145.4 L663.6 145.7 L665.7 146.1 L667.8 146.5 L669.9 146.9 L672.0 147.2 L674.1 147.6 L676.2 147.9 L678.3 148.3 L680.4 148.6 L682.5 148.9 L684.6 149.2 L686.7 149.5 L688.8 149.8 L690.9 150.1 L693.0 150.3 L695.1 150.6 L697.2 150.8 L699.3 151.1 L701.4 151.3 L703.5 151.5 L705.6 151.7 L707.7 151.8 L709.8 152.0 L711.9 152.2 L714.0 152.3 L716.1 152.4 L718.2 152.6 L720.3 152.7 L722.4 152.8 L724.5 152.8 L726.6 152.9 L728.7 152.9 L730.8 153.0 L732.9 153.0 L735.0 153.0 L737.1 153.0 L739.2 153.0 L741.3 152.9 L743.4 152.9 L745.5 152.8 L747.6 152.8 L749.7 152.7 L751.8 152.6 L753.9 152.4 L756.0 152.3 L758.1 152.2 L760.2 152.0 L762.3 151.8 L764.4 151.7 L766.5 151.5 L768.6 151.3 L770.7 151.1 L772.8 150.8 L774.9 150.6 L777.0 150.3 L779.1 150.1 L781.2 149.8 L783.3 149.5 L785.4 149.2 L787.5 148.9 L789.6 148.6 L791.7 148.3 L793.8 147.9 L795.9 147.6 L798.0 147.2 L800.1 146.9 L802.2 146.5 L804.3 146.1 L806.4 145.7 L808.5 145.4 L810.6 145.0 L812.7 144.6 L814.8 144.2 L816.9 143.7 L819.0 143.3 L821.1 142.9 L823.2 142.5 L825.3 142.1 L827.4 141.6 L829.5 141.2 L831.6 140.8 L833.7 140.3 L835.8 139.9 L837.9 139.4 L840.0 139.0" fill="none" stroke="#e2577f" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="665" cy="160" r="7" fill="#8fbf2f"/><text x="676" y="196" font-size="14" fill="#5e8a12">Bu yerda toʻxtaydi φ* = 0.524</text>
+<text x="430" y="40" font-size="14" fill="#2f7fb8">K = 0.6: 0 bilan kesishadi → moslashadi</text>
+<text x="430" y="270" font-size="14" fill="#e2577f">K = 0.2: doim 0 dan yuqorida → farq oshib boradi</text>
+</svg><figcaption>Farqning tezligi 0 boʻlgan joyda farq toʻxtaydi. Tortishish K tugʻma farq Δω dan kichik boʻlsa, bunday joy yoʻq.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O‘zingiz harakatlantirib ko‘ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Tugʻma farq Δω ni 0.3 da turgizing, tortishish K ni tushirib-koʻtarib koʻring.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Faqat tortsa, baribir bir vaqtda yonadi! Farq 0 boʻladi!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Meva pashshasi</span>Rostdan? Oʻng tomondagi grafikda farq qayerda toʻxtashini koʻr. Va «ishorani teskari qilish»ni ham yoqib koʻr.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>K = 0.6 boʻlsa, 30 daraja farqda toʻxtayapti, 0 emas! Ishorani teskari qilsak, bir-birini itaradi va yarim aylanish qarama-qarshi ritm boʻladi.</div></div></div>
+  <div id="anim" data-hint="K를 0.3 아래로 내리면 차이가 멈추지 않고 계속 돕니다." data-alt="서로 맞춰 가는 두 박자 — 결합 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=2&K=0.6&spread=0.3">3D oʻyin maydonida shu qiymatlarni oʻzgartirib koʻring →</a>
+  <details class="fold"><summary>15 soniyali shorts bilan qayta koʻrish <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3-bob 15 soniyali shorts: savol, tajriba ekrani va raqamli subtitr uchta bloki"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu raqamlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Qarsak oxirida tomoshabinlar oʻz-oʻzidan «chap, chap, chap» ritmiga tushadi — chunki yonidagi ovozni eshitib, asta-sekin tuzatadilar. Bu qadam tutishib yurish bilan bir xil tamoyil.</p></div><div><h3>Amaliyotda</h3><p>1665-yilda Gyuygens devorga osilgan ikki soat devor tebranishi orqali bir-biri bilan ritmni moslashtirishini kuzatdi. Bugungi kunda elektr tarmogʻidagi generatorlar, uyali aloqa minoralari va dron yorugʻlik shoulari ham «biroz-biroz tuzatib moslashish» orqali ritmni tutadi.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>Haqiqiy chaqmoqqurtlar qarshi tomonning yorugʻligi «koʻringanda»gina ritmini tuzatadi (impuls bogʻlanish). Bu yerda esa soddalik uchun qarshi tomon burchagini doim bilib, silliq tortadi deb olingan. Yorugʻligi qisqa chaqmoqqurtlar uchun impuls bogʻlanish modeli yaqinroq.</p><p class="kicker" style="margin:6px 0 0">Impuls bogʻlanish modeli: Mirollo, R. E. &amp; Strogatz, S. H. (1990) Synchronization of pulse-coupled biological oscillators, SIAM J. Applied Mathematics 50(6)</p></div>
+  <div class="refs"><h3>Birga o‘qish uchun foydali maqolalar — laboratoriyaning boshqa sharhlari</h3><ul><li><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/3_fruitfly_minecraft_connectome.html">Meva pashshasi maxsus qism 3 Minecraftdagi meva pashshasi miyasi</a> <span>Chegaradan oshganda «otilib» yonadigan neyronlar — impuls bogʻlanishga oʻxshash model</span></li><li><a href="https://adminmrobo.github.io/optimization_3d_map/first_step_2.html">Optimallashtirish birinchi qadam ② Zavoddan sun'iy intellektgacha</a> <span>Differensial tenglama: hozirgi holat oʻzgarish tezligini belgilovchi formula</span></li></ul><p class="kicker" style="margin:4px 0 0">To‘liq ro‘yxat: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatlarni tekshirish</h2>
+  <p>Quyidagi kod bu bobdagi hisobni aynan ko‘chirilgan. Haqiqatda bajarilgan chiqish va rasm birga berilgan.</p>
+  <details class="fold"><summary>Darsning Python kodi bilan koʻrish (bilmasangiz ham boʻladi) <span class="sub">python/ch03_pair.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma’nosi</th></tr><tr><td><code>phi += dt * (dw - K * np.sin(phi))</code></td><td>Farq φ ni qadamma-qadam oʻzgartirish (4-bobdagi usul)</td></tr><tr><td><code>np.arcsin(dw / K)</code></td><td>Toʻxtaydigan farq φ* = asin(Δω ÷ K)</td></tr><tr><td><code>abs(dw) &lt;= K</code></td><td>Moslasha olishini aniqlash</td></tr></table>
+    <pre class="code"><code># 3-bob bogʻlanish — ikki kishi: dθ1/dt = ω1 + K sin(θ2 − θ1),  dθ2/dt = ω2 + K sin(θ1 − θ2)
+# Farq φ = θ2 − θ1 uchun dφ/dt = Δω − 2K sin φ. Bu kitobda «guruh oʻrtachasi» formulasi (K ÷ N) bilan mos kelishi uchun ikki kishida K ÷ 2 tortiladi:
+#   dθ1/dt = ω1 + (K/2) sin(θ2 − θ1)  →  dφ/dt = Δω − K sin φ.  |Δω| ≤ K boʻlsa φ* = asin(Δω ÷ K) da toʻxtaydi
+# Ishga tushirish: python ch03_pair.py  →  ch03_pair.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def run(dw, K, phi0=2.5, T=20, dt=1 / 30):
+    phi, out = phi0, []
+    for _ in range(int(T / dt)):
+        phi += dt * (dw - K * np.sin(phi)); out.append(phi)
+    return np.array(out)
+dw = 0.3
+for K in (0.6, 1.2, 0.2):
+    if abs(dw) &lt;= K:
+        star = np.arcsin(dw / K)
+        print(f&quot;Δω = {dw}, K = {K}: moslashdi. Qolgan farq φ* = asin({dw}/{K}) = {star:.4f} radian = {np.degrees(star):.1f} daraja&quot;
+              f&quot; (davr 1 soniya boʻlsa {star / (2 * np.pi):.3f} soniya kechikib)&quot;)
+    else:
+        print(f&quot;Δω = {dw}, K = {K}: |Δω| &gt; K boʻlgani uchun moslashmaydi (farq doim aylanadi)&quot;)
+sim = run(dw, 0.6)[-1]
+print(f&quot;Simulyatsiyada 20 soniyadan keyin φ = {sim:.4f} (nazariy 0.5236)&quot;)
+bad = run(dw, -0.6)[-1] % (2 * np.pi)
+print(f&quot;Ishorani teskari (K = −0.6) qilsak 20 soniyadan keyin φ = {bad:.4f} → π yaqinida: bir-birini itarib qarama-qarshi ritm&quot;)
+
+t = np.arange(1, 601) / 30
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for K, col in ((1.2, &quot;#2e9d6a&quot;), (0.6, &quot;#2f7fb8&quot;), (0.2, &quot;#e2577f&quot;), (-0.6, &quot;#8a6fd1&quot;)):
+    a1.plot(t, run(dw, K), color=col, label=f&quot;K = {K}&quot;)
+a1.set_xlabel(&quot;time (s)&quot;); a1.set_ylabel(&quot;phase gap φ (rad)&quot;); a1.legend(fontsize=8); a1.set_title(&quot;Two fireflies, Δω = 0.3&quot;)
+ph = np.linspace(-np.pi, np.pi, 400)
+for K, col in ((1.2, &quot;#2e9d6a&quot;), (0.6, &quot;#2f7fb8&quot;), (0.2, &quot;#e2577f&quot;)):
+    a2.plot(ph, dw - K * np.sin(ph), color=col, label=f&quot;K = {K}&quot;)
+a2.axhline(0, color=&quot;#1b2430&quot;, lw=1); a2.set_xlabel(&quot;phase gap φ&quot;); a2.set_ylabel(&quot;dφ/dt&quot;); a2.legend(fontsize=8)
+a2.set_title(&quot;Locks where the curve crosses 0&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_pair.png&quot;)
+</code></pre>
+    <h3>Ishga tushirilganda chiqadigan natija</h3>
+    <div class="out">Δω = 0.3, K = 0.6: moslashdi. Qolgan farq φ* = asin(0.3/0.6) = 0.5236 radian = 30.0 daraja (davr 1 soniya boʻlsa 0.083 soniya kechikib)
+Δω = 0.3, K = 1.2: moslashdi. Qolgan farq φ* = asin(0.3/1.2) = 0.2527 radian = 14.5 daraja (davr 1 soniya boʻlsa 0.040 soniya kechikib)
+Δω = 0.3, K = 0.2: |Δω| > K boʻlgani uchun moslashmaydi (farq doim aylanadi)
+Simulyatsiyada 20 soniyadan keyin φ = 0.5243 (nazariy 0.5236)
+Ishorani teskari (K = −0.6) qilsak 20 soniyadan keyin φ = 3.6652 → π yaqinida: bir-birini itarib qarama-qarshi ritm</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch03_pair.ipynb">Colab da darhol ishga tushirish (oʻrnatmasdan) →</a></p>
+  <figure class="result"><img src="img/py/ch03_pair.webp" alt="Bir-biriga moslashib boradigan ikki ritm — bogʻlanish Python natijasi grafigi" loading="lazy"><figcaption class="kicker">python/ch03_pair.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI ga yozdirish uchun</h2>
+  <div class="prompt"><h3>Kod yozdiradigan so‘rov</h3><button class="btn copy">So‘rovni nusxalash</button><pre>Python (numpy, matplotlib) da «ikki chaqmoqqurt ritmini moslash»ni hisoblaydigan kod yozing.
+- Har biri tezligi = ω + (K ÷ 2) × sin(qarshi θ − oʻz θ). Shunda farq φ = θ2 − θ1 ning tezligi Δω − K × sin φ boʻladi.
+- Δω = 0.3 va K = 0.6, 1.2, 0.2 boʻlganda, |Δω| ≤ K boʻlsa toʻxtaydigan farq φ* = asin(Δω ÷ K) ni radianda (toʻrtinchi xona) va darajada chiqaring, aks holda moslashmasligini chiqaring.
+- φ0 = 2.5 dan dt = 1/30 soniya bilan 20 soniya davomida φ ni qadamma-qadam oʻzgartirib, oxirgi φ ni chiqaring (K = 0.6).
+- K ni −0.6 (ishora teskari) qilib, 20 soniyadan keyin φ ning 2π ga boʻlgandagi qoldigʻini chiqaring.
+- Grafik: chapda K = 1.2, 0.6, 0.2, −0.6 uchun φ(t), oʻngda φ ga qarab Δω − K sin φ egri chizigʻi. Grafik yozuvlari ingliz tilida boʻlsin.</pre></div>
+  <div class="aicheck"><h3>AI hukm burchagi — AI yozgan kodda avval shularni tekshiring</h3><ol><li>sin(θqarshi − θmen) oʻrniga sin(θmen − θqarshi) ishlatyapsizmi — ishora teskari boʻlsa bir-birini itarib yarim aylanish (π) qarama-qarshi ritm boʻladi. 20 soniyadan keyin φ 0.52 emas, 3.67 atrofida chiqadi.</li><li>sin ishlatmay (θqarshi − θmen) ni toʻgʻridan-toʻgʻri olyapsizmi — bir aylanishdan oshsa farq 6.28 ga sakrab, allaqachon mos kelgan ikkisini teskari tomonga kuchli tortadi.</li><li>Moslashsa farq 0 boʻladi deb chiqaryapsizmi — tugʻma farq boʻlsa φ* = 0.5236 (30 daraja) qolishi toʻgʻri.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi roʻyxat bunday kod yozishda odatda uchraydigan xatolar turidir. Haqiqatan tekshirish uchun sun'iy intellekt yozgan kodni <code>ai.py</code> nomi bilan saqlab, <a href="python/check_ai.py">check_ai.py</a> orqali etalon qiymatlar bilan solishtiring: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. |Δω| ≤ K라야 하니 K = 0.3부터 됩니다. 이때 φ* = asin(1) = 90도, 아슬아슬하게 맞춥니다." data-wrong="sin φ*= Δω ÷ K가 1을 넘으면 답이 없어요. Δω ÷ K ≤ 1이 되는 K를 찾아보세요."><b>Savol 1. Δω = 0.3 boʻlganda ikki kishi ritmni moslashtira oladigan eng kichik K qancha?</b><div class="opts"><button class="opt" data-ok="0">0.15</button><button class="opt" data-ok="1">0.3</button><button class="opt" data-ok="0">0.6</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. asin(0.25) = 0.2527 라디안 = 14.5도. 세게 당길수록 차이가 줄어듭니다." data-wrong="sin φ* = 0.3 ÷ 1.2 = 0.25예요. 그 각도는?"><b>Savol 2. Δω = 0.3, K = 1.2 boʻlganda moslashgan ikki kishining faza farqi qancha?</b><div class="opts"><button class="opt" data-ok="0">30 daraja</button><button class="opt" data-ok="1">14.5 daraja</button><button class="opt" data-ok="0">0 daraja</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 앞선 쪽을 더 앞으로, 뒤진 쪽을 더 뒤로 밀어 π만큼 벌어집니다." data-wrong="상대가 앞서 있을 때 내가 늦춰지면 차이는 어떻게 될까요?"><b>3-savol. sin(θ_boshqa − θ_men) belgisini teskari yozsak?</b><div class="opts"><button class="opt" data-ok="0">Tezroq moslashadi</button><button class="opt" data-ok="1">Bir-birini itarib, yarim davrga siljiydi</button><button class="opt" data-ok="0">Hech narsa oʻzgarmaydi</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">Bosma faoliyat varaqasi (3 savol · tajriba jadvali · AI natija jadvali · oʻqituvchi javoblari) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Ikki chivinning qoidasini tenglama bilan yozdik. Ammo bu tenglama faqat «tezlik»ni aytadi, 10 soniyadan keyin burchak qancha boʻlishini darhol aytmaydi. Keyingi bobda tezlik boʻyicha qadam-baqadam hisoblash usulini koʻramiz.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← Oldingi bob</small>2-bob Yorugʻlik egri chizigʻi</a><a class="next" href="ch04.html"><small>Keyingi bob →</small>4-bob Eyler usuli</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Bogʻlangan ossillyatorlar</dt><dd>Har biri oʻz taktiga ega boʻlgan, bir-birining holatini kuzatib taktini tuzatadigan tizim</dd><dt>Faza qulflanishi</dt><dd>Tugʻma takti turlicha boʻlsa ham, doimiy farq φ* bilan birga aylanish holati</dd><dt>Arksinus</dt><dd>Sinus qiymati maʼlum boʻlganda burchakni teskari topadigan funksiya asin</dd></dl>
+  <p class="kicker">Barcha boblardagi tushunchalar va bog‘lanishlar <a href="index.html#export">bosh sahifadagi paketdan</a> olinishi mumkin.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian", "uz": "Radian"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:method/star", "type": "Method", "label": {"ko": "STaR", "en": "Self-Taught Reasoner"}, "page": "ch03", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정답에 닿은 자기 풀이만 골라 다시 학습하기를 반복"}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/pretrained-lm", "type": "Topic", "label": {"ko": "사전학습 언어 모델", "en": "Pretrained language models"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/star", "p": "lab:broader", "o": "lab:topic/pretrained-lm", "anchor": "#python", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 서로 맞춰 가는 두 박자 — 결합 · 반딧불이 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"반딧불이 수학 연구실 · creature_math_05_firefly","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/radian"},{"@id":"lab:method/star"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:method/star","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"STaR","@language":"ko"},{"@value":"Self-Taught Reasoner","@language":"en"}],"skos:definition":[{"@value":"정답에 닿은 자기 풀이만 골라 다시 학습하기를 반복","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/pretrained-lm"}],"skos:broader":[{"@id":"lab:topic/pretrained-lm"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/pretrained-lm","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사전학습 언어 모델","@language":"ko"},{"@value":"Pretrained language models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "3-bob Bir-biriga moslashib boradigan ikki ritm — bogʻlanish · Chaqmoqqurtlar matematika laboratoriyasi", "number": "03", "series": "Chaqmoqqurt matematika laboratoriyasi · creature_math_05_firefly", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/radian", "lab:method/star", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 서로 맞춰 가는 두 박자 — 결합 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "title_ko": "3장 서로 맞춰 가는 두 박자 — 결합 · 반딧불이 수학 연구실", "series_ko": "반딧불이 수학 연구실 · creature_math_05_firefly", "suggestedCitation_ko": "안상선 (2026). 3장 서로 맞춰 가는 두 박자 — 결합 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "language": ["uz"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT Image · Dvigatel <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

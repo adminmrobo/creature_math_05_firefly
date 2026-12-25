@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương cuối · Bãi luyện tập thực chiến · Phòng thí nghiệm toán đom đóm</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Trung tâm điều khiển đèn lễ hội, viện nghiên cứu nhịp tim, chỉ huy show drone — bãi luyện tập điều hành đồng bộ đom đóm trong doanh nghiệp ảo">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Bãi luyện tập thực chiến · Phòng thí nghiệm toán đom đóm">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương">
+  <a href="../index.html">Trang chủ</a><a href="../ch01.html">1 Pha</a><a href="../ch02.html">2 Đường cong sáng</a><a href="../ch03.html">3 Kết nối</a><a href="../ch04.html">4 Phương pháp Euler</a><a href="../ch05.html">5 Chỉ số trật tự</a><a href="../ch06.html">6 Ngưỡng Kuramoto</a><a href="../ch07.html">7 Tắt dần mũ</a><a href="./" class="on">Bãi luyện chương cuối</a><a href="../playground.html">Sân chơi</a>
+</nav>
+<div class="kicker">Phòng thí nghiệm toán đom đóm · chương cuối</div>
+<h1>Bãi luyện tập thực chiến — điều hành doanh nghiệp ảo bằng toán đom đóm</h1>
+<p class="lead">Bạn tự dùng các phép tính đã học ở ba doanh nghiệp ảo. Hộp xanh là <b>điều kiện môi trường</b> không đổi được, hộp xanh dương là <b>quyết định</b> bạn đặt. Nhiệm vụ chỉ được chấm sau khi bạn tự chỉnh giá trị.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#festival" data-tab="festival">① Trung tâm điều khiển đèn lễ hội</a>
+  <a href="#heart" data-tab="heart">② Viện nghiên cứu nhịp tim</a>
+  <a href="#drone" data-tab="drone">③ Chỉ huy show drone</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Điều cả ba cảnh cùng hỏi</h2>
+  <p>Cả ba nơi đều cho thấy “kéo càng mạnh càng tốt” chỉ đúng một nửa. Đèn lễ hội vừa vượt ngưỡng 2γ thì r còn thấp, trông không đẹp; muốn đủ thì cần ngân sách điện. Ở viện nghiên cứu nhịp tim, nhịp chỉ vừa khớp (Δω ≈ K) thì trễ gần 90 độ, rất nguy hiểm. Ở show drone, tăng lực kéo khiến khớp nhanh hơn, nhưng khi tích của khoảng thời gian truyền dt và K vượt 2 thì nhịp rung lắc và không bao giờ khớp. Để quyết định, cần xem cùng lúc ngưỡng (Chương 6), độ lệch còn lại asin(Δω ÷ K) (Chương 3), điều kiện bước dt × K &lt; 2 (Chương 4), và thời gian cần ln 100 ÷ K (Chương 7).</p>
+  <p class="relax">Các con số trong bãi này là ví dụ giáo dục. Không phải khuyến nghị cho thiết bị chiếu sáng, thiết bị y tế hay vận hành drone thực tế. Mô hình được đơn giản hóa như đã nêu ở từng chương (trường trung bình với phân bố nhịp dạng Lorentz, hai dao động khóa pha, và xấp xỉ đường thẳng khi gần khớp). Điều hòa nhịp tim thực tế phức tạp hơn nhiều và cần phán đoán của nhân viên y tế.</p>
+</div>
+
+<footer class="foot">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Kết quả chỉ được lưu trên tab này, không lưu lại.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Tiến sĩ', '../img/cast/doctor.png', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.png', 'bot'], fly: ['Ruồi giấm', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Haru', '../img/cast/haru.png', ''], sia: ['Sia', '../img/cast/sia.png', ''], moa: ['Moa', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const TAU = Math.PI * 2, deg = x => x * 180 / Math.PI;
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Biểu đồ ${ylabel}"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="15" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="15" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="15" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="15" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="15" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="15" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 축제 조명 관제실 (6장 문턱·5장 r) ──────────────────────
+const TARGET_R = 0.9;
+const rOf = (K, g) => K > 2 * g ? Math.sqrt(1 - 2 * g / K) : 0;
+const FEST = {
+  id: 'festival', title: '① Trung tâm điều khiển đèn lễ hội', learn: [['../ch06.html', 'Ngưỡng Kuramoto Chương 6'], ['../ch05.html', 'Chỉ số trật tự Chương 5']],
+  situation: `Treo 400 đèn không dây hình đom đóm trên bờ sông lễ hội. Mỗi đèn được tạo với nhịp hơi khác nhau (độ lan γ), và chúng trao đổi tín hiệu (độ mạnh K) để khớp nhau. Để khán giả cảm nhận là “sáng cùng lúc”, chỉ số trật tự r phải đạt ít nhất ${TARGET_R}. Mỗi đơn vị tín hiệu 1 tiêu tốn 80 W điện, và ngân sách đã định sẵn. Với cài đặt hiện tại (K = 0,2), đèn vẫn lộn xộn.`,
+  env: [{ k: 'g', label: 'Độ lan nhịp γ (rad/giây)', min: 0.05, max: 0.3, step: 0.01, v: 0.12, d: 2 },
+        { k: 'budget', label: 'Ngân sách điện (W)', min: 80, max: 320, step: 10, v: 160, d: 0 }],
+  dec: [{ k: 'K', label: 'Độ mạnh tín hiệu K', min: 0, max: 4, step: 0.02, v: 0.2, d: 2 }],
+  compute(v) {
+    const r = rOf(v.K, v.g), P = 80 * v.K, ok = r >= TARGET_R && P <= v.budget, Kneed = 2 * v.g / (1 - TARGET_R ** 2);
+    const xs = [], ys = [], ps = []; for (let K = 0; K <= 4.0001; K += 0.02) { xs.push(K); ys.push(rOf(K, v.g)); ps.push(80 * K); }
+    return {
+      res: { r, P, ok, Kneed },
+      cards: [
+        { l: `Chỉ số trật tự r (tối thiểu ${TARGET_R})`, v: f(r, 3), good: r >= TARGET_R },
+        { l: 'Ngưỡng 2γ', v: f(2 * v.g, 2), good: v.K > 2 * v.g },
+        { l: `Điện (ngân sách ${v.budget} W)`, v: f(P, 0) + ' W', good: P <= v.budget },
+        { l: `K cần cho r ${TARGET_R} = 2γ ÷ (1 − r²)`, v: f(Kneed, 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ys }], xmin: 0, xmax: 4, ymin: 0, ymax: 1, bands: [[Kneed, Math.min(4, v.budget / 80), '#2e9d6a']],
+        vlines: [{ x: 2 * v.g, c: '#e2577f', t: 'Ngưỡng 2γ' }], marks: [{ x: v.K, y: r, c: '#1b2430', t: 'Lựa chọn của tôi r ' + f(r, 2) }], xlabel: 'Độ mạnh tín hiệu K', ylabel: 'r = √(1 − 2γ ÷ K) · Xanh = đạt cả mục tiêu và ngân sách' }),
+      g1c: `Cấu trúc: đến ngưỡng ${f(2 * v.g, 2)} thì r = 0, vượt qua thì tăng dốc rồi chậm dần tiến về 1. Để đạt r ${TARGET_R} cần gấp ${f(1 / (1 - TARGET_R ** 2), 1)} lần ngưỡng.`,
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ps }], xmin: 0, xmax: 4, ymin: 0, ymax: 330, vlines: [{ x: v.budget / 80, c: '#2e9d6a', t: 'Giới hạn ngân sách' }], marks: [{ x: v.K, y: P, c: '#e2577f', t: f(P, 0) + ' W' }], xlabel: 'Độ mạnh tín hiệu K', ylabel: 'Điện (W)' }),
+      g2c: `Chi phí: điện = 80 W × K. Với ngân sách ${v.budget} W thì K tối đa là ${f(v.budget / 80, 2)}.`,
+      talk: [
+        ['doctor', ok ? `r = ${f(r, 3)}, điện ${f(P, 0)} W, đạt cả hai.` : r < TARGET_R ? (v.K <= 2 * v.g ? `K ${f(v.K, 2)} thấp hơn ngưỡng ${f(2 * v.g, 2)}. Dù chờ bao lâu đèn cũng lộn xộn.` : `Đã vượt ngưỡng nhưng r ${f(r, 2)} chỉ là “tạm được” trong mắt khán giả. Cần nâng K lên ${f(Kneed, 2)}.`) : `r đã đủ nhưng điện vượt ngân sách ${f(P - v.budget, 0)} W. Hãy hạ K xuống khoảng ${f(Kneed, 2)}.`],
+        ['moa', `Báo cáo: √(1 − ${f(2 * v.g, 2)} ÷ ${f(v.K, 2)}) = ${f(r, 3)}, và điện là 80 × ${f(v.K, 2)} = ${f(P, 0)} W.`],
+        ['fly', ok ? 'Tốt. Nhưng đêm nay nóng, nhịp đèn lan rộng hơn (γ↑) thì sao? Hãy tăng γ lên 1,5 lần.' : 'Chỉ cần vượt ngưỡng là đủ đúng không? Hãy thử K chỉ lớn hơn 2γ một chút.'],
+        ['bot', 'Cứ đặt cường độ tối đa là r = 1 chắc chắn!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Để khán giả cảm nhận một nhịp', s: `r từ ${TARGET_R} trở lên, điện trong ngân sách`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Quan sát bẫy: vượt ngưỡng sát nút', s: 'Đặt K lớn hơn ngưỡng 2γ nhưng không quá 1,2 lần ngưỡng, và xem r dưới 0,45', check: (v, r) => v.K > 2 * v.g && v.K <= 2.4 * v.g && r.r < 0.45 },
+    { t: 'Khi điều kiện thay đổi: đêm nóng', s: 'Tăng độ lan nhịp γ lên ít nhất 1,5 lần so với lần đầu thành công, giữ ngân sách và khớp lại nhiệm vụ đầu tiên', check: (v, r, st) => !!st.m1 && v.g >= st.m1.g * 1.5 - 1e-9 && v.budget === st.m1.budget && r.ok },
+  ],
+};
+
+// ── 장면 ② 심장 박동 연구소 (3장 결합·1장 위상) ──────────────────────
+const HEART = {
+  id: 'heart', title: '② Viện nghiên cứu nhịp tim', learn: [['../ch03.html', 'Chương 3 kết nối'], ['../ch01.html', 'Chương 1 pha']],
+  situation: 'Khối tế bào cơ tim trong đĩa nuôi tự đập khoảng 0,86 giây một lần. Nhóm nghiên cứu muốn dùng thiết bị kích thích điện (nhịp 0,80 giây) để đưa tế bào này vào cùng nhịp. Kích thích mạnh (K) thì khớp tốt, nhưng tế bào có thể bị tổn thương nên có giới hạn, và nếu độ trễ còn lại (φ*) sau khi khớp vượt 20 độ thì phép đo sẽ bị nhiễu. Với cường độ kích thích hiện tại (0,3) nhịp vẫn chưa khớp.',
+  env: [{ k: 'Th', label: 'Nhịp tự thân của tế bào (giây)', min: 0.7, max: 1.0, step: 0.005, v: 0.86, d: 3 },
+        { k: 'Tp', label: 'Chu kỳ kích thích (giây)', min: 0.7, max: 1.0, step: 0.005, v: 0.80, d: 3 },
+        { k: 'Kmax', label: 'Giới hạn an toàn (cường độ kích thích)', min: 1, max: 5, step: 0.1, v: 3, d: 1 }],
+  dec: [{ k: 'K', label: 'Cường độ kích thích K', min: 0, max: 5, step: 0.02, v: 0.3, d: 2 }],
+  compute(v) {
+    const dw = TAU * Math.abs(1 / v.Tp - 1 / v.Th), lock = dw <= v.K, lag = lock ? Math.asin(dw / v.K) : NaN;
+    const ok = lock && deg(lag) <= 20 && v.K <= v.Kmax, beat = dw > 0 ? TAU / dw : Infinity, Kneed = dw / Math.sin(20 * Math.PI / 180);
+    const xs = [], ys = []; for (let p = -Math.PI; p <= Math.PI + 1e-9; p += Math.PI / 60) { xs.push(p); ys.push(dw - v.K * Math.sin(p)); }
+    const kx = [], ky = []; for (let K = 0.02; K <= 5.0001; K += 0.02) { kx.push(K); ky.push(K >= dw ? deg(Math.asin(dw / K)) : 95); }
+    return {
+      res: { dw, lock, lag, ok, Kneed },
+      cards: [
+        { l: 'Chênh lệch bẩm sinh Δω = 2π|1/T_kích − 1/T_tế bào|', v: f(dw, 3), good: true },
+        { l: 'Đã khớp? (Δω ≤ K)', v: lock ? 'Có' : 'Không', good: lock },
+        { l: 'Độ trễ còn lại φ* (dưới 20 độ)', v: lock ? f(deg(lag), 1) + 'độ' : '—', good: lock && deg(lag) <= 20 },
+        { l: `Cường độ kích thích (giới hạn ${f(v.Kmax, 1)})`, v: f(v.K, 2), good: v.K <= v.Kmax },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: -Math.PI, xmax: Math.PI, ymin: -5, ymax: 5, zero: true, marks: lock ? [{ x: lag, y: 0, c: '#2e9d6a', t: 'φ* ' + f(deg(lag), 1) + 'độ' }] : [], xlabel: 'Lệch pha φ (radian)', ylabel: 'Tốc độ lệch Δω − K sin φ' }),
+      g1c: lock ? `Cấu trúc: Đường cong chạm 0 ở đâu thì độ lệch dừng lại. Hiện tại φ* = asin(${f(dw, 3)} ÷ ${f(v.K, 2)}) = ${f(lag, 3)} radian.` : `Cấu trúc: Đường cong luôn nằm trên 0 nên độ lệch cứ lớn dần. Nếu không khớp, nhịp sẽ trùng nhau mỗi ${f(beat, 1)} giây một lần (chương 1).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }], xmin: 0, xmax: 5, ymin: 0, ymax: 95, vlines: [{ x: v.Kmax, c: '#e2577f', t: 'Giới hạn an toàn' }, { x: dw, c: '#8a6fd1', t: 'Δω' }], marks: [{ x: v.K, y: lock ? deg(lag) : 95, c: '#1b2430', t: 'Lựa chọn của bạn' }], xlabel: 'Cường độ kích thích K', ylabel: 'Độ trễ còn lại φ* (độ)' }),
+      g2c: `Thành tích: Để khớp với độ trễ dưới 20 độ, cần K ≥ Δω ÷ sin 20° = ${f(Kneed, 2)}. Ngay trên Δω, độ trễ gần 90 độ.`,
+      talk: [
+        ['doctor', ok ? `Đã khớp với độ trễ ${f(deg(lag), 1)} độ trong giới hạn an toàn.` : !lock ? `Vì K ${f(v.K, 2)} nhỏ hơn Δω ${f(dw, 3)} nên không khớp được.` : v.K > v.Kmax ? `Đã khớp, nhưng cường độ ${f(v.K, 2)} vượt giới hạn an toàn ${f(v.Kmax, 1)}.` : `Đã khớp nhưng độ trễ là ${f(deg(lag), 1)} độ. Hãy tăng K lên trên ${f(Kneed, 2)}.`],
+        ['haru', `Báo cáo. 2π × |1/${f(v.Tp, 3)} − 1/${f(v.Th, 3)}| = ${f(dw, 3)}, và ${lock ? `asin(${f(dw / v.K, 3)}) = ${f(deg(lag), 1)}도 늦게 따라옵니다` : '아직 박자가 미끄러집니다'}.`],
+        ['fly', ok ? 'Nếu tế bào chậm lại sau một ngày (0,9 giây) thì sao? Thử đổi nhịp tế bào xem.' : 'Chỉ cần khớp thôi mà. Thử làm K lớn hơn Δω một chút.'],
+        ['bot', lock ? 'Đã khớp nên độ trễ là 0 độ!' : 'Chờ một lát là tự khớp!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Khớp nhịp an toàn', s: 'Khớp, độ trễ còn lại dưới 20 độ, cường độ trong giới hạn an toàn', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Quan sát bẫy: Khớp sát nút', s: 'Đặt K lớn hơn Δω nhưng không quá 1,1 lần Δω, để xem độ trễ vượt 65 độ', check: (v, r) => r.lock && v.K <= 1.1 * r.dw && deg(r.lag) > 65 },
+    { t: 'Khi điều kiện thay đổi: nếu nhịp tế bào đổi', s: 'Đổi nhịp tự nhiên của tế bào ít nhất 0,02 giây so với lần thành công đầu, giữ nguyên giới hạn an toàn, rồi khớp lại nhiệm vụ đầu tiên', check: (v, r, st) => !!st.m1 && Math.abs(v.Th - st.m1.Th) >= 0.02 - 1e-9 && v.Kmax === st.m1.Kmax && r.ok },
+  ],
+};
+
+// ── 장면 ③ 드론 쇼 지휘소 (4장 오일러·7장 지수 감쇠) ──────────────────────
+const DRONE = {
+  id: 'drone', title: '③ Trạm chỉ huy biểu diễn flycam', learn: [['../ch04.html', 'Chương 4 Phương pháp Euler'], ['../ch07.html', 'Chương 7 Suy giảm mũ']],
+  situation: 'Để 500 máy bay không người lái cùng nhấp nháy đèn, sau khi cất cánh phải giảm độ lệch nhịp (ban đầu 1 radian) xuống 0,01 radian trong thời hạn. Mỗi bước thời gian dt, máy bay nhận nhịp chung của đàn một lần và điều chỉnh một lượng K (một bước Euler của chương 4). Liên lạc càng thường xuyên, pin càng hao. Với thiết lập hiện tại (K = 0,5), đã vượt thời hạn xa.',
+  env: [{ k: 'deadline', label: 'Thời hạn (giây)', min: 1, max: 10, step: 0.5, v: 4, d: 1 },
+        { k: 'rate', label: 'Giới hạn liên lạc (số lần mỗi giây)', min: 2, max: 30, step: 1, v: 10, d: 0 }],
+  dec: [{ k: 'K', label: 'Cường độ điều chỉnh K', min: 0.1, max: 12, step: 0.05, v: 0.5, d: 2 },
+        { k: 'dt', label: 'Khoảng thời gian liên lạc dt (giây)', min: 0.02, max: 1, step: 0.01, v: 0.2, d: 2 }],
+  compute(v) {
+    const q = 1 - v.K * v.dt, a = Math.abs(q), stable = a < 1, smooth = q >= 0;
+    const steps = stable ? Math.ceil(Math.log(0.01) / Math.log(a)) : Infinity, T = steps * v.dt, ideal = Math.log(100) / v.K;
+    const ok = stable && smooth && T <= v.deadline && 1 / v.dt <= v.rate + 1e-9;
+    const xs = [], ys = []; let d = 1; for (let i = 0; i <= 60; i++) { const t = i * v.dt; if (t > 10) break; xs.push(t); ys.push(Math.log10(Math.max(1e-3, Math.min(10, Math.abs(d))))); d *= q; }
+    const kx = [], ky = [], ki = []; for (let K = 0.1; K <= 12.0001; K += 0.05) { const aa = Math.abs(1 - K * v.dt); kx.push(K); ky.push(aa < 1 ? Math.min(12, Math.ceil(Math.log(0.01) / Math.log(aa)) * v.dt) : 12); ki.push(Math.min(12, Math.log(100) / K)); }
+    return {
+      res: { stable, smooth, T, ok },
+      cards: [
+        { l: `Thời gian đạt 1/100 (thời hạn ${f(v.deadline, 1)} giây)`, v: stable ? f(T, 2) + 'G' : 'Không khớp', good: stable && T <= v.deadline },
+        { l: 'Tỷ lệ còn lại mỗi bước 1 − K × dt', v: f(q, 2), good: smooth && stable },
+        { l: `Số lần liên lạc (tối đa ${v.rate} lần mỗi giây)`, v: f(1 / v.dt, 1) + 'lần', good: 1 / v.dt <= v.rate + 1e-9 },
+        { l: 'Thời gian lý tưởng (dt → 0) ln 100 ÷ K', v: f(ideal, 2) + 'G', good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: stable ? '#2f7fb8' : '#e2577f', y: ys }], xmin: 0, xmax: Math.max(xs[xs.length - 1], 0.5), ymin: -3, ymax: 1, vlines: [{ x: Math.min(v.deadline, Math.max(xs[xs.length - 1], 0.5)), c: '#2e9d6a', t: 'Thời hạn' }], xlabel: 'Thời gian (giây)', ylabel: 'log₁₀(lệch nhịp): −2 = 0,01 radian' }),
+      g1c: stable ? (smooth ? `Cấu trúc: Mỗi bước giảm ${f(q, 2)} lần nên trên thang log là một bậc thang thẳng (chương 7).` : `Cấu trúc: Tỷ lệ còn lại âm (${f(q, 2)}) nên dấu đổi ở mỗi bước và dao động. Tuy có giảm nhưng đèn của máy bay nhấp nháy so le.`) : `Cấu trúc: |1 − K × dt| = ${f(a, 2)} ≥ 1 nên lệch nhịp tăng ở mỗi bước (dao động ở chương 4).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }, { c: '#8a96a3', y: ki }], xmin: 0.1, xmax: 12, ymin: 0, ymax: 12, vlines: [{ x: 2 / v.dt, c: '#e2577f', t: 'K × dt = 2' }], marks: [{ x: v.K, y: Math.min(12, stable ? T : 12), c: '#1b2430', t: 'Lựa chọn của bạn' }], xlabel: 'Cường độ điều chỉnh K', ylabel: 'Thời gian đạt 1/100 (giây) · Xám = ln 100 ÷ K' }),
+      g2c: `Thành tích: Tăng K thì nhanh hơn, nhưng khi K × dt vượt 1 thì dao động, vượt 2 (K > ${f(2 / v.dt, 1)}) thì không bao giờ khớp.`,
+      talk: [
+        ['doctor', ok ? `Đã khớp sau ${f(T, 2)} giây và không dao động.` : !stable ? `K × dt = ${f(v.K * v.dt, 2)} đã vượt 2. Mỗi lần điều chỉnh lại vọt sang phía đối diện xa hơn.` : !smooth ? `Tuy có khớp nhưng dấu đổi ở mỗi bước nên đèn nhấp nháy (K × dt > 1).` : 1 / v.dt > v.rate ? `Phải liên lạc ${f(1 / v.dt, 1)} lần mỗi giây, vượt giới hạn ${v.rate} lần.` : `Mất ${f(T, 2)} giây, vượt thời hạn ${f(v.deadline, 1)} giây. Thử tăng K.`],
+        ['sia', `Báo cáo. Mỗi bước nhân ${f(q, 3)} lần, và đến 0,01 thì ${stable ? steps + '걸음 × ' + f(v.dt, 2) + '초 = ' + f(T, 2) + '초' : '닿지 못합니다'}.`],
+        ['fly', ok ? 'Nếu thời hạn giảm một nửa thì sao? Thử đổi thời hạn xuống một nửa.' : 'Đẩy K lên tận cùng thì nhanh nhất đúng không? Thử tăng xem.'],
+        ['bot', 'Khoảng liên lạc càng dài thì pin càng tiết kiệm! Đặt dt là 1 giây!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Trong thời hạn, không dao động', s: 'Đạt 1/100 trong thời hạn, 1 − K × dt ≥ 0, trong giới hạn liên lạc', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Quan sát bẫy: Điều chỉnh quá mạnh', s: 'Giữ nguyên khoảng liên lạc và tăng K để thấy K × dt vượt 2 và không bao giờ khớp', check: (v, r) => !r.stable },
+    { t: 'Khi điều kiện thay đổi: thời hạn giảm một nửa', s: 'Giảm thời hạn xuống dưới một nửa lần thành công đầu, giữ nguyên giới hạn liên lạc, rồi khớp lại nhiệm vụ đầu tiên', check: (v, r, st) => !!st.m1 && v.deadline <= st.m1.deadline / 2 + 1e-9 && v.rate === st.m1.rate && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { festival: FEST, heart: HEART, drone: DRONE };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || FEST;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Điều kiện môi trường (xanh lá)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Quyết định của bạn (xanh dương)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Nhiệm vụ</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Xem lại nơi đã học: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Khi bạn trực tiếp di chuyển giá trị, phần đánh giá sẽ bắt đầu.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'festival'); const S = SCENES[id] || FEST, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

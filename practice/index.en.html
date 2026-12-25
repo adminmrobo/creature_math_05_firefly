@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final chapter · practice workshop · firefly math lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="A practice workshop where you run the firefly synchronization math yourself in three virtual businesses: a festival lighting control room, a heartbeat lab, and a drone show command post">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Practice workshop · firefly math lab">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list">
+  <a href="../index.html">Home</a><a href="../ch01.html">1 Phase</a><a href="../ch02.html">2 Light curve</a><a href="../ch03.html">3 Coupling</a><a href="../ch04.html">4 Euler's method</a><a href="../ch05.html">5 Order parameter</a><a href="../ch06.html">6 Kuramoto threshold</a><a href="../ch07.html">7 Exponential decay</a><a href="./" class="on">Final chapter workshop</a><a href="../playground.html">Playground</a>
+</nav>
+<div class="kicker">Firefly math lab · final chapter</div>
+<h1>Practice workshop — run a business with firefly math</h1>
+<p class="lead">Use the calculations you've learned directly in three virtual businesses. Green boxes are <b>environmental conditions</b> you can't change; blue boxes are <b>decisions</b> you make. Missions are judged only after you move the values yourself.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#festival" data-tab="festival">① Festival lighting control room</a>
+  <a href="#heart" data-tab="heart">② Heartbeat lab</a>
+  <a href="#drone" data-tab="drone">③ Drone show command post</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>What the three scenes ask together</h2>
+  <p>In all three places we confirmed that "pulling harder is better" is only half true. In the festival lights, barely crossing the threshold 2γ left r too low to look good, and clearing it comfortably required more power budget. In the heartbeat lab, a barely-synced beat (Δω ≈ K) lagged nearly 90 degrees, which is dangerous; in the drone show, raising the pull synced faster, but the moment the product of the communication interval dt and K exceeded 2, it wobbled and never synced. To decide, you need to look together at the threshold (Ch. 6), the leftover offset asin(Δω ÷ K) (Ch. 3), the step-size condition dt × K &lt; 2 (Ch. 4), and the time it takes, ln 100 ÷ K (Ch. 7).</p>
+  <p class="relax">The numbers in this workshop are educational examples. They are not recommendations for real lighting equipment, medical devices, or drone operations. The models are kept simple as noted in each chapter (a mean field for a Lorentzian beat distribution, two oscillators with locked phase, a linear approximation near the point of near-sync). Real heartbeat coordination is far more complex and requires the judgment of medical professionals.</p>
+</div>
+
+<footer class="foot">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Inc. · Records remain only in this tab and are not saved.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Doctor', '../img/cast/doctor.png', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.png', 'bot'], fly: ['Fruit Fly', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Haru', '../img/cast/haru.png', ''], sia: ['Sia', '../img/cast/sia.png', ''], moa: ['Moa', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const TAU = Math.PI * 2, deg = x => x * 180 / Math.PI;
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} graph"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="15" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="15" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="15" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="15" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="15" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="15" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 축제 조명 관제실 (6장 문턱·5장 r) ──────────────────────
+const TARGET_R = 0.9;
+const rOf = (K, g) => K > 2 * g ? Math.sqrt(1 - 2 * g / K) : 0;
+const FEST = {
+  id: 'festival', title: '① Festival lighting control room', learn: [['../ch06.html', '6 Kuramoto threshold'], ['../ch05.html', '5 Order parameter']],
+  situation: `At the riverside festival, 400 firefly-shaped wireless lanterns will be launched. Each lantern is built with a slightly different rhythm (spread γ), and they exchange signals (coupling strength K) to synchronize. For the audience to feel they 'light up all at once,' the order parameter r must be at least ${TARGET_R}. Each unit of signal strength draws 80 W of power, and the budget is fixed. At the current setting (K = 0.2), the lanterns are out of step with each other.`,
+  env: [{ k: 'g', label: 'Beat spread γ (rad/s)', min: 0.05, max: 0.3, step: 0.01, v: 0.12, d: 2 },
+        { k: 'budget', label: 'Power budget (W)', min: 80, max: 320, step: 10, v: 160, d: 0 }],
+  dec: [{ k: 'K', label: 'Signal strength K', min: 0, max: 4, step: 0.02, v: 0.2, d: 2 }],
+  compute(v) {
+    const r = rOf(v.K, v.g), P = 80 * v.K, ok = r >= TARGET_R && P <= v.budget, Kneed = 2 * v.g / (1 - TARGET_R ** 2);
+    const xs = [], ys = [], ps = []; for (let K = 0; K <= 4.0001; K += 0.02) { xs.push(K); ys.push(rOf(K, v.g)); ps.push(80 * K); }
+    return {
+      res: { r, P, ok, Kneed },
+      cards: [
+        { l: `Order parameter r (at least ${TARGET_R})`, v: f(r, 3), good: r >= TARGET_R },
+        { l: 'Threshold 2γ', v: f(2 * v.g, 2), good: v.K > 2 * v.g },
+        { l: `Power (budget ${v.budget} W)`, v: f(P, 0) + ' W', good: P <= v.budget },
+        { l: `K needed for r ${TARGET_R} = 2γ ÷ (1 − r²)`, v: f(Kneed, 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ys }], xmin: 0, xmax: 4, ymin: 0, ymax: 1, bands: [[Kneed, Math.min(4, v.budget / 80), '#2e9d6a']],
+        vlines: [{ x: 2 * v.g, c: '#e2577f', t: 'Threshold 2γ' }], marks: [{ x: v.K, y: r, c: '#1b2430', t: 'My choice r ' + f(r, 2) }], xlabel: 'Signal strength K', ylabel: 'r = √(1 − 2γ ÷ K) · green = both target and budget met' }),
+      g1c: `Structure: up to threshold ${f(2 * v.g, 2)}, r = 0; above it, r rises steeply and then slowly approaches 1. For r ${TARGET_R}, you need ${f(1 / (1 - TARGET_R ** 2), 1)} times the threshold.`,
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ps }], xmin: 0, xmax: 4, ymin: 0, ymax: 330, vlines: [{ x: v.budget / 80, c: '#2e9d6a', t: 'Budget limit' }], marks: [{ x: v.K, y: P, c: '#e2577f', t: f(P, 0) + ' W' }], xlabel: 'Signal strength K', ylabel: 'Power (W)' }),
+      g2c: `Cost: power = 80 W × K. With a budget of ${v.budget} W, the K you can afford is up to ${f(v.budget / 80, 2)}.`,
+      talk: [
+        ['doctor', ok ? `r = ${f(r, 3)}, power ${f(P, 0)} W — both met.` : r < TARGET_R ? (v.K <= 2 * v.g ? `K ${f(v.K, 2)} is below the threshold ${f(2 * v.g, 2)}. However long you wait, the lights stay out of step.` : `You crossed the threshold, but at r ${f(r, 2)} it only looks 'roughly' synced to the audience. You need to raise K to ${f(Kneed, 2)}.`) : `r is high enough, but power exceeds the budget by ${f(P - v.budget, 0)} W. Try lowering K to around ${f(Kneed, 2)}.`],
+        ['moa', `Reporting: √(1 − ${f(2 * v.g, 2)} ÷ ${f(v.K, 2)}) = ${f(r, 3)}, and power is 80 × ${f(v.K, 2)} = ${f(P, 0)} W.`],
+        ['fly', ok ? 'Good. But tonight is hot, so the lights\' beats spread more (γ↑)? Raise γ to 1.5 times and check.' : 'Isn\'t it enough just to clear the threshold? Try making K just slightly larger than 2γ.'],
+        ['bot', 'If I set the strength to maximum, r = 1 always, right?'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'So the audience feels one beat', s: `r at least ${TARGET_R}, power within budget`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Observation trap: barely clearing the threshold', s: 'Make K larger than the threshold 2γ, but keep it at 1.2 times the threshold or less, and see r fall below 0.45', check: (v, r) => v.K > 2 * v.g && v.K <= 2.4 * v.g && r.r < 0.45 },
+    { t: 'Even when conditions change: a hot night', s: 'Raise beat spread γ to at least 1.5 times its value at the first success, keep the budget as is, and sync the first mission again', check: (v, r, st) => !!st.m1 && v.g >= st.m1.g * 1.5 - 1e-9 && v.budget === st.m1.budget && r.ok },
+  ],
+};
+
+// ── 장면 ② 심장 박동 연구소 (3장 결합·1장 위상) ──────────────────────
+const HEART = {
+  id: 'heart', title: '② Heartbeat lab', learn: [['../ch03.html', '3 Coupling'], ['../ch01.html', '1 Phase']],
+  situation: 'A cluster of heart muscle cells in a culture dish beats on its own about every 0.86 seconds. The research team wants to sync these cells to a beat using an electrical stimulator (0.80-second beat). A strong stimulus (K) syncs well, but it can damage the cells, so there is a limit. And even after syncing, if the remaining lag (φ*) exceeds 20 degrees, measurements get messed up. At the current stimulus strength (0.3), the beats don\'t sync.',
+  env: [{ k: 'Th', label: 'Cell\'s own beat (seconds)', min: 0.7, max: 1.0, step: 0.005, v: 0.86, d: 3 },
+        { k: 'Tp', label: 'Stimulus device period (s)', min: 0.7, max: 1.0, step: 0.005, v: 0.80, d: 3 },
+        { k: 'Kmax', label: 'Safe limit (stimulus strength)', min: 1, max: 5, step: 0.1, v: 3, d: 1 }],
+  dec: [{ k: 'K', label: 'Stimulus strength K', min: 0, max: 5, step: 0.02, v: 0.3, d: 2 }],
+  compute(v) {
+    const dw = TAU * Math.abs(1 / v.Tp - 1 / v.Th), lock = dw <= v.K, lag = lock ? Math.asin(dw / v.K) : NaN;
+    const ok = lock && deg(lag) <= 20 && v.K <= v.Kmax, beat = dw > 0 ? TAU / dw : Infinity, Kneed = dw / Math.sin(20 * Math.PI / 180);
+    const xs = [], ys = []; for (let p = -Math.PI; p <= Math.PI + 1e-9; p += Math.PI / 60) { xs.push(p); ys.push(dw - v.K * Math.sin(p)); }
+    const kx = [], ky = []; for (let K = 0.02; K <= 5.0001; K += 0.02) { kx.push(K); ky.push(K >= dw ? deg(Math.asin(dw / K)) : 95); }
+    return {
+      res: { dw, lock, lag, ok, Kneed },
+      cards: [
+        { l: 'Inherent gap Δω = 2π|1/T_stimulus − 1/T_cell|', v: f(dw, 3), good: true },
+        { l: 'Locked? (Δω ≤ K)', v: lock ? 'Yes' : 'No', good: lock },
+        { l: 'Remaining lag φ* (20° or less)', v: lock ? f(deg(lag), 1) + '°' : '—', good: lock && deg(lag) <= 20 },
+        { l: `Stimulus strength (limit ${f(v.Kmax, 1)})`, v: f(v.K, 2), good: v.K <= v.Kmax },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: -Math.PI, xmax: Math.PI, ymin: -5, ymax: 5, zero: true, marks: lock ? [{ x: lag, y: 0, c: '#2e9d6a', t: 'φ* ' + f(deg(lag), 1) + '°' }] : [], xlabel: 'Phase difference φ (radians)', ylabel: 'Speed of the gap Δω − K sin φ' }),
+      g1c: lock ? `Structure: the gap stops where the curve meets zero. Now φ* = asin(${f(dw, 3)} ÷ ${f(v.K, 2)}) = ${f(lag, 3)} radians.` : `Structure: the curve stays above zero, so the gap keeps growing. Without locking, the beats only coincide once every ${f(beat, 1)} s (Chapter 1).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }], xmin: 0, xmax: 5, ymin: 0, ymax: 95, vlines: [{ x: v.Kmax, c: '#e2577f', t: 'Safe limit' }, { x: dw, c: '#8a6fd1', t: 'Δω' }], marks: [{ x: v.K, y: lock ? deg(lag) : 95, c: '#1b2430', t: 'My choice' }], xlabel: 'Stimulus strength K', ylabel: 'Remaining lag φ* (°)' }),
+      g2c: `Result: to keep the lag within 20°, K ≥ Δω ÷ sin 20° = ${f(Kneed, 2)}. Just above Δω, the lag is close to 90°.`,
+      talk: [
+        ['doctor', ok ? `Locked with a ${f(deg(lag), 1)}° lag within the safe limit.` : !lock ? `Δω ${f(dw, 3)} is larger than K ${f(v.K, 2)}, so it won't lock.` : v.K > v.Kmax ? `It locked, but stimulus ${f(v.K, 2)} exceeds the safe limit ${f(v.Kmax, 1)}.` : `Locked, but the lag is ${f(deg(lag), 1)}°. Try raising K to ${f(Kneed, 2)} or more.`],
+        ['haru', `Report: 2π × |1/${f(v.Tp, 3)} − 1/${f(v.Th, 3)}| = ${f(dw, 3)}, and ${lock ? `asin(${f(dw / v.K, 3)}) = ${f(deg(lag), 1)}도 늦게 따라옵니다` : '아직 박자가 미끄러집니다'}.`],
+        ['fly', ok ? 'What if the cell slows down after a day (0.9 s)? Try changing the cell\'s period.' : 'Just lock it. Try making K slightly larger than Δω.'],
+        ['bot', lock ? 'Locked, so the lag is 0°!' : 'Wait a little and it locks on its own!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Lock safely', s: 'Locked, remaining lag within 20°, stimulus within the safe limit', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Trap check: a marginal lock', s: 'Set K above Δω but no more than 1.1× Δω, and watch the lag exceed 65°', check: (v, r) => r.lock && v.K <= 1.1 * r.dw && deg(r.lag) > 65 },
+    { t: 'When conditions change: if the cell\'s period shifts', s: 'Change the cell\'s own period by at least 0.02 s from the first success, keep the safe limit as is, and lock the first mission again', check: (v, r, st) => !!st.m1 && Math.abs(v.Th - st.m1.Th) >= 0.02 - 1e-9 && v.Kmax === st.m1.Kmax && r.ok },
+  ],
+};
+
+// ── 장면 ③ 드론 쇼 지휘소 (4장 오일러·7장 지수 감쇠) ──────────────────────
+const DRONE = {
+  id: 'drone', title: '③ Drone show command post', learn: [['../ch04.html', 'Chapter 4: Euler\'s method'], ['../ch07.html', 'Chapter 7: Exponential decay']],
+  situation: 'To make 500 drones blink their lights together, their beat gap (initially 1 radian) must shrink to 0.01 radian within the deadline. Each drone receives the swarm beat once per communication interval dt and corrects by K (one Euler step from Chapter 4). The more often they communicate, the more battery it uses. At the current setting (K = 0.5), it overshoots the deadline by a wide margin.',
+  env: [{ k: 'deadline', label: 'Deadline (s)', min: 1, max: 10, step: 0.5, v: 4, d: 1 },
+        { k: 'rate', label: 'Communication limit (times per second)', min: 2, max: 30, step: 1, v: 10, d: 0 }],
+  dec: [{ k: 'K', label: 'Correction strength K', min: 0.1, max: 12, step: 0.05, v: 0.5, d: 2 },
+        { k: 'dt', label: 'Communication interval dt (s)', min: 0.02, max: 1, step: 0.01, v: 0.2, d: 2 }],
+  compute(v) {
+    const q = 1 - v.K * v.dt, a = Math.abs(q), stable = a < 1, smooth = q >= 0;
+    const steps = stable ? Math.ceil(Math.log(0.01) / Math.log(a)) : Infinity, T = steps * v.dt, ideal = Math.log(100) / v.K;
+    const ok = stable && smooth && T <= v.deadline && 1 / v.dt <= v.rate + 1e-9;
+    const xs = [], ys = []; let d = 1; for (let i = 0; i <= 60; i++) { const t = i * v.dt; if (t > 10) break; xs.push(t); ys.push(Math.log10(Math.max(1e-3, Math.min(10, Math.abs(d))))); d *= q; }
+    const kx = [], ky = [], ki = []; for (let K = 0.1; K <= 12.0001; K += 0.05) { const aa = Math.abs(1 - K * v.dt); kx.push(K); ky.push(aa < 1 ? Math.min(12, Math.ceil(Math.log(0.01) / Math.log(aa)) * v.dt) : 12); ki.push(Math.min(12, Math.log(100) / K)); }
+    return {
+      res: { stable, smooth, T, ok },
+      cards: [
+        { l: `Time to reach 1/100 (deadline ${f(v.deadline, 1)} s)`, v: stable ? f(T, 2) + 'F' : 'Did not lock', good: stable && T <= v.deadline },
+        { l: 'Remaining ratio per step 1 − K × dt', v: f(q, 2), good: smooth && stable },
+        { l: `Number of communications (at most ${v.rate} per second)`, v: f(1 / v.dt, 1) + 'times', good: 1 / v.dt <= v.rate + 1e-9 },
+        { l: 'Ideal (dt → 0) time ln 100 ÷ K', v: f(ideal, 2) + 'F', good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: stable ? '#2f7fb8' : '#e2577f', y: ys }], xmin: 0, xmax: Math.max(xs[xs.length - 1], 0.5), ymin: -3, ymax: 1, vlines: [{ x: Math.min(v.deadline, Math.max(xs[xs.length - 1], 0.5)), c: '#2e9d6a', t: 'Deadline' }], xlabel: 'Time (s)', ylabel: 'log₁₀(beat gap): −2 = 0.01 radian' }),
+      g1c: stable ? (smooth ? `Structure: each step shrinks it by ${f(q, 2)}×, a straight staircase on the log scale (Chapter 7).` : `Structure: the remaining ratio is negative (${f(q, 2)}), so the sign flips each step and it oscillates. It shrinks, but the drone lights blink out of step.`) : `Structure: |1 − K × dt| = ${f(a, 2)} ≥ 1, so the gap grows with each step (the oscillation from Chapter 4).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }, { c: '#8a96a3', y: ki }], xmin: 0.1, xmax: 12, ymin: 0, ymax: 12, vlines: [{ x: 2 / v.dt, c: '#e2577f', t: 'K × dt = 2' }], marks: [{ x: v.K, y: Math.min(12, stable ? T : 12), c: '#1b2430', t: 'My choice' }], xlabel: 'Correction strength K', ylabel: 'Time to 1/100 (s) · gray = ln 100 ÷ K' }),
+      g2c: `Result: raising K speeds things up, but once K × dt passes 1 it oscillates, and past 2 (K > ${f(2 / v.dt, 1)}) it never locks.`,
+      talk: [
+        ['doctor', ok ? `Locked in ${f(T, 2)} s with no oscillation.` : !stable ? `K × dt = ${f(v.K * v.dt, 2)} exceeds 2. Each correction overshoots further to the other side.` : !smooth ? `It locks, but the sign flips every step (K × dt > 1), so the lights flicker.` : 1 / v.dt > v.rate ? `Communicating ${f(1 / v.dt, 1)} times per second exceeds the limit of ${v.rate}.` : `It takes ${f(T, 2)} s, past the deadline of ${f(v.deadline, 1)} s. Try raising K.`],
+        ['sia', `Report: each step multiplies by ${f(q, 3)}, and reaching 0.01 takes ${stable ? steps + '걸음 × ' + f(v.dt, 2) + '초 = ' + f(T, 2) + '초' : '닿지 못합니다'}.`],
+        ['fly', ok ? 'What if the deadline is halved? Try changing the deadline to half.' : 'Raising K all the way should be fastest, right? Try it.'],
+        ['bot', 'Longer communication intervals save battery! Set dt to 1 second!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Within the deadline, without oscillation', s: 'Within the deadline to 1/100, 1 − K × dt ≥ 0, within the communication limit', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Trap check: correcting too hard', s: 'Keep the communication interval and raise K until K × dt passes 2, so it never locks', check: (v, r) => !r.stable },
+    { t: 'When conditions change: the deadline is halved', s: 'Cut the deadline to half or less of the first success, keep the communication limit as is, and lock the first mission again', check: (v, r, st) => !!st.m1 && v.deadline <= st.m1.deadline / 2 + 1e-9 && v.rate === st.m1.rate && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { festival: FEST, heart: HEART, drone: DRONE };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || FEST;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Environment conditions (green)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>My decisions (blue)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Missions</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Revisit where you learned it: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>The verdict starts once you move the values yourself.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'festival'); const S = SCENES[id] || FEST, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

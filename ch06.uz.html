@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6-bob Birdaniga moslashadigan nuqta — Kuramoto chegarasi · Chaqnoq qo'ng'iz matematika laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Butun to‘daning o‘rtacha o‘qiga qarab tortilsa, tortish kuchi K chegara 2γ dan oshgan paytdan boshlab to‘da yig‘ila boshlaydi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6-bob qaysi lahzada birdan moslashadi — Kuramoto chegarasi">
+<meta property="og:description" content="Butun to‘daning o‘rtacha o‘qiga qarab tortilsa, tortish kuchi K chegara 2γ dan oshgan paytdan boshlab to‘da yig‘ila boshlaydi.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["쿠라모토 모형", "평균장", "임계 결합"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="6-bob Birdaniga moslashadigan nuqta — Kuramoto chegarasi · Chaqnoq qo'ng'iz matematika laboratoriyasi">
+<meta name="dc.title" content="6-bob Birdaniga moslashadigan nuqta — Kuramoto chegarasi · Chaqnoq qo'ng'iz matematika laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chaqmoqqurt matematika laboratoriyasi · creature_math_05_firefly">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html">1 Faza</a><a href="ch02.html">2 Yorug'lik egri chizig'i</a><a href="ch03.html">3 Bog'lanish</a><a href="ch04.html">4 Eyler usuli</a><a href="ch05.html">5 Tartib ko'rsatkichi</a><a href="ch06.html" class=on>6 Kuramoto chegarasi</a><a href="ch07.html">7 Eksponensial so'nish</a><a href="practice/">Oxirgi bob mashqxonasi</a><a href="playground.html">O'yingoh</a></nav>
+<div class="kicker">Chaqnoq qo'ng'iz matematika laboratoriyasi · 6-bob</div>
+<h1>Birdaniga moslashadigan nuqta — Kuramoto chegarasi</h1>
+<figure class="hero"><img src="img/scene_03_haru_meadow_sync.webp" alt="Tungi o'tloqda o'tirgan Doktor atrofida o'nlab chaqnoq botlar birdaniga yonadi va butun o'tloq yashil nur bilan yorishadi." width="1200" height="675"><figcaption>Tungi o'tloqda o'tirgan Doktor atrofida o'nlab chaqnoq botlar birdaniga yonadi va butun o'tloq yashil nur bilan yorishadi.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlar uchun — bobni 3 qatorda</h3>
+  <ol><li><b>Nima haqida:</b> Guruhning o'rtacha strelkasiga qarab tortsak, tortish K chegara 2γ dan oshgan paytdan guruh yig'ila boshlaydi.</li><li><b>Nega muhim:</b> Tug'ma ritmning tarqalish darajasi γ ni bilsak, qancha kuch bilan tortish kerakligini va qanchalik moslashishini (r = √(1 − 2γ ÷ K)) oldindan hisoblay olamiz.</li><li><b>Amaliyotda:</b> Suv 0 darajada birdaniga muzlaganidek, 'chegarani oshganda birdaniga o'zgaradigan' hodisa elektr tarmog'i uzilishi, yurak hujayralarining urishi, qarsak moslashishi va epidemiya tarqalishida ham uchraydi.</li></ol>
+  <p class="note">Kod va formulalarni bilish shart emas. Python kodi pastdagi yig‘iladigan qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="">1 Faza</span><i>→</i><span class="">2 Yorug'lik egri chizig'i</span><i>→</i><span class="">3 Bog'lanish</span><i>→</i><span class="">4 Eyler usuli</span><i>→</i><span class="">5 Tartib ko'rsatkichi</span><i>→</i><span class="on">6 Kuramoto chegarasi</span><i>→</i><span class="">7 Eksponensial so'nish</span></div>
+</div>
+<nav class="jump" aria-label="Bu bobdagi tezkor havolalar"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma’nosi</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ So‘rov</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Moa xonim, 300 ta chaqnoq botli o'tloqda K ni 0.5 qilib qo'ydik va r deyarli nol. 0.7 ga bir oz oshirsak nima bo'ladi?</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Bir oz oshirdik, demak r ham bir oz, 0.1 chamasi ko'tarilar deb o'ylayman.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>O'zingiz ko'ring. Bugun 'oz oshirdik, lekin birdaniga o'zgargan' chegarani hisoblaymiz.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega bu usul ishlatiladi</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega bu usul ishlatiladi</h3>
+      <p><b>Masala</b> — 300 ta hayvon bir-birini hammasi ko'rib tortsa, har bir hayvon uchun 299 ta sin ni qo'shish kerak. Guruh yig'ilishi uchun K qancha bo'lishi kerakligini bilmoqchimiz.</p>
+      <p><b>Oldingi usulning chegarasi</b> — har bir juftni alohida qo'shsak, 300 × 299 ≈ 90 ming hisob har qadamda kerak, natija esa 'sinab ko'rmaguncha bilib bo'lmaydigan' qiymat.</p>
+      <p><b>Yechim</b> — Σ sin(θⱼ − θᵢ) ÷ N 5-bobdagi o'rtacha strelka bilan r × sin(ψ − θᵢ) ga teng. Har kim faqat guruh o'rtachasini ko'radi, hisob 300 martaga kamayadi va chegara K_c = 2γ hamda r = √(1 − 2γ ÷ K) ni formula bilan topish mumkin (Kuramoto, 1975).</p>
+      <div class="easy"><b>Oddiy qilib aytganda</b> 300 kishi bir-biridan ritmni so'rab o'tirmasdan, bitta yetakchiga (o'rtacha ritmga) qarab yurgandek. Ammo bu yetakchi alohida odam emas, hammaning birgalikda yaratgan o'rtachasi.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> γ (gamma) nima va nega aynan 2γ da birdaniga o'zgaradi?</div></div>
+      <p class="school">Maktab matematikasi bilan qarasak: o'rtacha, ildiz, va 'teskari aloqa' (natija yana sababga aylanadi)</p>
+      <div class="formula">Tezlikᵢ = ωᵢ + K × r × sin(ψ − θᵢ)<br>Chegara K_c = 2γ<br>K &gt; 2γ bo‘lsa r = √(1 − 2γ ÷ K),  K &lt; 2γ bo‘lsa r ≈ 0</div>
+      <table class="parts"><tr><th>Bo‘lak</th><th>O‘qish va ma’nosi</th></tr><tr><td><b>ωᵢ</b></td><td>har bir chaqnoq botning tug'ma burchak tezligi boshqacha</td></tr><tr><td><b>γ (gamma)</b></td><td>tug'ma ritmning tarqalish darajasi. 2π atrofida ±γ ichida yarmi joylashgan (Lorents shakli)</td></tr><tr><td><b>K × r</b></td><td>amalda tortadigan kuch. Guruh qanchalik yig'ilsa (r katta bo'lsa), shuncha kuchli bo'ladi → teskari aloqa</td></tr><tr><td><b>K_c</b></td><td>guruh yig'ila boshlaydigan chegara</td></tr></table>
+      <h3 style="margin-top:12px">Raqam bilan bir marta ko‘rib chiqing</h3>
+      <ul class="calc"><li>γ = 0.3 → chegara K_c = 2 × 0.3 = <b>0.6</b></li><li>K = 1.2 → r = √(1 − 0.6 ÷ 1.2) = √0.5 = <b>0.707</b>  (2000 ta simulyatsiya 0.704)</li><li>K = 2.4 → r = √(1 − 0.25) = <b>0.866</b>  (simulyatsiya 0.864)</li><li>K = 0.5 → chegara ostida → r ≈ 0 (simulyatsiya 0.025: tasodifan chiqqan kichik qiymat)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> Qancha yig'ilsa, tortish kuchi K × r shuncha katta bo'ladi va bu kuch yana ko'proq yig'adi, demak chegaradan oshsa o'zi birdaniga yig'iladi ekan.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bu yerda to‘xtab olishingiz mumkin. Yuqoridagi hisob pastdagi tajriba panelida va Python kodida xuddi shu qiymatlar bilan chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko‘rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="Gorizontal K, vertikal r grafigi. K = 0.6 gacha r = 0 da tekis yotadi, chegaradan oshganda egri keskin ko'tariladi: K = 1.2 da 0.707, K = 2.4 da 0.866">
+<rect width="860" height="290" fill="#fff"/>
+<line x1="90" y1="240" x2="820" y2="240" stroke="#1b2430"/><line x1="90" y1="30" x2="90" y2="240" stroke="#1b2430"/>
+<text x="800" y="264" font-size="14" fill="#5b6878">K</text><text x="40" y="40" font-size="14" fill="#5b6878">r</text>
+<text x="66" y="54" font-size="13" fill="#5b6878">1</text><text x="66" y="244" font-size="13" fill="#5b6878">0</text>
+<line x1="90" y1="50" x2="820" y2="50" stroke="#e3e8ee" stroke-dasharray="4 5"/>
+<path d="M90 240 L92.3 240.0 94.6 240.0 96.8 240.0 99.1 240.0 101.4 240.0 103.7 240.0 106.0 240.0 108.2 240.0 110.5 240.0 112.8 240.0 115.1 240.0 117.4 240.0 119.6 240.0 121.9 240.0 124.2 240.0 126.5 240.0 128.8 240.0 131.0 240.0 133.3 240.0 135.6 240.0 137.9 240.0 140.2 240.0 142.4 240.0 144.7 240.0 147.0 240.0 149.3 240.0 151.6 240.0 153.8 240.0 156.1 240.0 158.4 240.0 160.7 240.0 163.0 240.0 165.2 240.0 167.5 240.0 169.8 240.0 172.1 240.0 174.4 240.0 176.6 240.0 178.9 240.0 181.2 240.0 183.5 240.0 185.8 240.0 188.0 240.0 190.3 240.0 192.6 240.0 194.9 240.0 197.2 240.0 199.4 240.0 201.7 240.0 204.0 240.0 206.3 240.0 208.6 240.0 210.8 240.0 213.1 240.0 215.4 240.0 217.7 240.0 220.0 240.0 222.2 240.0 224.5 240.0 226.8 240.0 229.1 215.7 231.4 205.9 233.6 198.5 235.9 192.5 238.2 187.3 240.5 182.7 242.8 178.6 245.0 174.8 247.3 171.4 249.6 168.2 251.9 165.2 254.2 162.4 256.4 159.8 258.7 157.4 261.0 155.0 263.3 152.8 265.6 150.7 267.8 148.7 270.1 146.8 272.4 145.0 274.7 143.3 277.0 141.6 279.2 140.0 281.5 138.4 283.8 137.0 286.1 135.5 288.4 134.2 290.6 132.8 292.9 131.5 295.2 130.3 297.5 129.1 299.8 127.9 302.0 126.8 304.3 125.7 306.6 124.7 308.9 123.6 311.2 122.7 313.4 121.7 315.7 120.7 318.0 119.8 320.3 118.9 322.6 118.1 324.8 117.2 327.1 116.4 329.4 115.6 331.7 114.8 334.0 114.1 336.2 113.3 338.5 112.6 340.8 111.9 343.1 111.2 345.4 110.5 347.6 109.9 349.9 109.2 352.2 108.6 354.5 108.0 356.8 107.4 359.0 106.8 361.3 106.2 363.6 105.6 365.9 105.1 368.2 104.6 370.4 104.0 372.7 103.5 375.0 103.0 377.3 102.5 379.6 102.0 381.8 101.5 384.1 101.0 386.4 100.6 388.7 100.1 391.0 99.7 393.2 99.2 395.5 98.8 397.8 98.4 400.1 98.0 402.4 97.6 404.6 97.2 406.9 96.8 409.2 96.4 411.5 96.0 413.8 95.6 416.0 95.2 418.3 94.9 420.6 94.5 422.9 94.2 425.2 93.8 427.4 93.5 429.7 93.2 432.0 92.8 434.3 92.5 436.6 92.2 438.8 91.9 441.1 91.6 443.4 91.3 445.7 91.0 448.0 90.7 450.2 90.4 452.5 90.1 454.8 89.8 457.1 89.5 459.4 89.2 461.6 89.0 463.9 88.7 466.2 88.4 468.5 88.2 470.8 87.9 473.0 87.7 475.3 87.4 477.6 87.2 479.9 86.9 482.2 86.7 484.4 86.4 486.7 86.2 489.0 86.0 491.3 85.7 493.6 85.5 495.8 85.3 498.1 85.1 500.4 84.9 502.7 84.7 505.0 84.4 507.2 84.2 509.5 84.0 511.8 83.8 514.1 83.6 516.4 83.4 518.6 83.2 520.9 83.0 523.2 82.8 525.5 82.6 527.8 82.5 530.0 82.3 532.3 82.1 534.6 81.9 536.9 81.7 539.2 81.6 541.4 81.4 543.7 81.2 546.0 81.0 548.3 80.9 550.6 80.7 552.8 80.5 555.1 80.4 557.4 80.2 559.7 80.0 562.0 79.9 564.2 79.7 566.5 79.6 568.8 79.4 571.1 79.3 573.4 79.1 575.6 79.0 577.9 78.8 580.2 78.7 582.5 78.5 584.8 78.4 587.0 78.2 589.3 78.1 591.6 78.0 593.9 77.8 596.2 77.7 598.4 77.6 600.7 77.4 603.0 77.3 605.3 77.2 607.6 77.0 609.8 76.9 612.1 76.8 614.4 76.7 616.7 76.5 619.0 76.4 621.2 76.3 623.5 76.2 625.8 76.0 628.1 75.9 630.4 75.8 632.6 75.7 634.9 75.6 637.2 75.5 639.5 75.3 641.8 75.2 644.0 75.1 646.3 75.0 648.6 74.9 650.9 74.8 653.2 74.7 655.4 74.6 657.7 74.5 660.0 74.4 662.3 74.3 664.6 74.2 666.8 74.1 669.1 74.0 671.4 73.8 673.7 73.8 676.0 73.7 678.2 73.6 680.5 73.5 682.8 73.4 685.1 73.3 687.4 73.2 689.6 73.1 691.9 73.0 694.2 72.9 696.5 72.8 698.8 72.7 701.0 72.6 703.3 72.5 705.6 72.4 707.9 72.3 710.2 72.3 712.4 72.2 714.7 72.1 717.0 72.0 719.3 71.9 721.6 71.8 723.8 71.7 726.1 71.7 728.4 71.6 730.7 71.5 733.0 71.4 735.2 71.3 737.5 71.3 739.8 71.2 742.1 71.1 744.4 71.0 746.6 70.9 748.9 70.9 751.2 70.8 753.5 70.7 755.8 70.6 758.0 70.6 760.3 70.5 762.6 70.4 764.9 70.3 767.2 70.3 769.4 70.2 771.7 70.1 774.0 70.1 776.3 70.0 778.6 69.9 780.8 69.8 783.1 69.8 785.4 69.7 787.7 69.6 790.0 69.6 792.2 69.5 794.5 69.4 796.8 69.4 799.1 69.3 801.4 69.2 803.6 69.2 805.9 69.1 808.2 69.1 810.5 69.0 812.8 68.9 815.0 68.9 817.3 68.8 819.6 68.7" fill="none" stroke="#e0952f" stroke-width="4"/>
+<line x1="226.8" y1="30" x2="226.8" y2="240" stroke="#e2577f" stroke-dasharray="5 5"/><text x="234" y="232" font-size="14" fill="#e2577f">chegara 2γ = 0.6</text>
+<circle cx="363.6" cy="105.7" r="7" fill="#2f7fb8"/><text x="376" y="110" font-size="14" fill="#2f7fb8">K = 1.2 → 0.707</text>
+<circle cx="637.2" cy="75.5" r="7" fill="#2f7fb8"/><text x="600" y="100" font-size="14" fill="#2f7fb8">K = 2.4 → 0.866</text>
+<text x="100" y="275" font-size="14" fill="#5b6878">γ = 0.3 bo'lganda. Chegara ostida qancha kutsangiz ham tarqoq qoladi</text>
+</svg><figcaption>Chegara 2γ dan pastda r nolga yopishgan turadi, oshgan zahoti keskin ko'tariladi.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O‘zingiz harakatlantirib ko‘ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>K ni 0.3 dan 2 gacha asta oshiring. r qachondan ko'tariladi?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>K ga proporsional ko'tariladi! K ni ikki baravar qilsak r ham ikki baravar bo'ladi!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Meva pashshasi tadqiqotchisi</span>Rostdanmi? K = 0.5 va 0.7 ni solishtir. Keyin 1.2 va 2.4 ni ham.</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>0.5 da 0 atrofida, 0.7 dan birdaniga ko'tarildi. Lekin 1.2 dan 2.4 gacha ikki baravar oshirsak ham 0.71 dan 0.87 ga zo'rg'a chiqadi.</div></div></div>
+  <div id="anim" data-hint="K 슬라이더를 문턱(빨간 선) 양쪽으로 움직여 보세요. 오른쪽 그래프의 흰 점이 지금 무리입니다." data-alt="어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=300&K=0.5">3D o'yingohda bu qiymatlarni o'zgartirib ko'ring →</a>
+  <details class="fold"><summary>15 soniyali shorts bilan qayta ko'rish <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="6-bob 15 soniyali shorts: savol, tajriba ekrani, raqamli subtitr uchta"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu raqamlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Qarsak oxirida boshida tarqoq bo'lgan qarsaklar bir necha kishi ritmga tushgach, bir zumda butun zal 'chak, chak' bir ritmga aylanadi. Ko'p kishi yig'ilgan sayin qolganlarga ergashish osonlashadi — bu teskari aloqa.</p></div><div><h3>Amaliyotda</h3><p>Yurak urishini boshqaruvchi hujayralar (sinus tugunidagi) minglab, har biri biroz boshqacha ritmda bo'lsa ham, bir-biriga bog'lanib bir ritmda uradi. Elektr tarmog'ida generatorlar orasidagi bog'lanish chegaradan pastga tushsa, ritm birdaniga buziladi va uzilish tarqaladi.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>r = √(1 − 2γ ÷ K) formulasi chaqnoq qurtlar «juda ko‘p» bo‘lib, hammasi hammani ko‘rganda va tug‘ma ritmlari Lorents shaklida tarqalganda o‘rinli. Haqiqiy chaqnoq qurtlar faqat yaqin qo‘shnilarini ko‘radi va ritm taqsimoti boshqacha. Chegara yaqinida kichik sonlar r ni tebranishga olib keladi (chegaradan yuqorida K = 0.7 da nazariy 0.378, simulyatsiyada 0.285).</p><p class="kicker" style="margin:6px 0 0">Asl maqola: Kuramoto, Y. (1975) Self-entrainment of a population of coupled non-linear oscillators, Lecture Notes in Physics 39 · Sharh: Strogatz, S. H. (2000) From Kuramoto to Crawford, Physica D 143</p></div>
+  <div class="refs"><h3>Birga o‘qish uchun foydali maqolalar — laboratoriyaning boshqa sharhlari</h3><ul><li><a href="https://adminmrobo.github.io/fof-money-meridian-/03_fof_between_stations.html">Moliya muassasalari orasida — bekatlar orasidagi bog'lanish</a> <span>bog'lanish biror nuqtadan oshsa birdaniga o'zgaradigan fazaviy o'tish</span></li><li><a href="https://adminmrobo.github.io/creature_math_03_amoeba/ch05.html">Amyoba matematika laboratoriyasi 5-bob bo'linish chegarasi</a> <span>biologik matematika seriyasidagi boshqa chegara</span></li></ul><p class="kicker" style="margin:4px 0 0">To‘liq ro‘yxat: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatlarni tekshirish</h2>
+  <p>Quyidagi kod bu bobdagi hisobni aynan ko‘chirilgan. Haqiqatda bajarilgan chiqish va rasm birga berilgan.</p>
+  <details class="fold"><summary>Darsdagi Python kodi bilan ko'rish (bilmasangiz ham bo'ladi) <span class="sub">python/ch06_threshold.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma’nosi</th></tr><tr><td><code>z = np.mean(np.exp(1j * th))</code></td><td>O'rtacha strelkani bitta kompleks son sifatida: uzunlik r, yo'nalish ψ</td></tr><tr><td><code>K * np.abs(z) * np.sin(np.angle(z) - th)</code></td><td>Har kim faqat guruh o'rtachasiga qarab tortadi — K r sin(ψ − θᵢ)</td></tr><tr><td><code>np.sqrt(np.maximum(0, 1 - 2 * gamma / K))</code></td><td>Nazariy r = √(1 − 2γ ÷ K), chegara ostida 0</td></tr></table>
+    <pre class="code"><code># 6-bob chegara — N ta hasharot, dθi/dt = ωi + K r sin(ψ − θi). Tug‘ma ωi Lorens shaklida γ atrofida tarqalgan bo‘lsa:
+#   K &lt; 2γ: r ≈ 0 (tarqoq),  K &gt; 2γ: r = √(1 − 2γ ÷ K)
+# Ishga tushirish: python ch06_threshold.py  →  ch06_threshold.png   (bir necha soniya)
+import numpy as np
+import matplotlib.pyplot as plt
+
+N, gamma, dt = 2000, 0.3, 0.05
+i = np.arange(N)
+dw = np.clip(np.tan(np.pi * ((i + 0.5) / N - 0.5)), -12, 12)     # dvigatel bilan bir xil teng oraliq, uzoq dumlar ±12 da kesiladi
+omega = 2 * np.pi + gamma * dw
+def simulate(K, T=60, seed=1):
+    th = np.random.default_rng(seed).uniform(0, 2 * np.pi, N); rs = []
+    for _ in range(int(T / dt)):
+        z = np.mean(np.exp(1j * th)); th = th + dt * (omega + K * np.abs(z) * np.sin(np.angle(z) - th)); rs.append(abs(z))
+    return np.array(rs)
+theory = lambda K: np.sqrt(np.maximum(0, 1 - 2 * gamma / K))
+print(f&quot;γ = {gamma} → chegara K_c = 2γ = {2 * gamma:.1f}&quot;)
+for K in (1.2, 2.4):
+    print(f&quot;K = {K}: nazariy r = √(1 − {2 * gamma:.1f}/{K}) = {theory(K):.3f}&quot;)
+Ks = [0.3, 0.5, 0.7, 0.9, 1.2, 1.8, 2.4, 3.0]
+sim = []
+for K in Ks:
+    rs = simulate(K); sim.append(rs[-400:].mean())
+    print(f&quot;K = {K}: simulyatsiya r = {sim[-1]:.3f}, nazariy {theory(K):.3f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+kk = np.linspace(0.05, 3.2, 300); a1.plot(kk, theory(kk), color=&quot;#e0952f&quot;, label=&quot;theory √(1 − 2γ/K)&quot;)
+a1.plot(Ks, sim, &quot;o&quot;, color=&quot;#2f7fb8&quot;, label=f&quot;simulation, N = {N}&quot;); a1.axvline(2 * gamma, color=&quot;#e2577f&quot;, ls=&quot;:&quot;)
+a1.set_xlabel(&quot;coupling K&quot;); a1.set_ylabel(&quot;order r&quot;); a1.legend(fontsize=8); a1.set_title(f&quot;Threshold K_c = 2γ = {2 * gamma:.1f}&quot;)
+tt = np.arange(1, int(60 / dt) + 1) * dt
+for K, col in ((0.4, &quot;#e2577f&quot;), (1.2, &quot;#2f7fb8&quot;), (2.4, &quot;#2e9d6a&quot;)):
+    a2.plot(tt, simulate(K), color=col, label=f&quot;K = {K}&quot;)
+a2.set_xlabel(&quot;time (s)&quot;); a2.set_ylabel(&quot;r&quot;); a2.legend(fontsize=8); a2.set_title(&quot;r over time from random start&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_threshold.png&quot;)
+</code></pre>
+    <h3>Ishga tushirilganda chiqadigan natija</h3>
+    <div class="out">γ = 0.3 → chegara K_c = 2γ = 0.6
+K = 1.2: nazariy r = √(1 − 0.6/1.2) = 0.707
+K = 2.4: nazariy r = √(1 − 0.6/2.4) = 0.866
+K = 0.3: simulyatsiya r = 0.017, nazariy 0.000
+K = 0.5: simulyatsiya r = 0.025, nazariy 0.000
+K = 0.7: simulyatsiya r = 0.285, nazariy 0.378
+K = 0.9: simulyatsiya r = 0.573, nazariy 0.577
+K = 1.2: simulyatsiya r = 0.704, nazariy 0.707
+K = 1.8: simulyatsiya r = 0.814, nazariy 0.816
+K = 2.4: simulyatsiya r = 0.864, nazariy 0.866
+K = 3.0: simulyatsiya r = 0.893, nazariy 0.894</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch06_threshold.ipynb">Colab'da darhol ishga tushirish (o'rnatishsiz) →</a></p>
+  <figure class="result"><img src="img/py/ch06_threshold.webp" alt="Birdaniga moslashadigan nuqta — Kuramoto chegarasi Python natijasi grafigi" loading="lazy"><figcaption class="kicker">python/ch06_threshold.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI ga yozdirish uchun</h2>
+  <div class="prompt"><h3>Kod yozdiradigan so‘rov</h3><button class="btn copy">So‘rovni nusxalash</button><pre>Python (numpy, matplotlib) yordamida 'Kuramoto modeli' chegarasini tekshiradigan kod yozing.
+- N = 2000 ta hayvon, tug'ma burchak tezligi ωᵢ = 2π + γ × tan(π × ((i + 0.5) ÷ N − 0.5)), γ = 0.3. tan qiymatlari −12 ~ 12 oralig'ida kesiladi.
+- Tezlikᵢ = ωᵢ + K × r × sin(ψ − θᵢ). r va ψ har qadamda fazalarning o'rtacha strelkasi (kompleks o'rtacha) bilan hisoblanadi. dt = 0.05, 60 soniya, boshlang'ich fazalar urug' 1 bilan tekis tasodifiy.
+- Chegara 2γ va K = 1.2, 2.4 uchun nazariy r = √(1 − 2γ ÷ K) ni uchinchi o'nlik kasrgacha chiqaring.
+- K = 0.3, 0.5, 0.7, 0.9, 1.2, 1.8, 2.4, 3.0 uchun har biri oxirgi 20 soniyadagi r o'rtachasi (simulyatsiya) va nazariy qiymatni chiqaring.
+- Grafik: chapda K bo'yicha nazariy egri va simulyatsiya nuqtalari, o'ngda K = 0.4, 1.2, 2.4 uchun r(t). Grafik yozuvlari inglizcha bo'lsin.</pre></div>
+  <div class="aicheck"><h3>AI hukm burchagi — AI yozgan kodda avval shularni tekshiring</h3><ol><li>O'rtacha strelka o'rniga barcha juftlarning sin ni ikki karrali sikl bilan qo'shyaptimi — natija bir xil, lekin 2000 ta uchun har qadamda 4 million hisob, bir necha daqiqa ketadi.</li><li>K × r × sin o'rniga K × sin(ψ − θ) bilan r ni tashlab ketyaptimi — teskari aloqa yo'qoladi, chegara 2γ = 0.6 emas, pastroq chiqadi va K = 1.2 da r 0.707 dan katta chiqadi.</li><li>Boshidanoq barcha fazalarni 0 qilib qo'yyaptimi — allaqachon moslashgan holda boshlanadi va chegara ostida (K = 0.3) ham bir muddat r 1 ga yaqin chiqadi. Tasodifiy tarqatib boshlash kerak.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi ro'yxat bunday kod yozganda tez-tez uchraydigan xatolar turi. Haqiqiy tekshirish uchun AI yozgan kodni <code>ai.py</code> sifatida saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlarga solishtiring: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. 문턱 K_c = 2γ = 1.0입니다. 박자가 많이 퍼질수록 더 세게 당겨야 합니다." data-wrong="문턱은 K_c = 2γ예요. γ에 2를 곱해 보세요."><b>1-savol. Tug'ma ritmning tarqalishi γ = 0.5 bo'lganda, guruh yig'ila boshlaydigan K qancha?</b><div class="opts"><button class="opt" data-ok="0">0.25</button><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">1.0</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. √(1 − 0.6 ÷ 1.2) = √0.5 = 0.707입니다." data-wrong="r = √(1 − 2γ ÷ K)에 넣어 보세요."><b>2-savol. γ = 0.3, K = 1.2 bo'lganda nazariy r qancha?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0.707</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 문턱 아래에서는 아무리 기다려도 무리가 모이지 않습니다. 시간 문제가 아니라 세기 문제예요." data-wrong="6장 그래프에서 문턱 왼쪽의 r 값을 보세요."><b>3-savol. K ni chegara ostiga (masalan 0.5) qo'yib uzoq kutsak nima bo'ladi?</b><div class="opts"><button class="opt" data-ok="0">asta-sekin yig'ilib oxirida r = 1 bo'ladi</button><button class="opt" data-ok="1">r nol atrofida qoladi</button><button class="opt" data-ok="0">r manfiy bo'lib ketadi</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">Chop etiladigan faoliyat varag'i (3 savol · tajriba jadvali · AI natija tekshiruvi · o'qituvchi javoblari) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Qanchalik kuchli tortilsa, to‘planishini bildik. Oxirgi savol qoldi: to‘plangan to‘da deyarli mukammal bir taktga yetguncha necha soniya ketadi? Keyingi bobda hisoblaymiz.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← Oldingi bob</small>5-bob Tartib ko‘rsatkichi</a><a class="next" href="ch07.html"><small>Keyingi bob →</small>7-bob Eksponensial so‘nish</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Kuramoto modeli</dt><dd>Har biri o‘z tug‘ma taktiga ega tebranuvchilar to‘da o‘rtacha taktiga qarab sin kadar tortiladigan model</dd><dt>o‘rtacha maydon</dt><dd>Har biri barcha qo‘shnilar o‘rniga butun to‘daning bitta o‘rtachasiga qarab harakat qiladigan taxminiy yondashuv</dd><dt>kritik bog‘lanish</dt><dd>To‘da yig‘ila boshlaydigan tortish chegarasi K_c = 2γ</dd></dl>
+  <p class="kicker">Barcha boblardagi tushunchalar va bog‘lanishlar <a href="index.html#export">bosh sahifadagi paketdan</a> olinishi mumkin.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/feedback", "type": "Concept", "label": {"ko": "되먹임", "en": "Feedback"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "ch06", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/angular-velocity", "type": "Concept", "label": {"ko": "각속도", "en": "Angular velocity", "uz": "Burchak tezligi"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "물체가 진짜로 도는 빠르기와 축."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch06", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/optimal-control", "type": "Topic", "label": {"ko": "최적제어(폰트랴긴)", "en": "Optimal control (Pontryagin)"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/feedback", "p": "lab:broader", "o": "lab:topic/optimal-control", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/angular-velocity", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#python", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"반딧불이 수학 연구실 · creature_math_05_firefly","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/feedback"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/feedback","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"되먹임","@language":"ko"},{"@value":"Feedback","@language":"en"}],"skos:definition":[{"@value":"새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/optimal-control"}],"skos:broader":[{"@id":"lab:topic/optimal-control"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/angular-velocity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"각속도","@language":"ko"},{"@value":"Angular velocity","@language":"en"}],"skos:definition":[{"@value":"물체가 진짜로 도는 빠르기와 축.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/optimal-control","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최적제어(폰트랴긴)","@language":"ko"},{"@value":"Optimal control (Pontryagin)","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "6-bob Birdaniga moslashadigan nuqta — Kuramoto chegarasi · Chaqnoq qo'ng'iz matematika laboratoriyasi", "number": "06", "series": "Chaqmoqqurt matematika laboratoriyasi · creature_math_05_firefly", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/prompt", "lab:concept/vector-2d", "lab:concept/feedback", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "title_ko": "6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실", "series_ko": "반딧불이 수학 연구실 · creature_math_05_firefly", "suggestedCitation_ko": "안상선 (2026). 6장 어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "language": ["uz"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT Image · Dvigatel <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

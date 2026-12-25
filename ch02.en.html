@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Turning Angles into Light — Light Curve · Firefly Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="Builds a curve ((1 + cos θ) ÷ 2)^k that turns phase θ into brightness. The larger k is, the shorter and crisper the flash.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chapter 2: turning an angle into light — the light curve">
+<meta property="og:description" content="Builds a curve ((1 + cos θ) ÷ 2)^k that turns phase θ into brightness. The larger k is, the shorter and crisper the flash.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "각도를 빛으로 바꾸기 — 빛 곡선", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["빛 곡선", "코사인", "거듭제곱으로 뾰족하게"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 2: Turning Angles into Light — Light Curve · Firefly Math Lab">
+<meta name="dc.title" content="Chapter 2: Turning Angles into Light — Light Curve · Firefly Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Firefly Math Lab · creature_math_05_firefly">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Phase</a><a href="ch02.html" class=on>2 Light Curve</a><a href="ch03.html">3 Coupling</a><a href="ch04.html">4 Euler Method</a><a href="ch05.html">5 Order Parameter</a><a href="ch06.html">6 Kuramoto Threshold</a><a href="ch07.html">7 Exponential Decay</a><a href="practice/">Final Chapter Practice</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Firefly Math Lab · Chapter 2</div>
+<h1>Turning angles into light — the light curve</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="A close view of one firefly in the 3D playground. The rear lamp shows a number, the body shows a consonant, and the wings show vowel letters." width="1200" height="675"><figcaption>A close view of one firefly in the 3D playground. The rear lamp shows a number, the body shows a consonant, and the wings show vowel letters.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time visitors — this chapter in three lines</h3>
+  <ol><li><b>What:</b> We build the curve ((1 + cos θ) ÷ 2)^k that turns phase θ into brightness. The larger k is, the shorter and sharper the flash.</li><li><b>Why it matters:</b> Brightness cannot be negative, and a firefly is lit only briefly during a turn. One curve shape satisfies both.</li><li><b>In the field:</b> Screen brightness control, lighting dimmers, heartbeat graphs, and the sound shape (envelope) of music synthesizers all use this same idea to create a "shape."</li></ol>
+  <p class="note">You don't need code or formulas. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Full map"><span class="">1 Phase</span><i>→</i><span class="on">2 Light Curve</span><i>→</i><span class="">3 Coupling</span><i>→</i><span class="">4 Euler Method</span><i>→</i><span class="">5 Order Parameter</span><i>→</i><span class="">6 Kuramoto Threshold</span><i>→</i><span class="">7 Exponential Decay</span></div>
+</div>
+<nav class="jump" aria-label="Quick links in this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Moa, now that we have the angle, let's decide the brightness. What curve would work well?</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>It goes up and down, so a sine curve! But sine is half negative, and light can't be negative…</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Good question. Today we shift the sine into the range 0 to 1, and keep only the sharp peak.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>The problem</b> — A firefly is lit only very briefly in a turn and off the rest of the time. Brightness cannot be less than 0.</p>
+      <p><b>Limits of the previous approach</b> — Using cos θ directly makes half of it negative (negative brightness), and the lit time is half a turn, so it looks like a gentle breathing glow rather than a flash.</p>
+      <p><b>The idea</b> — Shift with (1 + cos θ) ÷ 2 to range 0 to 1, then raise it to the k-th power. Numbers below 1 shrink quickly when multiplied repeatedly, so only the region near the peak (1) stays bright.</p>
+      <div class="easy"><b>Put simply</b> Multiply 0.9 repeatedly and you get 0.81, 0.73, … shrinking, but 1 stays 1 no matter how many times you multiply. So only the peak survives.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant, who finds math formulas hard, asks for you</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> There's a small k outside the parentheses. Why does raising to a power make the flash shorter?</div></div>
+      <p class="school">Seen through school math: cosine graphs, shifting and stretching graphs, powers</p>
+      <div class="formula">Brightness b(θ) = ((1 + cos θ) ÷ 2)^k<br>θ = 0 gives 1 (brightest), θ = π gives 0 (off)</div>
+      <table class="parts"><tr><th>Parts</th><th>How to read it and what it means</th></tr><tr><td><b>cos θ</b></td><td>A curve oscillating between −1 and 1. Equals 1 at θ = 0 (the flash moment)</td></tr><tr><td><b>(1 + cos θ) ÷ 2</b></td><td>Add 1 to shift to 0–2, then halve to scale to 0–1</td></tr><tr><td><b>k</b></td><td>Sharpening: multiplying k times leaves only the region near 1</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>θ = 0 → ((1 + 1) ÷ 2)⁸ = 1⁸ = <b>1</b> → brightest</li><li>θ = π/4 (45°) → for k = 1, 0.8536; for k = 8, 0.8536⁸ = <b>0.2817</b></li><li>θ = π/2 (90°) → for k = 1, 0.5; for k = 8, 0.5⁸ = <b>0.0039</b> → nearly off</li><li>Time brightness stays above 0.5: for k = 1, 50% of a period; for k = 8, <b>18.6%</b> (0.186 s out of each second)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> 1 stays 1 no matter how many times you multiply, but 0.5 becomes 0.004 after eight multiplications, so raising k leaves only the peak.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculations above come out to the same values in the experiment panel below and in the Python code.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Seeing it in a picture</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="Brightness curves against θ. k = 1 is a wide, rounded hill; k = 8 is a narrow, sharp peak. The dashed sin θ dips into negative values.">
+<rect width="860" height="280" fill="#fff"/>
+<line x1="80" y1="200" x2="800" y2="200" stroke="#c9d3dd"/><line x1="440" y1="30" x2="440" y2="250" stroke="#e3e8ee"/>
+<line x1="80" y1="115" x2="800" y2="115" stroke="#e3e8ee" stroke-dasharray="4 5"/><text x="40" y="119" font-size="13" fill="#5b6878">0.5</text>
+<text x="52" y="204" font-size="13" fill="#5b6878">0</text><text x="52" y="34" font-size="13" fill="#5b6878">1</text>
+<text x="74" y="222" font-size="13" fill="#5b6878">−π</text><text x="434" y="222" font-size="13" fill="#5b6878">0</text><text x="792" y="222" font-size="13" fill="#5b6878">π</text>
+<path d="M80 200 L80.0 200.0 L83.6 200.0 L87.2 199.8 L90.8 199.6 L94.4 199.3 L98.0 199.0 L101.6 198.5 L105.2 198.0 L108.8 197.3 L112.4 196.6 L116.0 195.8 L119.6 195.0 L123.2 194.0 L126.8 193.0 L130.4 191.9 L134.0 190.7 L137.6 189.5 L141.2 188.2 L144.8 186.8 L148.4 185.3 L152.0 183.8 L155.6 182.2 L159.2 180.5 L162.8 178.8 L166.4 177.0 L170.0 175.1 L173.6 173.2 L177.2 171.2 L180.8 169.2 L184.4 167.1 L188.0 165.0 L191.6 162.8 L195.2 160.5 L198.8 158.3 L202.4 155.9 L206.0 153.6 L209.6 151.2 L213.2 148.8 L216.8 146.3 L220.4 143.8 L224.0 141.3 L227.6 138.7 L231.2 136.1 L234.8 133.5 L238.4 130.9 L242.0 128.3 L245.6 125.7 L249.2 123.0 L252.8 120.3 L256.4 117.7 L260.0 115.0 L263.6 112.3 L267.2 109.7 L270.8 107.0 L274.4 104.3 L278.0 101.7 L281.6 99.1 L285.2 96.5 L288.8 93.9 L292.4 91.3 L296.0 88.7 L299.6 86.2 L303.2 83.7 L306.8 81.2 L310.4 78.8 L314.0 76.4 L317.6 74.1 L321.2 71.7 L324.8 69.5 L328.4 67.2 L332.0 65.0 L335.6 62.9 L339.2 60.8 L342.8 58.8 L346.4 56.8 L350.0 54.9 L353.6 53.0 L357.2 51.2 L360.8 49.5 L364.4 47.8 L368.0 46.2 L371.6 44.7 L375.2 43.2 L378.8 41.8 L382.4 40.5 L386.0 39.3 L389.6 38.1 L393.2 37.0 L396.8 36.0 L400.4 35.0 L404.0 34.2 L407.6 33.4 L411.2 32.7 L414.8 32.0 L418.4 31.5 L422.0 31.0 L425.6 30.7 L429.2 30.4 L432.8 30.2 L436.4 30.0 L440.0 30.0 L443.6 30.0 L447.2 30.2 L450.8 30.4 L454.4 30.7 L458.0 31.0 L461.6 31.5 L465.2 32.0 L468.8 32.7 L472.4 33.4 L476.0 34.2 L479.6 35.0 L483.2 36.0 L486.8 37.0 L490.4 38.1 L494.0 39.3 L497.6 40.5 L501.2 41.8 L504.8 43.2 L508.4 44.7 L512.0 46.2 L515.6 47.8 L519.2 49.5 L522.8 51.2 L526.4 53.0 L530.0 54.9 L533.6 56.8 L537.2 58.8 L540.8 60.8 L544.4 62.9 L548.0 65.0 L551.6 67.2 L555.2 69.5 L558.8 71.7 L562.4 74.1 L566.0 76.4 L569.6 78.8 L573.2 81.2 L576.8 83.7 L580.4 86.2 L584.0 88.7 L587.6 91.3 L591.2 93.9 L594.8 96.5 L598.4 99.1 L602.0 101.7 L605.6 104.3 L609.2 107.0 L612.8 109.7 L616.4 112.3 L620.0 115.0 L623.6 117.7 L627.2 120.3 L630.8 123.0 L634.4 125.7 L638.0 128.3 L641.6 130.9 L645.2 133.5 L648.8 136.1 L652.4 138.7 L656.0 141.3 L659.6 143.8 L663.2 146.3 L666.8 148.8 L670.4 151.2 L674.0 153.6 L677.6 155.9 L681.2 158.3 L684.8 160.5 L688.4 162.8 L692.0 165.0 L695.6 167.1 L699.2 169.2 L702.8 171.2 L706.4 173.2 L710.0 175.1 L713.6 177.0 L717.2 178.8 L720.8 180.5 L724.4 182.2 L728.0 183.8 L731.6 185.3 L735.2 186.8 L738.8 188.2 L742.4 189.5 L746.0 190.7 L749.6 191.9 L753.2 193.0 L756.8 194.0 L760.4 195.0 L764.0 195.8 L767.6 196.6 L771.2 197.3 L774.8 198.0 L778.4 198.5 L782.0 199.0 L785.6 199.3 L789.2 199.6 L792.8 199.8 L796.4 200.0 L800.0 200.0" fill="none" stroke="#5b6878" stroke-width="2.5"/>
+<path d="M80 200 L80.0 200.0 L83.6 200.0 L87.2 200.0 L90.8 200.0 L94.4 200.0 L98.0 200.0 L101.6 200.0 L105.2 200.0 L108.8 200.0 L112.4 200.0 L116.0 200.0 L119.6 200.0 L123.2 200.0 L126.8 200.0 L130.4 200.0 L134.0 200.0 L137.6 200.0 L141.2 200.0 L144.8 200.0 L148.4 200.0 L152.0 200.0 L155.6 200.0 L159.2 200.0 L162.8 200.0 L166.4 200.0 L170.0 200.0 L173.6 200.0 L177.2 200.0 L180.8 200.0 L184.4 200.0 L188.0 200.0 L191.6 200.0 L195.2 200.0 L198.8 200.0 L202.4 200.0 L206.0 200.0 L209.6 200.0 L213.2 200.0 L216.8 200.0 L220.4 200.0 L224.0 200.0 L227.6 200.0 L231.2 199.9 L234.8 199.9 L238.4 199.9 L242.0 199.8 L245.6 199.8 L249.2 199.7 L252.8 199.6 L256.4 199.5 L260.0 199.3 L263.6 199.1 L267.2 198.9 L270.8 198.6 L274.4 198.3 L278.0 197.9 L281.6 197.4 L285.2 196.8 L288.8 196.1 L292.4 195.2 L296.0 194.3 L299.6 193.1 L303.2 191.8 L306.8 190.4 L310.4 188.7 L314.0 186.7 L317.6 184.6 L321.2 182.1 L324.8 179.4 L328.4 176.5 L332.0 173.2 L335.6 169.6 L339.2 165.7 L342.8 161.5 L346.4 156.9 L350.0 152.1 L353.6 147.0 L357.2 141.6 L360.8 135.9 L364.4 130.0 L368.0 123.8 L371.6 117.5 L375.2 111.1 L378.8 104.6 L382.4 98.0 L386.0 91.4 L389.6 84.9 L393.2 78.5 L396.8 72.3 L400.4 66.3 L404.0 60.6 L407.6 55.2 L411.2 50.2 L414.8 45.7 L418.4 41.7 L422.0 38.2 L425.6 35.3 L429.2 33.0 L432.8 31.3 L436.4 30.3 L440.0 30.0 L443.6 30.3 L447.2 31.3 L450.8 33.0 L454.4 35.3 L458.0 38.2 L461.6 41.7 L465.2 45.7 L468.8 50.2 L472.4 55.2 L476.0 60.6 L479.6 66.3 L483.2 72.3 L486.8 78.5 L490.4 84.9 L494.0 91.4 L497.6 98.0 L501.2 104.6 L504.8 111.1 L508.4 117.5 L512.0 123.8 L515.6 130.0 L519.2 135.9 L522.8 141.6 L526.4 147.0 L530.0 152.1 L533.6 156.9 L537.2 161.5 L540.8 165.7 L544.4 169.6 L548.0 173.2 L551.6 176.5 L555.2 179.4 L558.8 182.1 L562.4 184.6 L566.0 186.7 L569.6 188.7 L573.2 190.4 L576.8 191.8 L580.4 193.1 L584.0 194.3 L587.6 195.2 L591.2 196.1 L594.8 196.8 L598.4 197.4 L602.0 197.9 L605.6 198.3 L609.2 198.6 L612.8 198.9 L616.4 199.1 L620.0 199.3 L623.6 199.5 L627.2 199.6 L630.8 199.7 L634.4 199.8 L638.0 199.8 L641.6 199.9 L645.2 199.9 L648.8 199.9 L652.4 200.0 L656.0 200.0 L659.6 200.0 L663.2 200.0 L666.8 200.0 L670.4 200.0 L674.0 200.0 L677.6 200.0 L681.2 200.0 L684.8 200.0 L688.4 200.0 L692.0 200.0 L695.6 200.0 L699.2 200.0 L702.8 200.0 L706.4 200.0 L710.0 200.0 L713.6 200.0 L717.2 200.0 L720.8 200.0 L724.4 200.0 L728.0 200.0 L731.6 200.0 L735.2 200.0 L738.8 200.0 L742.4 200.0 L746.0 200.0 L749.6 200.0 L753.2 200.0 L756.8 200.0 L760.4 200.0 L764.0 200.0 L767.6 200.0 L771.2 200.0 L774.8 200.0 L778.4 200.0 L782.0 200.0 L785.6 200.0 L789.2 200.0 L792.8 200.0 L796.4 200.0 L800.0 200.0" fill="#f4f9e3" stroke="#8fbf2f" stroke-width="3.5"/>
+<path d="M80 200 L80.0 200.0 L83.6 202.7 L87.2 205.3 L90.8 208.0 L94.4 210.7 L98.0 213.3 L101.6 215.9 L105.2 218.5 L108.8 221.1 L112.4 223.7 L116.0 226.3 L119.6 228.8 L123.2 231.3 L126.8 233.8 L130.4 236.2 L134.0 238.6 L137.6 240.9 L141.2 243.3 L144.8 245.5 L148.4 247.8 L152.0 250.0 L155.6 252.1 L159.2 254.2 L162.8 256.2 L166.4 258.2 L170.0 260.1 L173.6 262.0 L177.2 263.8 L180.8 265.5 L184.4 267.2 L188.0 268.8 L191.6 270.3 L195.2 271.8 L198.8 273.2 L202.4 274.5 L206.0 275.7 L209.6 276.9 L213.2 278.0 L216.8 279.0 L220.4 280.0 L224.0 280.8 L227.6 281.6 L231.2 282.3 L234.8 283.0 L238.4 283.5 L242.0 284.0 L245.6 284.3 L249.2 284.6 L252.8 284.8 L256.4 285.0 L260.0 285.0 L263.6 285.0 L267.2 284.8 L270.8 284.6 L274.4 284.3 L278.0 284.0 L281.6 283.5 L285.2 283.0 L288.8 282.3 L292.4 281.6 L296.0 280.8 L299.6 280.0 L303.2 279.0 L306.8 278.0 L310.4 276.9 L314.0 275.7 L317.6 274.5 L321.2 273.2 L324.8 271.8 L328.4 270.3 L332.0 268.8 L335.6 267.2 L339.2 265.5 L342.8 263.8 L346.4 262.0 L350.0 260.1 L353.6 258.2 L357.2 256.2 L360.8 254.2 L364.4 252.1 L368.0 250.0 L371.6 247.8 L375.2 245.5 L378.8 243.3 L382.4 240.9 L386.0 238.6 L389.6 236.2 L393.2 233.8 L396.8 231.3 L400.4 228.8 L404.0 226.3 L407.6 223.7 L411.2 221.1 L414.8 218.5 L418.4 215.9 L422.0 213.3 L425.6 210.7 L429.2 208.0 L432.8 205.3 L436.4 202.7 L440.0 200.0 L443.6 197.3 L447.2 194.7 L450.8 192.0 L454.4 189.3 L458.0 186.7 L461.6 184.1 L465.2 181.5 L468.8 178.9 L472.4 176.3 L476.0 173.7 L479.6 171.2 L483.2 168.7 L486.8 166.2 L490.4 163.8 L494.0 161.4 L497.6 159.1 L501.2 156.7 L504.8 154.5 L508.4 152.2 L512.0 150.0 L515.6 147.9 L519.2 145.8 L522.8 143.8 L526.4 141.8 L530.0 139.9 L533.6 138.0 L537.2 136.2 L540.8 134.5 L544.4 132.8 L548.0 131.2 L551.6 129.7 L555.2 128.2 L558.8 126.8 L562.4 125.5 L566.0 124.3 L569.6 123.1 L573.2 122.0 L576.8 121.0 L580.4 120.0 L584.0 119.2 L587.6 118.4 L591.2 117.7 L594.8 117.0 L598.4 116.5 L602.0 116.0 L605.6 115.7 L609.2 115.4 L612.8 115.2 L616.4 115.0 L620.0 115.0 L623.6 115.0 L627.2 115.2 L630.8 115.4 L634.4 115.7 L638.0 116.0 L641.6 116.5 L645.2 117.0 L648.8 117.7 L652.4 118.4 L656.0 119.2 L659.6 120.0 L663.2 121.0 L666.8 122.0 L670.4 123.1 L674.0 124.3 L677.6 125.5 L681.2 126.8 L684.8 128.2 L688.4 129.7 L692.0 131.2 L695.6 132.8 L699.2 134.5 L702.8 136.2 L706.4 138.0 L710.0 139.9 L713.6 141.8 L717.2 143.8 L720.8 145.8 L724.4 147.9 L728.0 150.0 L731.6 152.2 L735.2 154.5 L738.8 156.7 L742.4 159.1 L746.0 161.4 L749.6 163.8 L753.2 166.2 L756.8 168.7 L760.4 171.2 L764.0 173.7 L767.6 176.3 L771.2 178.9 L774.8 181.5 L778.4 184.1 L782.0 186.7 L785.6 189.3 L789.2 192.0 L792.8 194.7 L796.4 197.3 L800.0 200.0" fill="none" stroke="#2f7fb8" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="560" y="70" font-size="14" fill="#5b6878">k = 1: about half is lit</text>
+<text x="462" y="52" font-size="14" fill="#5e8a12">k = 8: only 18.6% flashes</text>
+<text x="150" y="268" font-size="14" fill="#2f7fb8">Dashed sin θ: brightness drops below zero (wrong curve)</text>
+</svg><figcaption>Shifting to 0–1 and multiplying k times leaves only the region near the peak, which becomes the "flash."</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Move it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Raise the sharpness k from 1 and see how the firefly's light changes.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Just use the plain sine curve! It's the most famous up-and-down curve.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly</span>Oh yeah? Turn on "use plain sine" and look at the bottom of the graph.</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>The brightness goes below zero! On screen it just looks off, but the math is wrong, and the lit time is half the cycle.</div></div></div>
+  <div id="anim" data-hint="k를 1, 8, 30으로 바꿔 보세요. 아래 띠가 한 주기 중 켜져 있는 시간입니다." data-alt="각도를 빛으로 바꾸기 — 빛 곡선 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?sharp=1">Change these values in the 3D playground →</a>
+  <details class="fold"><summary>Watch again in the 15-second short <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 2 15-second short: a question, the experiment screen, and three numeric captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>When you dim a smartphone screen, the brightness doesn't drop in a straight line. It falls slowly at first and quickly at the end — choosing that curve shape is the same kind of work.</p></div><div><h3>In the field</h3><p>Lighting companies adjust bulb brightness with power curves (gamma curves) so it looks natural to the human eye. Synthesizers also set the rise and fall of a sound with curves.</p></div></div>
+  <div class="limit"><h3>Limits of this method — kept simple here</h3><p>A real firefly's light comes from a chemical reaction in its body (luciferin and oxygen), so it has an asymmetric shape: quick to turn on and a little slower to fade. Here we simplified it with a curve that is symmetric left and right.</p><p class="kicker" style="margin:6px 0 0">Winfree, A. T. (1980) The Geometry of Biological Time, Springer: the idea of treating light curves as functions of phase</p></div>
+  <div class="refs"><h3>Good to read together — other explainers from the lab</h3><ul><li><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/02_light.html">Structure-First Character Drawing Lab, Part 2: Light and Shadow</a> <span>Brightness = max(0, cos θ): another example of using cosine to set light</span></li><li><a href="https://adminmrobo.github.io/ai-nlp-data-analysis/08-3_transformer.html">Transformer (natural language data analysis lecture)</a> <span>How AI uses the periods of sine and cosine as &#x27;positions&#x27;</span></li></ul><p class="kicker" style="margin:4px 0 0">Full list: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Checking the same values in Python</h2>
+  <p>The code below copies this chapter's calculations as they are. The output and graph from actually running it are included.</p>
+  <details class="fold"><summary>Seeing it as Python code from the course (you don't need to know it) <span class="sub">python/ch02_glow.py</span></summary><div class="in">
+    <table class="parts"><tr><th>One line of code</th><th>Meaning</th></tr><tr><td><code>((1 + np.cos(th)) / 2) ** k</code></td><td>Multiply the cosine, rescaled to 0 to 1, by itself k times</td></tr><tr><td><code>2 * 0.5 ** (1 / k) - 1</code></td><td>The cos θ value at which brightness is 0.5 — solved in reverse</td></tr><tr><td><code>2 * np.arccos(c) / (2 * np.pi)</code></td><td>Angle where it is on ÷ full turn = fraction of time it is on</td></tr></table>
+    <pre class="code"><code># Chapter 2 light curve — brightness = ((1 + cos θ) ÷ 2)^k. The larger k, the shorter the flash within one cycle.
+# Run: python ch02_glow.py  →  ch02_glow.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def glow(th, k): return ((1 + np.cos(th)) / 2) ** k
+for th, name in ((0, &quot;0&quot;), (np.pi / 4, &quot;π/4&quot;), (np.pi / 2, &quot;π/2&quot;), (np.pi, &quot;π&quot;)):
+    print(f&quot;θ = {name}: k=1 → {glow(th, 1):.4f},  k=8 → {glow(th, 8):.4f}&quot;)
+def width(k):                                  # time with brightness ≥ 0.5 ÷ one period
+    c = 2 * 0.5 ** (1 / k) - 1
+    return 2 * np.arccos(c) / (2 * np.pi)
+for k in (1, 8, 30):
+    print(f&quot;k = {k}: time brightness exceeds 0.5 = {width(k) * 100:.1f}% of one period  (if period is 1 s, {width(k):.3f} s)&quot;)
+print(f&quot;Using sin θ directly, brightness at θ = 3π/2 is {np.sin(3 * np.pi / 2):.1f} → light becomes negative&quot;)
+
+th = np.linspace(-np.pi, np.pi, 600)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for k, col in ((1, &quot;#5b6878&quot;), (2, &quot;#2e9d6a&quot;), (8, &quot;#e0952f&quot;), (30, &quot;#e2577f&quot;)):
+    a1.plot(th, glow(th, k), color=col, label=f&quot;k = {k}&quot;)
+a1.plot(th, np.sin(th), color=&quot;#2f7fb8&quot;, ls=&quot;:&quot;, label=&quot;sin θ (wrong: goes negative)&quot;)
+a1.axhline(0.5, color=&quot;#c9d3dd&quot;, lw=1); a1.set_xlabel(&quot;phase θ (0 = flash)&quot;); a1.set_ylabel(&quot;brightness&quot;); a1.legend(fontsize=8); a1.set_ylim(-1.05, 1.05)
+a1.set_title(&quot;((1 + cos θ)/2)^k: bigger k, shorter flash&quot;)
+t = np.linspace(0, 4, 1200)
+a2.plot(t, glow(2 * np.pi * t, 8), color=&quot;#e0952f&quot;); a2.set_xlabel(&quot;time (s), T = 1 s, k = 8&quot;); a2.set_title(f&quot;Blink train: bright {width(8) * 100:.1f}% of the time&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch02_glow.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">θ = 0: k=1 → 1.0000,  k=8 → 1.0000
+θ = π/4: k=1 → 0.8536,  k=8 → 0.2817
+θ = π/2: k=1 → 0.5000,  k=8 → 0.0039
+θ = π: k=1 → 0.0000,  k=8 → 0.0000
+k = 1: time brightness exceeds 0.5 = 50.0% of one period  (if period is 1 s, 0.500 s)
+k = 8: time brightness exceeds 0.5 = 18.6% of one period  (if period is 1 s, 0.186 s)
+k = 30: time brightness exceeds 0.5 = 9.7% of one period  (if period is 1 s, 0.097 s)
+Using sin θ directly, brightness at θ = 3π/2 is -1.0 → light becomes negative</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch02_glow.ipynb">Run directly in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch02_glow.webp" alt="Turning angles into light — graph from running the light-curve Python code" loading="lazy"><figcaption class="kicker">Output of python/ch02_glow.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ If you want AI to write this code</h2>
+  <div class="prompt"><h3>Prompt to make the code</h3><button class="btn copy">Copy prompt</button><pre>Write code using Python (numpy, matplotlib) to compute a firefly 'light curve'.
+- Brightness b(θ) = ((1 + cos θ) ÷ 2)^k.
+- At θ = 0, π/4, π/2, π, print brightness for k = 1 and k = 8 to four decimal places.
+- For k = 1, 8, 30, print what percentage of one cycle the brightness exceeds 0.5 (solve cos θ = 2 × 0.5^(1/k) − 1 in reverse).
+- Print the brightness at θ = 3π/2 if sin θ is used directly.
+- Figure: on the left, the k = 1, 2, 8, 30 curves and a dotted sin θ; on the right, blinking over 4 seconds with period 1 s and k = 8. Graph text in English.</pre></div>
+  <div class="aicheck"><h3>AI check corner — check these first in AI-generated code</h3><ol><li>Does it raise cos θ or sin θ directly to the k-th power instead of using (1 + cos θ) ÷ 2? If k is even, it brightens again at θ = π, so it blinks twice per cycle.</li><li>Does it take the flash moment as θ = π/2 and use sin? The calculation runs, but it conflicts with Chapter 1's 'the moment it passes one full turn = flash'. It should give 1 at θ = 0.</li><li>Does it estimate the time above 0.5 for k = 8 as 50% ÷ 8 = 6.25%? The correct answer is 18.6%. Exponentiation does not shrink like division.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows typical mistakes when writing code like this. To check it for real, save the AI-generated code as <code>ai.py</code> and compare it against reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. (1 + 0) ÷ 2 = 0.5를 여덟 번 곱하면 0.0039, 거의 꺼진 상태입니다." data-wrong="θ = π/2에서 cos θ = 0이라 괄호 안은 0.5예요. 0.5를 여덟 번 곱해 보세요."><b>Question 1. When k = 8, roughly how bright is θ = π/2 (90 degrees)?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="0">0.0625</button><button class="opt" data-ok="1">0.0039</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 + cos θ) ÷ 2 &gt; 0.5는 cos θ &gt; 0, 한 바퀴의 절반입니다. 반딧불이라기엔 너무 오래 켜져 있지요." data-wrong="(1 + cos θ) ÷ 2 &gt; 0.5가 되려면 cos θ가 0보다 커야 해요."><b>Question 2. When k = 1, what percentage of one cycle is the brightness above 0.5?</b><div class="opts"><button class="opt" data-ok="0">18.6%</button><button class="opt" data-ok="1">50%</button><button class="opt" data-ok="0">100%</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. cos θ는 −1까지 내려가지만 빛은 음수가 될 수 없습니다." data-wrong="cos θ의 가장 작은 값은 얼마인가요? 빛이 그만큼 될 수 있을까요?"><b>Question 3. Why convert cos θ into (1 + cos θ) ÷ 2 instead of using cos θ directly?</b><div class="opts"><button class="opt" data-ok="0">Because it is faster to compute</button><button class="opt" data-ok="1">To keep brightness between 0 and 1 (removing negative brightness)</button><button class="opt" data-ok="0">To make it blink twice</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">Printable worksheet (3 questions · experiment record sheet · AI result check sheet · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>We turned rhythm into light. But if each firefly blinks only to its own rhythm, the meadow stays scattered forever. In the next chapter we look at the rule that lets two fireflies see each other's light and match their rhythm.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← Previous chapter</small>Chapter 1 Phase</a><a class="next" href="ch03.html"><small>Next chapter →</small>Chapter 3 Coupling</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Light curve</dt><dd>The function that turns phase θ into brightness. Here it is ((1 + cos θ) ÷ 2)^k</dd><dt>Cosine</dt><dd>A function that swings between −1 and 1 depending on the angle. It equals 1 at θ = 0</dd><dt>Sharpening with powers</dt><dd>Multiplying values between 0 and 1 many times leaves only values near 1</dd></dl>
+  <p class="kicker">Concepts and relations from every chapter are available in the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 각도를 빛으로 바꾸기 — 빛 곡선 · 반딧불이 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"반딧불이 수학 연구실 · creature_math_05_firefly","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 2: Turning Angles into Light — Light Curve · Firefly Math Lab", "number": "02", "series": "Firefly Math Lab · creature_math_05_firefly", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 각도를 빛으로 바꾸기 — 빛 곡선 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "title_ko": "2장 각도를 빛으로 바꾸기 — 빛 곡선 · 반딧불이 수학 연구실", "series_ko": "반딧불이 수학 연구실 · creature_math_05_firefly", "suggestedCitation_ko": "안상선 (2026). 2장 각도를 빛으로 바꾸기 — 빛 곡선 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "language": ["en"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

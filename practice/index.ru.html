@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Последняя глава · практическая тетрадь · лаборатория синхронизации светлячков</title>
+<meta name="author" content="Ан Санъсон (генеральный директор M-Robo)">
+<meta name="description" content="Пульт праздничной подсветки, лаборатория сердечного ритма, командный пункт дрон-шоу — тренировочная тетрадь, в которой вы сами управляете виртуальными производствами с синхронизацией светлячков">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Практическая тетрадь · лаборатория синхронизации светлячков">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав">
+  <a href="../index.html">Начало</a><a href="../ch01.html">1 Фаза</a><a href="../ch02.html">2 Кривая свечения</a><a href="../ch03.html">3 Связь</a><a href="../ch04.html">4 Метод Эйлера</a><a href="../ch05.html">5 Индекс порядка</a><a href="../ch06.html">6 Порог Курамото</a><a href="../ch07.html">7 Экспоненциальное затухание</a><a href="./" class="on">Тетрадь последней главы</a><a href="../playground.html">Площадка</a>
+</nav>
+<div class="kicker">Лаборатория синхронизации светлячков · последняя глава</div>
+<h1>Практическая тетрадь — управляем виртуальным производством с помощью математики светлячков</h1>
+<p class="lead">Здесь вы примените посчитанное в трёх виртуальных производствах. Зелёные блоки — <b>условия среды</b>, которые изменить нельзя; синие — <b>решения</b>, которые выбираете вы. Миссия засчитывается только после того, как вы сами подвигаете значения.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#festival" data-tab="festival">① Пульт праздничной подсветки</a>
+  <a href="#heart" data-tab="heart">② Лаборатория сердечного ритма</a>
+  <a href="#drone" data-tab="drone">③ Командный пункт дрон-шоу</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Что спрашивают все три сцены</h2>
+  <p>Во всех трёх местах выяснилось, что «чем сильнее тянуть, тем лучше» — верно лишь отчасти. В праздничной подсветке при порогах чуть выше 2γ r оставался низким и картинка выглядела неубедительно, а для полного эффекта нужен был бюджет на мощность. В лаборатории сердечного ритма пульс, едва совпавший (Δω ≈ K), отставал почти на 90 градусов, что опасно. В дрон-шоу большее притяжение быстрее приводило к совпадению, но как только произведение dt × K превышало 2, всё раскачивалось и так и не совпадало. Решать можно только, учитывая порог (глава 6), остаточный сдвиг asin(Δω ÷ K) (глава 3), условие размера шага dt × K &lt; 2 (глава 4) и время ln 100 ÷ K (глава 7) вместе.</p>
+  <p class="relax">Цифры в этой тетради — учебные примеры. Это не рекомендации по реальным световым установкам, медицинским приборам или управлению дронами. Модели упрощены так, как указано в каждой главе (среднее поле с распределением ритмов Лоренца, фиксация фаз двух осцилляторов, линейное приближение у самой границы совпадения). Настоящая синхронизация сердечного ритма гораздо сложнее и требует решения медицинских специалистов.</p>
+</div>
+
+<footer class="foot">Текст · Ан Сан-сон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · записи остаются только на этой вкладке и не сохраняются.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Доктор', '../img/cast/doctor.png', 'doctor'], bot: ['АбаБот', '../img/cast/jupanbot.png', 'bot'], fly: ['Дрозофила', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Хару', '../img/cast/haru.png', ''], sia: ['Сия', '../img/cast/sia.png', ''], moa: ['Моа', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const TAU = Math.PI * 2, deg = x => x * 180 / Math.PI;
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="График: ${ylabel}"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="15" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="15" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="15" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="15" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="15" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="15" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="15" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 축제 조명 관제실 (6장 문턱·5장 r) ──────────────────────
+const TARGET_R = 0.9;
+const rOf = (K, g) => K > 2 * g ? Math.sqrt(1 - 2 * g / K) : 0;
+const FEST = {
+  id: 'festival', title: '① Пульт праздничной подсветки', learn: [['../ch06.html', '6 глава Порог Курамото'], ['../ch05.html', '5 глава Индекс порядка']],
+  situation: `На речном празднике развешивают 400 беспроводных фонариков в виде светлячков. У каждого фонарика свой ритм (разброс γ), и они подстраиваются друг под друга, обмениваясь сигналами (сила K). Чтобы зрители увидели, что «всё загорелось разом», индекс порядка r должен быть не ниже ${TARGET_R}. Каждая единица силы сигнала стоит 80 Вт, а бюджет ограничен. При текущей настройке (K = 0,2) фонарики мигают вразнобой.`,
+  env: [{ k: 'g', label: 'Разброс ритмов γ (рад/с)', min: 0.05, max: 0.3, step: 0.01, v: 0.12, d: 2 },
+        { k: 'budget', label: 'Бюджет мощности (Вт)', min: 80, max: 320, step: 10, v: 160, d: 0 }],
+  dec: [{ k: 'K', label: 'Сила сигнала K', min: 0, max: 4, step: 0.02, v: 0.2, d: 2 }],
+  compute(v) {
+    const r = rOf(v.K, v.g), P = 80 * v.K, ok = r >= TARGET_R && P <= v.budget, Kneed = 2 * v.g / (1 - TARGET_R ** 2);
+    const xs = [], ys = [], ps = []; for (let K = 0; K <= 4.0001; K += 0.02) { xs.push(K); ys.push(rOf(K, v.g)); ps.push(80 * K); }
+    return {
+      res: { r, P, ok, Kneed },
+      cards: [
+        { l: `Индекс порядка r (не ниже ${TARGET_R})`, v: f(r, 3), good: r >= TARGET_R },
+        { l: 'Порог 2γ', v: f(2 * v.g, 2), good: v.K > 2 * v.g },
+        { l: `Мощность (бюджет ${v.budget} Вт)`, v: f(P, 0) + ' W', good: P <= v.budget },
+        { l: `Нужный K для r ${TARGET_R} = 2γ ÷ (1 − r²)`, v: f(Kneed, 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ys }], xmin: 0, xmax: 4, ymin: 0, ymax: 1, bands: [[Kneed, Math.min(4, v.budget / 80), '#2e9d6a']],
+        vlines: [{ x: 2 * v.g, c: '#e2577f', t: 'Порог 2γ' }], marks: [{ x: v.K, y: r, c: '#1b2430', t: 'Ваш выбор r ' + f(r, 2) }], xlabel: 'Сила сигнала K', ylabel: 'r = √(1 − 2γ ÷ K) · зелёный = и цель, и бюджет выполнены' }),
+      g1c: `Устройство: до порога ${f(2 * v.g, 2)} r = 0, после перехода резко растёт и медленно приближается к 1. Для r ${TARGET_R} нужен порог, умноженный на ${f(1 / (1 - TARGET_R ** 2), 1)}.`,
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ps }], xmin: 0, xmax: 4, ymin: 0, ymax: 330, vlines: [{ x: v.budget / 80, c: '#2e9d6a', t: 'Предел бюджета' }], marks: [{ x: v.K, y: P, c: '#e2577f', t: f(P, 0) + ' W' }], xlabel: 'Сила сигнала K', ylabel: 'Мощность (Вт)' }),
+      g2c: `Стоимость: мощность = 80 Вт × K. Бюджетом ${v.budget} Вт можно покрыть K до ${f(v.budget / 80, 2)}.`,
+      talk: [
+        ['doctor', ok ? `r = ${f(r, 3)}, мощность ${f(P, 0)} Вт — и то и другое выполнено.` : r < TARGET_R ? (v.K <= 2 * v.g ? `K ${f(v.K, 2)} ниже порога ${f(2 * v.g, 2)}. Сколько ни жди, фонарики мигают вразнобой.` : `Порог пройден, но при r ${f(r, 2)} зрители видят «почти». Нужно поднять K до ${f(Kneed, 2)}.`) : `r уже превышен, но мощность выходит за бюджет на ${f(P - v.budget, 0)} Вт. Снизьте K примерно до ${f(Kneed, 2)}.`],
+        ['moa', `Докладываю. √(1 − ${f(2 * v.g, 2)} ÷ ${f(v.K, 2)}) = ${f(r, 3)}, а мощность 80 × ${f(v.K, 2)} = ${f(P, 0)} Вт.`],
+        ['fly', ok ? 'Хорошо. А если сегодня жарко и разброс ритмов растёт (γ↑)? Поднимите γ в 1,5 раза.' : 'Разве не достаточно просто перейти порог? Сделайте K чуть больше 2γ.'],
+        ['bot', 'Если выставить максимум силы, будет r = 1 всегда!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Чтобы зрители видели один такт', s: `r не ниже ${TARGET_R}, мощность в бюджете`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Наблюдение о ловушке: если порог едва перейти', s: 'Сделайте K больше порога 2γ, но не выше 1,2 от порога, и посмотрите, что r ниже 0,45', check: (v, r) => v.K > 2 * v.g && v.K <= 2.4 * v.g && r.r < 0.45 },
+    { t: 'Если условия меняются: жаркая ночь', s: 'Поднимите разброс γ хотя бы в 1,5 раза от значения на первом успехе, оставьте бюджет тем же и заново добейтесь первой миссии', check: (v, r, st) => !!st.m1 && v.g >= st.m1.g * 1.5 - 1e-9 && v.budget === st.m1.budget && r.ok },
+  ],
+};
+
+// ── 장면 ② 심장 박동 연구소 (3장 결합·1장 위상) ──────────────────────
+const HEART = {
+  id: 'heart', title: '② Лаборатория сердечного ритма', learn: [['../ch03.html', '3 глава Связь'], ['../ch01.html', '1 глава Фаза']],
+  situation: 'Пучок клеток сердечной мышцы в чашке Петри сам бьётся примерно каждые 0,86 секунды. Исследователи хотят синхронизировать клетки с электрическим стимулятором, который задаёт ритм 0,80 секунды. Сильный стимул (K) помогает совпасть, но клетки могут повредиться, поэтому есть предел. Если остаточное отставание (φ*) после синхронизации превышает 20 градусов, измерения портятся. При текущей силе стимула (0,3) ритм не совпадает.',
+  env: [{ k: 'Th', label: 'Собственный ритм клеток (сек.)', min: 0.7, max: 1.0, step: 0.005, v: 0.86, d: 3 },
+        { k: 'Tp', label: 'Период стимула (с)', min: 0.7, max: 1.0, step: 0.005, v: 0.80, d: 3 },
+        { k: 'Kmax', label: 'Безопасный предел (сила стимула)', min: 1, max: 5, step: 0.1, v: 3, d: 1 }],
+  dec: [{ k: 'K', label: 'Сила стимула K', min: 0, max: 5, step: 0.02, v: 0.3, d: 2 }],
+  compute(v) {
+    const dw = TAU * Math.abs(1 / v.Tp - 1 / v.Th), lock = dw <= v.K, lag = lock ? Math.asin(dw / v.K) : NaN;
+    const ok = lock && deg(lag) <= 20 && v.K <= v.Kmax, beat = dw > 0 ? TAU / dw : Infinity, Kneed = dw / Math.sin(20 * Math.PI / 180);
+    const xs = [], ys = []; for (let p = -Math.PI; p <= Math.PI + 1e-9; p += Math.PI / 60) { xs.push(p); ys.push(dw - v.K * Math.sin(p)); }
+    const kx = [], ky = []; for (let K = 0.02; K <= 5.0001; K += 0.02) { kx.push(K); ky.push(K >= dw ? deg(Math.asin(dw / K)) : 95); }
+    return {
+      res: { dw, lock, lag, ok, Kneed },
+      cards: [
+        { l: 'Врождённая разница Δω = 2π|1/T стимула − 1/T клетки|', v: f(dw, 3), good: true },
+        { l: 'Сошлось? (Δω ≤ K)', v: lock ? 'Да' : 'Нет', good: lock },
+        { l: 'Оставшееся отставание φ* (не более 20°)', v: lock ? f(deg(lag), 1) + '°' : '—', good: lock && deg(lag) <= 20 },
+        { l: `Сила стимула (предел ${f(v.Kmax, 1)})`, v: f(v.K, 2), good: v.K <= v.Kmax },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: -Math.PI, xmax: Math.PI, ymin: -5, ymax: 5, zero: true, marks: lock ? [{ x: lag, y: 0, c: '#2e9d6a', t: 'φ* ' + f(deg(lag), 1) + '°' }] : [], xlabel: 'Разность фаз φ (рад)', ylabel: 'Скорость разницы Δω − K sin φ' }),
+      g1c: lock ? `Структура: кривая пересекает ноль — разность останавливается. Сейчас φ* = asin(${f(dw, 3)} ÷ ${f(v.K, 2)}) = ${f(lag, 3)} рад.` : `Структура: кривая всегда выше нуля, разность растёт. Без подстройки вспышки совпадают раз в ${f(beat, 1)} с (глава 1).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }], xmin: 0, xmax: 5, ymin: 0, ymax: 95, vlines: [{ x: v.Kmax, c: '#e2577f', t: 'Безопасный предел' }, { x: dw, c: '#8a6fd1', t: 'Δω' }], marks: [{ x: v.K, y: lock ? deg(lag) : 95, c: '#1b2430', t: 'Мой выбор' }], xlabel: 'Сила стимула K', ylabel: 'Оставшееся отставание φ* (°)' }),
+      g2c: `Результат: чтобы отставание было не больше 20°, нужно K ≥ Δω ÷ sin 20° = ${f(Kneed, 2)}. Сразу выше Δω отставание близко к 90°.`,
+      talk: [
+        ['doctor', ok ? `Сошлось с отставанием ${f(deg(lag), 1)}° в пределах безопасной силы.` : !lock ? `Δω ${f(dw, 3)} больше K ${f(v.K, 2)}, поэтому не сошлось.` : v.K > v.Kmax ? `Сошлось, но сила стимула ${f(v.K, 2)} превышает безопасный предел ${f(v.Kmax, 1)}.` : `Сошлось, но отставание ${f(deg(lag), 1)}°. Поднимите K до ${f(Kneed, 2)} и выше.`],
+        ['haru', `Докладываю: 2π × |1/${f(v.Tp, 3)} − 1/${f(v.Th, 3)}| = ${f(dw, 3)}, и ${lock ? `asin(${f(dw / v.K, 3)}) = ${f(deg(lag), 1)}도 늦게 따라옵니다` : '아직 박자가 미끄러집니다'}.`],
+        ['fly', ok ? 'А если клетка за день замедлится (0,9 с)? Измените период клетки.' : 'Просто сделай K чуть больше Δω.'],
+        ['bot', lock ? 'Сошлось, поэтому отставание 0°!' : 'Подождите немного — сойдётся само!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Безопасная подстройка ритма', s: 'Сошлось, отставание не больше 20°, сила стимула в безопасном пределе', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Наблюдение ловушки: едва сошлось', s: 'Сделайте K больше Δω, но не выше 1,1 Δω, и посмотрите, как отставание превышает 65°', check: (v, r) => r.lock && v.K <= 1.1 * r.dw && deg(r.lag) > 65 },
+    { t: 'Если условия меняются: период клетки', s: 'Измените собственный период клетки больше чем на 0,02 с от первого успеха, оставьте безопасный предел и снова выполните первую миссию', check: (v, r, st) => !!st.m1 && Math.abs(v.Th - st.m1.Th) >= 0.02 - 1e-9 && v.Kmax === st.m1.Kmax && r.ok },
+  ],
+};
+
+// ── 장면 ③ 드론 쇼 지휘소 (4장 오일러·7장 지수 감쇠) ──────────────────────
+const DRONE = {
+  id: 'drone', title: '③ Пункт управления дроншоу', learn: [['../ch04.html', 'Глава 4: метод Эйлера'], ['../ch07.html', 'Глава 7: экспоненциальное затухание']],
+  situation: 'Чтобы 500 дронов мигали подсветкой вместе, после взлёта разность ритмов (сначала 1 рад) нужно уменьшить до 0,01 рад к сроку. Дрон раз в шаг связи dt получает общий ритм и поправляет его на K (один шаг Эйлера из главы 4). Чем чаще связь, тем больше расход батареи. При текущей настройке (K = 0,5) срок сильно превышен.',
+  env: [{ k: 'deadline', label: 'Срок (с)', min: 1, max: 10, step: 0.5, v: 4, d: 1 },
+        { k: 'rate', label: 'Лимит связи (раз в секунду)', min: 2, max: 30, step: 1, v: 10, d: 0 }],
+  dec: [{ k: 'K', label: 'Сила подстройки K', min: 0.1, max: 12, step: 0.05, v: 0.5, d: 2 },
+        { k: 'dt', label: 'Шаг связи dt (с)', min: 0.02, max: 1, step: 0.01, v: 0.2, d: 2 }],
+  compute(v) {
+    const q = 1 - v.K * v.dt, a = Math.abs(q), stable = a < 1, smooth = q >= 0;
+    const steps = stable ? Math.ceil(Math.log(0.01) / Math.log(a)) : Infinity, T = steps * v.dt, ideal = Math.log(100) / v.K;
+    const ok = stable && smooth && T <= v.deadline && 1 / v.dt <= v.rate + 1e-9;
+    const xs = [], ys = []; let d = 1; for (let i = 0; i <= 60; i++) { const t = i * v.dt; if (t > 10) break; xs.push(t); ys.push(Math.log10(Math.max(1e-3, Math.min(10, Math.abs(d))))); d *= q; }
+    const kx = [], ky = [], ki = []; for (let K = 0.1; K <= 12.0001; K += 0.05) { const aa = Math.abs(1 - K * v.dt); kx.push(K); ky.push(aa < 1 ? Math.min(12, Math.ceil(Math.log(0.01) / Math.log(aa)) * v.dt) : 12); ki.push(Math.min(12, Math.log(100) / K)); }
+    return {
+      res: { stable, smooth, T, ok },
+      cards: [
+        { l: `Время до 1/100 (срок ${f(v.deadline, 1)} с)`, v: stable ? f(T, 2) + 'И' : 'Не сошлось', good: stable && T <= v.deadline },
+        { l: 'Доля, остающаяся после шага, 1 − K × dt', v: f(q, 2), good: smooth && stable },
+        { l: `Число связей (не более ${v.rate} в секунду)`, v: f(1 / v.dt, 1) + 'раз', good: 1 / v.dt <= v.rate + 1e-9 },
+        { l: 'Идеальное время (dt → 0) ln 100 ÷ K', v: f(ideal, 2) + 'И', good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: stable ? '#2f7fb8' : '#e2577f', y: ys }], xmin: 0, xmax: Math.max(xs[xs.length - 1], 0.5), ymin: -3, ymax: 1, vlines: [{ x: Math.min(v.deadline, Math.max(xs[xs.length - 1], 0.5)), c: '#2e9d6a', t: 'Срок' }], xlabel: 'Время (с)', ylabel: 'log₁₀(разность ритмов): −2 = 0,01 рад' }),
+      g1c: stable ? (smooth ? `Структура: на каждом шаге уменьшается в ${f(q, 2)} раз, на логарифмической шкале — прямая ступенька (глава 7).` : `Структура: остающаяся доля отрицательна (${f(q, 2)}), поэтому знак меняется на каждом шаге и колеблется. Уменьшается, но огни дронов мигают вразнобой.`) : `Структура: |1 − K × dt| = ${f(a, 2)} ≥ 1, поэтому разность на каждом шаге растёт (колебания главы 4).`,
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: ky }, { c: '#8a96a3', y: ki }], xmin: 0.1, xmax: 12, ymin: 0, ymax: 12, vlines: [{ x: 2 / v.dt, c: '#e2577f', t: 'K × dt = 2' }], marks: [{ x: v.K, y: Math.min(12, stable ? T : 12), c: '#1b2430', t: 'Мой выбор' }], xlabel: 'Сила подстройки K', ylabel: 'Время до 1/100 (с) · серое = ln 100 ÷ K' }),
+      g2c: `Результат: с ростом K скорость растёт, но при K × dt больше 1 начинаются колебания, а при K > ${f(2 / v.dt, 1)} (K × dt больше 2) никогда не сойдётся.`,
+      talk: [
+        ['doctor', ok ? `Сошлось за ${f(T, 2)} с, колебаний нет.` : !stable ? `K × dt = ${f(v.K * v.dt, 2)}, больше 2. Каждая подстройка перескакивает на ещё большее отклонение в другую сторону.` : !smooth ? `Сошлось, но знак меняется на каждом шаге и огни мигают (K × dt > 1).` : 1 / v.dt > v.rate ? `Связь нужна ${f(1 / v.dt, 1)} раз в секунду, что превышает лимит ${v.rate}.` : `Потребовалось ${f(T, 2)} с, что больше срока ${f(v.deadline, 1)} с. Поднимите K.`],
+        ['sia', `Докладываю: на каждом шаге в ${f(q, 3)} раз, до 0,01 — ${stable ? steps + '걸음 × ' + f(v.dt, 2) + '초 = ' + f(T, 2) + '초' : '닿지 못합니다'}.`],
+        ['fly', ok ? 'А если срок сократить вдвое? Измените срок на половину.' : 'При максимальном K будет быстрее всего, верно? Попробуйте.'],
+        ['bot', 'Чем реже связь, тем меньше расход батареи! Поставьте dt 1 с!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'В срок и без колебаний', s: 'К сроку до 1/100, 1 − K × dt ≥ 0, в пределах лимита связи', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Наблюдение ловушки: если подстраивать слишком сильно', s: 'Оставьте шаг связи прежним, поднимите K и посмотрите, как K × dt превышает 2 и сходимости никогда не будет', check: (v, r) => !r.stable },
+    { t: 'Если условия меняются: срок вдвое короче', s: 'Сократите срок вдвое или более от значения первого успеха, оставьте лимит связи и снова выполните первую миссию', check: (v, r, st) => !!st.m1 && v.deadline <= st.m1.deadline / 2 + 1e-9 && v.rate === st.m1.rate && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { festival: FEST, heart: HEART, drone: DRONE };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || FEST;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Условия среды (зелёный)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Мои решения (синий)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Миссии</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Вернуться к месту изучения: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Проверка начнётся, когда вы сами сдвинете значения.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'festival'); const S = SCENES[id] || FEST, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

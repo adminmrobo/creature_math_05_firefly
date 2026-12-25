@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_05_firefly_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-bob: Burchakni sanash orqali taktni sanash — faza · Chaqnoq qurtlar matematika laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Chaqmoqqurt “hozirgi taktning qayerdaligi”ni soat strelkasiga o‘xshash bitta θ burchak bilan hisoblaydi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1-bob burchak bilan taktlarni sanash — faza">
+<meta property="og:description" content="Chaqmoqqurt “hozirgi taktning qayerdaligi”ni soat strelkasiga o‘xshash bitta θ burchak bilan hisoblaydi.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_05_firefly/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "박자를 각도로 세기 — 위상", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["위상", "각속도", "라디안"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="1-bob: Burchakni sanash orqali taktni sanash — faza · Chaqnoq qurtlar matematika laboratoriyasi">
+<meta name="dc.title" content="1-bob: Burchakni sanash orqali taktni sanash — faza · Chaqnoq qurtlar matematika laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chaqmoqqurt matematika laboratoriyasi · creature_math_05_firefly">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html" class=on>1 Faza</a><a href="ch02.html">2 Yorug‘lik egri chizig‘i</a><a href="ch03.html">3 Bog‘lanish</a><a href="ch04.html">4 Eyler usuli</a><a href="ch05.html">5 Tartib ko‘rsatkichi</a><a href="ch06.html">6 Kuramoto chegarasi</a><a href="ch07.html">7 Eksponensial so‘nish</a><a href="practice/">Oxirgi bob mashqxonasi</a><a href="playground.html">O‘yin maydoni</a></nav>
+<div class="kicker">Chaqnoq qurtlar matematika laboratoriyasi · 1-bob</div>
+<h1>Burchakni sanash orqali taktni sanash — faza</h1>
+<figure class="hero"><img src="img/scene_01_sia_phase_clock.webp" alt="Sia katta soat tsiferblati oldida tepaga ishora qiladi. Soat strelkasi tepaga kelganda soat ustida o‘tirgan chaqnoq qurt bot dumi yonadi." width="1200" height="675"><figcaption>Sia katta soat tsiferblati oldida tepaga ishora qiladi. Soat strelkasi tepaga kelganda soat ustida o‘tirgan chaqnoq qurt bot dumi yonadi.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlar uchun — bobni 3 qatorda</h3>
+  <ol><li><b>Nima qilamiz:</b> chaqnoq qurt taktning hozir qayerdaligini soat strelkasiga o‘xshash bitta burchak θ bilan sanaydi.</li><li><b>Nega muhim:</b> faqat chaqnash paytiga qarasangiz, keyingi chaqnashni yoki ikkitasi qachon yana birga chaqnashini hisoblab bo‘lmaydi. Burchak bilan sanasangiz, bitta qo‘shish yetarli.</li><li><b>Amaliyotda:</b> yurak stimulyatori, g‘ildirakning aylanishi, o‘zgaruvchan tok, svetofor davri va smartfon soati taktni xuddi shu usulda sanaydi.</li></ol>
+  <p class="note">Kod va formulalarni bilish shart emas. Python kodi pastdagi yig‘iladigan qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="on">1 Faza</span><i>→</i><span class="">2 Yorug‘lik egri chizig‘i</span><i>→</i><span class="">3 Bog‘lanish</span><i>→</i><span class="">4 Eyler usuli</span><i>→</i><span class="">5 Tartib ko‘rsatkichi</span><i>→</i><span class="">6 Kuramoto chegarasi</span><i>→</i><span class="">7 Eksponensial so‘nish</span></div>
+</div>
+<nav class="jump" aria-label="Bu bobdagi tezkor havolalar"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma’nosi</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ So‘rov</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Sia, bitta chaqnoq qurt har soniyada chaqnaydi. 0,25 soniyadan keyin u qanday holatda bo‘ladi?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>O‘chiq bo‘lishi kerak. Lekin «o‘chiq» deyish bilan 0,25 soniyami yoki 0,75 soniyami ekanini farqlab bo‘lmaydi.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Shuning uchun bugun taktni soat strelkasining burchagi bilan sanaymiz. Strelka tepaga kelganda bir marta chaqnaydi.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega bu usul ishlatiladi</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega bu usul ishlatiladi</h3>
+      <p><b>Muammo</b> — chaqnoq qurt faqat yonib-o‘chayotganini ko‘rsatadi. Lekin bir-biriga moslashish uchun keyingi chaqnashgacha qancha vaqt qolganini bilish kerak.</p>
+      <p><b>Oldingi usulning chegarasi</b> — faqat «oxirgi chaqnagan vaqt»ni yozib qo‘ysangiz, takti biroz farq qiladigan ikki qurt qachon yana birga chaqnashini har safar jadval chizib sanashga to‘g‘ri keladi.</p>
+      <p><b>Yechim</b> — taktni 0 dan 2π gacha (bir to‘liq aylanish) aylanadigan θ burchak bilan sanaymiz. Har soniyada ω ga aylanadi va bir to‘liq aylanishdan o‘tganda chaqnaydi. Keyingi holat: θ + ω × vaqt.</p>
+      <div class="easy"><b>Oddiy qilib aytganda</b> soat soniyasi strelkasi kabi. Soniya strelkasi 12 ga kelganda «tak» deydi; oraliqda faqat strelka burchagiga qarab hozir necha soniya bo‘lganini bilasiz.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> 2π raqami doim chiqyapti. Nega 360 daraja deb emas, 2π deb yozilgan?</div></div>
+      <p class="school">Maktab matematikasi bo‘yicha: doira burchagi (gradus va radian), bo‘lish va «qoldiq»</p>
+      <div class="formula">Burchak tezligi ω = 2π ÷ T<br>Faza θ(t) = θ₀ + ω × t   (2π dan oshsa chaqnaydi, yana 0 dan)</div>
+      <table class="parts"><tr><th>Bo‘lak</th><th>O‘qish va ma’nosi</th></tr><tr><td><b>T</b></td><td>Yolg‘iz bo‘lganda bir marta chaqnash uchun ketadigan vaqt (davr). Bu yerda 1 soniya</td></tr><tr><td><b>2π</b></td><td>Bir to‘liq aylanish. 360 gradus bilan bir xil burchak, «radius 1 bo‘lgan doira aylanasi» bilan o‘lchangan (radian)</td></tr><tr><td><b>ω (omega)</b></td><td>1 soniyada aylanadigan burchak. Burchak tezligi</td></tr><tr><td><b>θ (teta)</b></td><td>Hozirgi taktning o‘rni. Faza</td></tr></table>
+      <h3 style="margin-top:12px">Raqam bilan bir marta ko‘rib chiqing</h3>
+      <ul class="calc"><li>T = 1 soniya → ω = 2π ÷ 1 = <b>6,283</b> radian/soniya</li><li>0,25 soniyadan keyin → θ = 6,283 × 0,25 = <b>1,571</b> radian = 90 daraja → bir aylanishning to‘rtdan biri, hali o‘chiq</li><li>1 soniyadan keyin → θ = 6,283 = 2π → bir aylanish → <b>chaqnadi</b></li><li>Davri 1,0 soniya va 1,1 soniya bo‘lgan ikki qurt birga chaqnagandan keyin yana birga chaqnashi: 1,0 × 1,1 ÷ (1,1 − 1,0) = <b>11 soniya</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> Burchakka faqat ω × vaqtni qo‘shish kerak ekan, jadval chizmasdan ham qachon chaqnashini darhol bilaman.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bu yerda to‘xtab olishingiz mumkin. Yuqoridagi hisob pastdagi tajriba panelida va Python kodida xuddi shu qiymatlar bilan chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko‘rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Chapda soat strelkasi kabi aylanadigan faza θ, tepada chaqnaydi. O‘ngda davri 1,0 soniya va 1,1 soniya bo‘lgan ikki chaqnoq qurt chaqnashi 11 soniyadan keyin yana mos kelishi tasvirlangan">
+<rect width="860" height="300" fill="#fff"/>
+<circle cx="170" cy="150" r="100" fill="#f6f8fb" stroke="#c9d3dd" stroke-width="3"/>
+<circle cx="170" cy="50" r="14" fill="#c6e85a" stroke="#8fbf2f" stroke-width="3"/><text x="194" y="44" font-size="14" fill="#5e8a12">θ = 0 = 2π chaqnaydi</text>
+<line x1="170" y1="150" x2="270" y2="150" stroke="#2f7fb8" stroke-width="4"/><circle cx="270" cy="150" r="7" fill="#2f7fb8"/>
+<path d="M170 90 A60 60 0 0 1 230 150" fill="none" stroke="#e0952f" stroke-width="3"/>
+<text x="214" y="104" font-size="14" fill="#e0952f">ω × 0,25 soniya</text>
+<text x="244" y="178" font-size="14" fill="#2f7fb8">θ = 1,571 (90 daraja)</text>
+<text x="60" y="290" font-size="14" fill="#5b6878">Strelka tepadan o‘tganda bir marta chaqnaydi</text>
+<line x1="380" y1="120" x2="840" y2="120" stroke="#e3e8ee"/><line x1="380" y1="200" x2="840" y2="200" stroke="#e3e8ee"/>
+<text x="380" y="100" font-size="14" fill="#2f7fb8">T = 1,0 soniya</text><text x="380" y="180" font-size="14" fill="#e0952f">T = 1,1 soniya</text>
+<g fill="#2f7fb8"><rect x="390" y="108" width="6" height="24" rx="3"/><rect x="426" y="108" width="6" height="24" rx="3"/><rect x="462" y="108" width="6" height="24" rx="3"/><rect x="498" y="108" width="6" height="24" rx="3"/><rect x="534" y="108" width="6" height="24" rx="3"/><rect x="570" y="108" width="6" height="24" rx="3"/><rect x="606" y="108" width="6" height="24" rx="3"/><rect x="642" y="108" width="6" height="24" rx="3"/><rect x="678" y="108" width="6" height="24" rx="3"/><rect x="714" y="108" width="6" height="24" rx="3"/><rect x="750" y="108" width="6" height="24" rx="3"/><rect x="786" y="108" width="6" height="24" rx="3"/></g>
+<g fill="#e0952f"><rect x="390.0" y="188" width="6" height="24" rx="3"/><rect x="429.6" y="188" width="6" height="24" rx="3"/><rect x="469.2" y="188" width="6" height="24" rx="3"/><rect x="508.8" y="188" width="6" height="24" rx="3"/><rect x="548.4" y="188" width="6" height="24" rx="3"/><rect x="588.0" y="188" width="6" height="24" rx="3"/><rect x="627.6" y="188" width="6" height="24" rx="3"/><rect x="667.2" y="188" width="6" height="24" rx="3"/><rect x="706.8" y="188" width="6" height="24" rx="3"/><rect x="746.4" y="188" width="6" height="24" rx="3"/><rect x="786.0" y="188" width="6" height="24" rx="3"/></g>
+<rect x="381" y="96" width="24" height="126" rx="6" fill="none" stroke="#8fbf2f" stroke-width="2"/>
+<rect x="777" y="96" width="24" height="126" rx="6" fill="none" stroke="#8fbf2f" stroke-width="2"/>
+<text x="378" y="246" font-size="14" fill="#5e8a12">0 soniya birga</text><text x="752" y="246" font-size="14" fill="#5e8a12">11 soniyadan keyin yana birga</text>
+<text x="420" y="290" font-size="14" fill="#5b6878">Har bir chaqnashda 0,1 soniyalik farq yig‘ilib, bir aylanishga 11 soniya kerak bo‘ladi</text>
+</svg><figcaption>Chaqnashlar orasidagi «hozir qayerda» ni bitta burchak bilan sanasangiz, keyingi chaqnash va qayta uchrashish vaqtini hisoblash mumkin.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O‘zingiz harakatlantirib ko‘ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Ikki chaqnoq qurtning davrini 1,0 soniya va 1,1 soniya qilib qo‘ying va ular qachon yana birga chaqnashini kuzating.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">Bot-Hisobchi</span>0,1 soniyalik farq bo‘lsa, tez mos keladi! 1 soniya atrofida yetarli.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Meva pashshasi</span>Rostdanmi? Ikki soat strelkasiga qara. Bir aylanishda atigi 0,1 soniya farq qilyapti-ku.</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Har bir chaqnashda 0,1 soniyalik farq yig‘ilib, bir aylanishga yetishi kerak. Bu 11 soniya ekan.</div></div></div>
+  <div id="anim" data-hint="주기 슬라이더를 움직여 보세요. 바늘이 꼭대기를 지날 때 반딧불이가 켜집니다." data-alt="박자를 각도로 세기 — 위상 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=2&K=0">3D o‘yin maydonida bu qiymatlarni o‘zgartirib ko‘ring →</a>
+  <details class="fold"><summary>15 soniyalik shorts bilan qayta ko‘rish <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1-bob 15 soniyalik shorts: savol, tajriba ekrani, raqamli uchta yozuv"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu raqamlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Ikki lunapark karusel har xil tezlikda aylansa, birga boshlagan ikki ot ancha vaqtdan keyin yana birga keladi. Tezlik farqi qancha kichik bo‘lsa, shuncha uzoq kutiladi.</p></div><div><h3>Amaliyotda</h3><p>Yurak stimulyatori (pacemaker) keyingi urishgacha bo‘lgan «fazani» sanaydi va vaqti kelganda elektr signali yuboradi. Elektr tarmog‘idagi generatorlar ham birgalikda quvvat uzatish uchun tok fazasini moslashtirishi kerak.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>Haqiqiy chaqnoq qurtlar taktini harorat o‘zgartiradi (issiq bo‘lsa tezroq), va bitta qurtning ichida ham biroz tebranadi. Bu yerda takt doim bir xil soat deb soddalashtirildi. Ba’zi qurtlar chaqnashni bir necha marta to‘plab qiladi — bunday guruhli takt bu yerda ko‘rib chiqilmadi.</p><p class="kicker" style="margin:6px 0 0">Chaqnoq qurt taktini kuzatish: Buck, J. (1988) Synchronous rhythmic flashing of fireflies. II. The Quarterly Review of Biology 63(3)</p></div>
+  <div class="refs"><h3>Birga o‘qish uchun foydali maqolalar — laboratoriyaning boshqa sharhlari</h3><ul><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">Koordinatalarga birinchi qadam, 3-bob qutb koordinatalari — masofa va yo‘nalish bilan belgilangan nuqta</a> <span>Burchakni radianda o‘lchash</span></li><li><a href="https://adminmrobo.github.io/euclidean_space_lab/00_orientation.html">Chizg‘ich va transportir xonasi 0-qism — sumkani tekshirish</a> <span>Aylanadagi nuqta (cos θ, sin θ)</span></li><li><a href="https://adminmrobo.github.io/covariant_chase_lab/part2/index.html">Bot-Hisobchining meva pashshasini quvish katta operatsiyasi ② Quvish drone va gimbal qulfi</a> <span>Burchak tezligi: haqiqatda qanchalik tez aylanish</span></li></ul><p class="kicker" style="margin:4px 0 0">To‘liq ro‘yxat: <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatlarni tekshirish</h2>
+  <p>Quyidagi kod bu bobdagi hisobni aynan ko‘chirilgan. Haqiqatda bajarilgan chiqish va rasm birga berilgan.</p>
+  <details class="fold"><summary>Dars Python kodi bilan (bilmasangiz ham bo‘ladi) <span class="sub">python/ch01_phase.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma’nosi</th></tr><tr><td><code>w = TAU / T</code></td><td>Burchak tezligi ω = 2π ÷ T</td></tr><tr><td><code>(TAU / Ti * t) % TAU</code></td><td>θ = ω × t ning 2π ga bo‘lingandagi qoldig‘i — bir aylanishdan o‘tsa yana 0 dan</td></tr><tr><td><code>T1 * T2 / (T2 - T1)</code></td><td>Ikki takt qayta uchrashish vaqti</td></tr></table>
+    <pre class="code"><code># 1-bob faza — taktni burchak θ bilan sanaymiz. ω = 2π ÷ T tezlikda aylanadi, bir aylanish (2π) dan o‘tganda bir marta chaqnaydi.
+# Bajarish: python ch01_phase.py  →  ch01_phase.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+TAU = 2 * np.pi
+T = 1.0
+w = TAU / T
+print(f&quot;Davr T = {T} s → burchak tezligi ω = 2π ÷ T = {w:.3f} rad/s&quot;)
+for t in (0.25, 0.5, 1.0):
+    th = w * t
+    print(f&quot;t = {t} s: θ = {th:.3f} rad = {np.degrees(th):.0f} daraja&quot;)
+T1, T2 = 1.0, 1.1
+beat = T1 * T2 / (T2 - T1)
+print(f&quot;T1 = {T1}, T2 = {T2}: yana birga chaqnashgacha = T1 × T2 ÷ (T2 − T1) = {beat:.1f} s&quot;)
+# 0 soniyada birga chaqnagan ikki qurt: chaqnash vaqtlari ro‘yxati
+f1 = [round(k * T1, 1) for k in range(1, 13)]
+f2 = [round(k * T2, 1) for k in range(1, 12)]
+both = sorted(set(f1) &amp; set(f2))
+print(&quot;Birga chaqnagan vaqtlar:&quot;, both)
+
+t = np.linspace(0, 12, 2400)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for Ti, col, lab in ((T1, &quot;#2f7fb8&quot;, &quot;T = 1.0 s&quot;), (T2, &quot;#e0952f&quot;, &quot;T = 1.1 s&quot;)):
+    a1.plot(t, (TAU / Ti * t) % TAU, color=col, label=lab)
+a1.set_xlabel(&quot;time (s)&quot;); a1.set_ylabel(&quot;phase θ (rad), wraps at 2π&quot;); a1.legend(fontsize=8)
+a1.set_title(f&quot;Phase grows at ω = 2π/T; they meet again after {beat:.0f} s&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.plot(np.cos(np.linspace(0, TAU, 200)), np.sin(np.linspace(0, TAU, 200)), color=&quot;#c9d3dd&quot;)
+for tt, col in ((0.25, &quot;#e2577f&quot;), (0.5, &quot;#2e9d6a&quot;), (0.75, &quot;#8a6fd1&quot;)):
+    th = w * tt; a2.plot([0, np.sin(th)], [0, np.cos(th)], color=col); a2.text(1.12 * np.sin(th), 1.12 * np.cos(th), f&quot;t={tt}&quot;, ha=&quot;center&quot;, fontsize=8)
+a2.plot([0], [1], &quot;o&quot;, color=&quot;#e0952f&quot;); a2.text(0, 1.18, &quot;flash&quot;, ha=&quot;center&quot;, fontsize=9)
+a2.set_xlim(-1.4, 1.4); a2.set_ylim(-1.4, 1.4); a2.axis(&quot;off&quot;); a2.set_title(&quot;θ as a clock hand (T = 1 s)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_phase.png&quot;)
+</code></pre>
+    <h3>Ishga tushirilganda chiqadigan natija</h3>
+    <div class="out">Davr T = 1.0 s → burchak tezligi ω = 2π ÷ T = 6.283 rad/s
+t = 0.25 s: θ = 1.571 rad = 90 daraja
+t = 0.5 s: θ = 3.142 rad = 180 daraja
+t = 1.0 s: θ = 6.283 rad = 360 daraja
+T1 = 1.0, T2 = 1.1: yana birga chaqnashgacha = T1 × T2 ÷ (T2 − T1) = 11.0 s
+Birga chaqnagan vaqtlar: [11.0]</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_05_firefly/blob/main/python/notebooks/ch01_phase.ipynb">Colab’da darhol ishga tushirish (o‘rnatmasdan) →</a></p>
+  <figure class="result"><img src="img/py/ch01_phase.webp" alt="Burchakni sanash orqali taktni sanash — faza Python natija grafigi" loading="lazy"><figcaption class="kicker">python/ch01_phase.py natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI ga yozdirish uchun</h2>
+  <div class="prompt"><h3>Kod yozdiradigan so‘rov</h3><button class="btn copy">So‘rovni nusxalash</button><pre>Python (numpy, matplotlib) da «taktni burchak bilan sanaydigan» kod yozing.
+- Davri T = 1 soniya bo‘lgan chaqnoq qurtning burchak tezligi ω = 2π ÷ T ni o‘nlik kasrning uchinchi xonasigacha chiqaring.
+- 0,25 soniya, 0,5 soniya, 1 soniyadan keyingi fazani θ = ω × t ni radian va gradusda chiqaring.
+- Davri 1,0 va 1,1 soniya bo‘lgan ikki qurt 0 soniyada birga chaqnagan bo‘lsa, yana birga chaqnashgacha vaqt T1 × T2 ÷ (T2 − T1) ni chiqaring.
+- 12 soniya ichida ikki qurt chaqnagan vaqtlarni (davrning karralari) o‘nlik kasrning birinchi xonasigacha yaxlitlab, mos kelgan vaqtlarni chiqaring.
+- Grafik: chapda ikki qurtning θ ni 2π ga bo‘lgandagi qoldig‘i, o‘ngda aylanadagi soat strelkasi. Grafik yozuvlari inglizcha bo‘lsin.</pre></div>
+  <div class="aicheck"><h3>AI hukm burchagi — AI yozgan kodda avval shularni tekshiring</h3><ol><li>θ ni 2π ga bo‘lgandagi qoldiq bilan o‘ralganmi yoki doim o‘sib ketadigan qilib chizilganmi — grafik arra tishi emas, to‘g‘ri chiziq bo‘lsa, «chaqnash paytini» topib bo‘lmaydi.</li><li>Burchak tezligi 2π ÷ T emas, 1 ÷ T qilib yozilganmi — shunda 0,25 soniyadan keyingi θ 1,571 emas, 0,25 chiqadi (na gradus, na radian).</li><li>Qayta uchrashish vaqti T2 − T1 = 0,1 soniya bilan hisoblanganmi — farq kichik bo‘lsa, uzoq kutilishini teskari hisoblash kerak. To‘g‘ri javob 11 soniya.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi ro‘yxat bunday kodni yozishda ko‘p uchraydigan xatolar turi. Haqiqatda tekshirish uchun AI kodini <code>ai.py</code> deb saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlar bilan solishtiring: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. ω = 2π ÷ 2 = π, 1초에 반 바퀴씩 돕니다." data-wrong="ω = 2π ÷ T예요. 2초에 한 바퀴면 1초에는 몇 바퀴일까요?"><b>Savol 1. Davri 2 soniya bo‘lgan chaqnoq qurtning burchak tezligi ω qancha?</b><div class="opts"><button class="opt" data-ok="0">2π ≈ 6.283</button><button class="opt" data-ok="1">π ≈ 3.142</button><button class="opt" data-ok="0">4π ≈ 12.566</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 6.283 × 0.5 = 3.142, 반 바퀴입니다. 이때 가장 어둡습니다." data-wrong="θ = ω × t = 6.283 × 0.5를 계산해 보세요."><b>Savol 2. Davri 1 soniya bo‘lgan chaqnoq qurt 0,5 soniyadan keyin qaysi fazada bo‘ladi?</b><div class="opts"><button class="opt" data-ok="0">0,5 radian</button><button class="opt" data-ok="1">π ≈ 3,142 radian (yarim aylanish)</button><button class="opt" data-ok="0">2π (bir to‘liq aylanish)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1.0 × 1.2 ÷ 0.2 = 6초입니다. 차이가 두 배가 되니 11초의 거의 절반이 됐어요." data-wrong="T1 × T2 ÷ (T2 − T1)에 넣어 보세요."><b>Savol 3. Davri 1,0 va 1,2 soniya bo‘lgan ikki qurt birga chaqnagandan keyin, yana birga chaqnashi qachon?</b><div class="opts"><button class="opt" data-ok="0">0,2 soniya</button><button class="opt" data-ok="1">6 soniya</button><button class="opt" data-ok="0">12 soniya</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">Chop etiladigan mashq varaqasi (3 savol · tajriba yozuv jadvali · AI natijasini tekshirish jadvali · o‘qituvchi uchun javoblar) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Taktni burchak bilan sanadik. Lekin strelka tepaga «aynan kelgan lahzada» yonsa, chaqnash shunchalik qisqa bo‘ladiki, hech kim ko‘rmaydi. Keyingi bobda burchakni yorug‘likka aylantiruvchi egri chiziqni ko‘ramiz.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← Bosh sahifaga</small>Chaqnoq qurtlar matematika laboratoriyasi</a><a class="next" href="ch02.html"><small>Keyingi bob →</small>2-bob Yorug‘lik egri chizig‘i</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Faza</dt><dd>Davriy takrorlanadigan ishda «hozir bir aylanishning qayerdami» ni burchak bilan ifodalash</dd><dt>Burchak tezligi</dt><dd>1 soniyada aylanadigan burchak ω = 2π ÷ T</dd><dt>Radian</dt><dd>Radius 1 bo‘lgan doira aylanasi bilan o‘lchangan burchak. Bir aylanish = 2π</dd></dl>
+  <p class="kicker">Barcha boblardagi tushunchalar va bog‘lanishlar <a href="index.html#export">bosh sahifadagi paketdan</a> olinishi mumkin.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian", "uz": "Radian"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/angular-velocity", "type": "Concept", "label": {"ko": "각속도", "en": "Angular velocity", "uz": "Burchak tezligi"}, "page": "ch01", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "물체가 진짜로 도는 빠르기와 축."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state"}, "page": "ch01", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/curl", "type": "Concept", "label": {"ko": "회전", "en": "Curl"}, "page": "ch01", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배)."}}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/angular-velocity", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/curl", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 박자를 각도로 세기 — 위상 · 반딧불이 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"반딧불이 수학 연구실 · creature_math_05_firefly","schema:about":[{"@id":"lab:concept/radian"},{"@id":"lab:concept/angular-velocity"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/angular-velocity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"각속도","@language":"ko"},{"@value":"Angular velocity","@language":"en"}],"skos:definition":[{"@value":"물체가 진짜로 도는 빠르기와 축.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/curl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"회전","@language":"ko"},{"@value":"Curl","@language":"en"}],"skos:definition":[{"@value":"∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "1-bob: Burchakni sanash orqali taktni sanash — faza · Chaqnoq qurtlar matematika laboratoriyasi", "number": "01", "series": "Chaqmoqqurt matematika laboratoriyasi · creature_math_05_firefly", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/radian", "lab:concept/angular-velocity", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 박자를 각도로 세기 — 위상 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "title_ko": "1장 박자를 각도로 세기 — 위상 · 반딧불이 수학 연구실", "series_ko": "반딧불이 수학 연구실 · creature_math_05_firefly", "suggestedCitation_ko": "안상선 (2026). 1장 박자를 각도로 세기 — 위상 · 반딧불이 수학 연구실. 반딧불이 수학 연구실 · creature_math_05_firefly, v1.1.", "language": ["uz"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT Image · Dvigatel <a href="js/firefly-core.js">firefly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
