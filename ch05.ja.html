@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "무리가 얼마나 맞았나 — 질서 지표 r", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["질서 지표", "원형 평균", "평균 박자"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch05.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="5章 群れがどれだけ揃ったか — 秩序指標 r · ホタルの数学研究室">
 <meta name="dc.title" content="5章 群れがどれだけ揃ったか — 秩序指標 r · ホタルの数学研究室">
@@ -135,7 +136,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="step" id="python">
   <h2>⑥ Pythonで同じ値を確かめる</h2>
   <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図も一緒に載せています。</p>
-  <details class="fold"><summary><span class="sub">python/ch05_order.py</span></summary><div class="in">
+  <details class="fold"><summary>Pythonのコードで見ると（わからなくても大丈夫です） <span class="sub">python/ch05_order.py</span></summary><div class="in">
     <table class="parts"><tr><th>コード一行</th><th>意味</th></tr><tr><td><code>np.mean(np.cos(th)), np.mean(np.sin(th))</code></td><td>矢印の横と縦をそれぞれ平均</td></tr><tr><td><code>np.hypot(c, s)</code></td><td>平均矢印の長さ r = √(X² + Y²)</td></tr><tr><td><code>np.arctan2(s, c)</code></td><td>平均矢印の向き ψ — 四つの方向を区別する atan2</td></tr></table>
     <pre class="code"><code># 5章 秩序指標 — 各自の拍子を円上の矢印 (cos θ, sin θ) に変えて平均する。平均矢印の長さ r。
 # r = 1 なら全員が同じ拍子、r = 0 ならばらばら（一様に散らばる）

@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "어느 순간 갑자기 맞춰진다 — 쿠라모토 문턱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "반딧불이 수학 연구실"}, "teaches": ["쿠라모토 모형", "평균장", "임계 결합"], "url": "https://adminmrobo.github.io/creature_math_05_firefly/ch06.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="6章 ある瞬間に突然揃う — 倉本の閾値 · ホタルの数学研究室">
 <meta name="dc.title" content="6章 ある瞬間に突然揃う — 倉本の閾値 · ホタルの数学研究室">
@@ -142,7 +143,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="step" id="python">
   <h2>⑥ Pythonで同じ値を確かめる</h2>
   <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図も一緒に載せています。</p>
-  <details class="fold"><summary><span class="sub">python/ch06_threshold.py</span></summary><div class="in">
+  <details class="fold"><summary>Pythonのコードで見ると（わからなくても大丈夫です） <span class="sub">python/ch06_threshold.py</span></summary><div class="in">
     <table class="parts"><tr><th>コード一行</th><th>意味</th></tr><tr><td><code>z = np.mean(np.exp(1j * th))</code></td><td>平均矢印を複素数一つで: 長さ r、向き ψ</td></tr><tr><td><code>K * np.abs(z) * np.sin(np.angle(z) - th)</code></td><td>各自は群れの平均だけを見て引く — K r sin(ψ − θᵢ)</td></tr><tr><td><code>np.sqrt(np.maximum(0, 1 - 2 * gamma / K))</code></td><td>理論値 r = √(1 − 2γ ÷ K)、閾値より下では 0</td></tr></table>
     <pre class="code"><code># 第6章 臨界値 — N匹、dθi/dt = ωi + K r sin(ψ − θi)。固有のリズムωiがローレンツ型にγだけ広がっているとき
 #   K &lt; 2γ: r ≈ 0（ばらばら）、K &gt; 2γ: r = √(1 − 2γ ÷ K)

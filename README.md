@@ -473,8 +473,8 @@ Muqova va 4 ta sahna rasmi GPT tasvir yaratish (CHIBI uslubi) orqali tayyorlanad
 
 ## Manbalar
 
-- Kuramoto, Y. (1975). Self-entrainment of a population of coupled non-linear oscillators. *Lecture Notes in Physics* 39. — Kuramoto modeli
-- Strogatz, S. H. (2000). From Kuramoto to Crawford. *Physica D* 143. — K = 2γ chegarasi haqida izoh
+- Kuramoto, Y. (1975). Self-entrainment of a population of coupled non-linear oscillators. *Lecture Notes in Physics* 39. — 쿠라모토 모형
+- Strogatz, S. H. (2000). From Kuramoto to Crawford. *Physica D* 143. — K = 2γ chegarasi boʻyicha sharh
 - Mirollo, R. E., & Strogatz, S. H. (1990). Synchronization of pulse-coupled biological oscillators. *SIAM J. Appl. Math.* 50(6). — Impuls bilan bogʻlangan tebranishlar
 - Buck, J. (1988). Synchronous rhythmic flashing of fireflies. II. *The Quarterly Review of Biology* 63(3).
 - Sarfati, R., Hayes, J. C., & Peleg, O. (2021). Self-organization in natural swarms of *Photinus carolinus* synchronous fireflies. *Science Advances* 7(28).
